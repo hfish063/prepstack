@@ -3,10 +3,11 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
+import { Checkbox } from "@/components/ui/checkbox"
 
 type CustomQuestionTabProps = {
   isAdding: boolean
-  onAdd: (text: string) => void
+  onAdd: (text: string, saveToQuestionBank: boolean) => void
 }
 
 export default function CustomQuestionTab({
@@ -14,13 +15,14 @@ export default function CustomQuestionTab({
   onAdd,
 }: CustomQuestionTabProps) {
   const [text, setText] = useState("")
+  const [saveToQuestionBank, setSaveToQuestionBank] = useState(false)
   const trimmedText = text.trim()
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!trimmedText) return
 
-    onAdd(trimmedText)
+    onAdd(trimmedText, saveToQuestionBank)
   }
 
   return (
@@ -40,6 +42,17 @@ export default function CustomQuestionTab({
           disabled={isAdding}
           required
         />
+      </Field>
+      <Field orientation={"horizontal"}>
+        <Checkbox
+          id="addToQuestionBank"
+          checked={saveToQuestionBank}
+          disabled={isAdding}
+          onCheckedChange={setSaveToQuestionBank}
+        />
+        <FieldLabel htmlFor="addToQuestionBank">
+          Add to question bank
+        </FieldLabel>
       </Field>
       <Button type="submit" disabled={!trimmedText || isAdding}>
         {isAdding ? <Spinner /> : "Add Question"}

@@ -1,5 +1,6 @@
 import { createQuestionApiQuestionsPhaseIdPostMutation } from "@/lib/api/generated/@tanstack/react-query.gen"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { getSavedQuestionsQueryOptions } from "@/features/saved-questions/hooks/use-saved-questions"
 import { getQuestionsQueryOptions } from "./use-questions"
 
 type AddQuestionMutationConfig = Omit<
@@ -23,6 +24,11 @@ export function useAddQuestion({
       queryClient.invalidateQueries({
         queryKey: getQuestionsQueryOptions(variables.path.phase_id).queryKey,
       })
+      if (variables.body.saveToQuestionBank) {
+        queryClient.invalidateQueries({
+          queryKey: getSavedQuestionsQueryOptions().queryKey,
+        })
+      }
       onSuccess?.(data, variables, ...rest)
     },
     ...restConfig,

@@ -67,6 +67,20 @@ export type CustomQuestionAdd = {
      * Text
      */
     text: string;
+    /**
+     * Savetoquestionbank
+     */
+    saveToQuestionBank?: boolean;
+};
+
+/**
+ * CustomQuestionBatchAdd
+ */
+export type CustomQuestionBatchAdd = {
+    /**
+     * Texts
+     */
+    texts: Array<string>;
 };
 
 /**
@@ -1553,6 +1567,38 @@ export type CreateQuestionApiQuestionsPhaseIdPostResponses = {
 };
 
 export type CreateQuestionApiQuestionsPhaseIdPostResponse = CreateQuestionApiQuestionsPhaseIdPostResponses[keyof CreateQuestionApiQuestionsPhaseIdPostResponses];
+
+export type CreateQuestionsApiQuestionsPhaseIdBatchPostData = {
+    body: CustomQuestionBatchAdd;
+    path: {
+        /**
+         * Phase Id
+         */
+        phase_id: number;
+    };
+    query?: never;
+    url: '/api/questions/{phase_id}/batch';
+};
+
+export type CreateQuestionsApiQuestionsPhaseIdBatchPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateQuestionsApiQuestionsPhaseIdBatchPostError = CreateQuestionsApiQuestionsPhaseIdBatchPostErrors[keyof CreateQuestionsApiQuestionsPhaseIdBatchPostErrors];
+
+export type CreateQuestionsApiQuestionsPhaseIdBatchPostResponses = {
+    /**
+     * Response Create Questions Api Questions  Phase Id  Batch Post
+     *
+     * Successful Response
+     */
+    200: Array<InterviewQuestionRead>;
+};
+
+export type CreateQuestionsApiQuestionsPhaseIdBatchPostResponse = CreateQuestionsApiQuestionsPhaseIdBatchPostResponses[keyof CreateQuestionsApiQuestionsPhaseIdBatchPostResponses];
 
 export type CreateHintForQuestionApiQuestionsQuestionIdHintsPostData = {
     body?: never;
