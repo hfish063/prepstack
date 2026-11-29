@@ -40,6 +40,7 @@ import {
 } from "@/components/ui/resizable"
 import { Spinner } from "@/components/ui/spinner"
 import EditorPanelConfigurationMenu from "./editor-config-menu"
+import { useAuth } from "@clerk/react"
 
 const DEFAULT_FONT_SIZE = 14
 const DEFAULT_TAB_SIZE = 4
@@ -87,7 +88,9 @@ export default function EditorPanel({
   const isRunning = runCode.isPending
   const isSubmissionLoading = submitCode.isPending
 
-  const storageKey = `editor-${draftKey}-${language.id}`
+  // Save coding progress locally, in browser storage, per user
+  const { userId } = useAuth()
+  const storageKey = `editor-${userId}-${draftKey}-${language.id}`
   const { handleEditorMount, handleEditorChange, resetDraft, getCode } =
     useEditorDraft(storageKey, starterCode)
 
