@@ -1,5 +1,6 @@
 import { buttonVariants } from "@/components/ui/button"
 import ActivityGraph from "@/features/dashboard/components/activity-graph"
+import RecentInterviewsPanel from "@/features/dashboard/components/recent-interviews"
 import StatGrid from "@/features/dashboard/components/stat-grid"
 import Welcome from "@/features/dashboard/components/welcome"
 import {
@@ -37,6 +38,7 @@ function DashboardPage() {
     status: "in_progress",
     limit: 1,
   })
+  const { data: recentInterviews } = useInterviews({ limit: 5 })
 
   const resumeInterview = inProgressInterviews[0]
 
@@ -54,11 +56,11 @@ function DashboardPage() {
               <Play /> Resume
             </Link>
           )}
-
           <CreateInterviewDialog />
         </div>
       </div>
       <StatGrid summary={dashboardSummary} />
+      <RecentInterviewsPanel recentInterviews={recentInterviews} />
       <ActivityGraph activity={activity} />
     </div>
   )

@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card"
 import CreateInterviewDialog from "@/features/interviews/components/create-dialog"
+import InterviewInfoDialog from "@/features/interviews/components/info-dialog"
 import InterviewsView from "@/features/interviews/components/view"
 import {
   getInterviewsQueryOptions,
@@ -43,7 +44,10 @@ function RouteComponent() {
               </p>
             </div>
           </div>
-          <CreateInterviewDialog />
+          <div className="flex flex-row gap-4">
+            <InterviewInfoDialog />
+            <CreateInterviewDialog />
+          </div>
         </CardContent>
       </Card>
       <InterviewsView interviews={interviews} />
