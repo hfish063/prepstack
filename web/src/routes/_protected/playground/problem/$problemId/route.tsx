@@ -1,12 +1,13 @@
+import PlaygroundNavBar from "@/components/layout/playground-nav-bar"
 import { buttonVariants } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable"
+import { Separator } from "@/components/ui/separator"
 import EditorPanel from "@/features/coding-problems/components/editor-panel"
-import ProblemPanel from "@/features/coding-problems/components/problem-panel"
 import { getCodingProblemQueryOptions } from "@/features/coding-problems/hooks/use-coding-problem"
 import { getLanguageTemplateQueryOptions } from "@/features/coding-problems/hooks/use-language-template"
 import { useSubmitCode } from "@/features/coding-problems/hooks/use-submit-code"
@@ -16,7 +17,9 @@ import {
   createFileRoute,
   Link,
   notFound,
+  Outlet,
   redirect,
+  useNavigate,
 } from "@tanstack/react-router"
 import { cn } from "cn"
 import { ArrowLeft } from "lucide-react"
@@ -61,6 +64,7 @@ export const Route = createFileRoute(
 
 function RouteComponent() {
   const { problemId } = Route.useParams()
+  const navigate = useNavigate()
   const submitCode = useSubmitCode(problemId)
 
   return (
@@ -75,8 +79,14 @@ function RouteComponent() {
         <ResizablePanelGroup orientation="horizontal">
           <ResizablePanel defaultSize={"50%"}>
             <div className="h-full p-4">
-              <Card className="h-full p-0">
-                <ProblemPanel problemId={problemId} />
+              <Card className="h-full gap-0 p-0">
+                <CardHeader className="px-6 py-2">
+                  <PlaygroundNavBar problemId={problemId} />
+                </CardHeader>
+                <Separator />
+                <CardContent className="h-full min-h-0 flex-1 p-0">
+                  <Outlet />
+                </CardContent>
               </Card>
             </div>
           </ResizablePanel>
@@ -87,6 +97,12 @@ function RouteComponent() {
                 problemId={problemId}
                 draftKey={`playground-${problemId}`}
                 submitCode={submitCode}
+                onSubmitted={() =>
+                  navigate({
+                    to: "/playground/problem/$problemId/submissions",
+                    params: { problemId },
+                  })
+                }
               />
             </div>
           </ResizablePanel>

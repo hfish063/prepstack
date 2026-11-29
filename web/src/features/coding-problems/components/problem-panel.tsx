@@ -4,6 +4,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import Markdown from "react-markdown"
 import type { ProblemExampleRead } from "@/lib/api/generated"
 import { useCodingProblem } from "../hooks/use-coding-problem"
+import DifficultyLabel from "./difficulty"
 
 type ProblemPanelProps = {
   problemId: number
@@ -14,9 +15,11 @@ export default function ProblemPanel({ problemId }: ProblemPanelProps) {
 
   return (
     <ScrollArea className="h-full">
-      <div className="flex flex-col gap-4 px-6 py-6 text-sm/8">
+      <div className="flex flex-col gap-4 p-6 text-sm/8">
         <div className="text-2xl font-bold">{codingProblem.title}</div>
-        <Badge>{codingProblem.difficulty}</Badge>
+        <Badge variant={"outline"}>
+          <DifficultyLabel difficulty={codingProblem.difficulty} />
+        </Badge>
         <Markdown
           components={{
             code: ({ children, ...props }) => (

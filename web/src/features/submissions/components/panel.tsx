@@ -11,9 +11,6 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Card } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Spinner } from "@/components/ui/spinner"
-import { useSubmissions } from "../hooks/use-submissions"
-import { useDeleteSubmissions } from "../hooks/use-delete-submissions"
-import { toast } from "@/components/ui/toast"
 import {
   Empty,
   EmptyDescription,
@@ -22,45 +19,36 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty"
 import { ArrowLeft, RotateCcwClock } from "lucide-react"
-import { Link, useParams } from "@tanstack/react-router"
-import { Route } from "@/routes/_protected/interviews/$interviewId/technical/submissions"
+import { Link } from "@tanstack/react-router"
 import type { ProblemSubmissionHistoryRead } from "@/lib/api/generated"
 import { cn } from "cn"
 import CodeBlock from "@/components/layout/code-block"
 
 type SubmissionsPanelProps = {
-  phaseId: number
+  submissions: ProblemSubmissionHistoryRead[]
+  /** Index of the submission to show, read from the `submission` search param */
+  selectedIndex?: number
+  isDeleting: boolean
+  onDelete: () => void
 }
 
-export default function SubmissionsPanel({ phaseId }: SubmissionsPanelProps) {
-  const { data: submissions } = useSubmissions(phaseId)
-  const { interviewId } = useParams({
-    from: "/_protected/interviews/$interviewId",
-  })
-  const { submission } = Route.useSearch()
-
-  const deleteSubmissions = useDeleteSubmissions({
-    mutationConfig: {
-      onError: () =>
-        toast.add({
-          type: "error",
-          description: "Error clearing submissions. Please try again.",
-        }),
-    },
-  })
-
-  const isDeleting = deleteSubmissions.isPending
-
-  const handleDelete = async () => {
-    deleteSubmissions.mutate({ path: { phase_id: phaseId } })
-  }
-
+/**
+ * Lists submissions, or shows the selected one in full. Navigation only
+ * updates the `submission` search param, so it works under any route
+ * that declares it.
+ */
+export default function SubmissionsPanel({
+  submissions,
+  selectedIndex,
+  isDeleting,
+  onDelete,
+}: SubmissionsPanelProps) {
   if (submissions.length == 0) {
     return <EmptySubmissions />
   }
 
-  if (submission !== undefined && submissions[submission]) {
-    return <SubmissionPanel submission={submissions[submission]} />
+  if (selectedIndex !== undefined && submissions[selectedIndex]) {
+    return <SubmissionPanel submission={submissions[selectedIndex]} />
   }
 
   return (
@@ -70,7 +58,7 @@ export default function SubmissionsPanel({ phaseId }: SubmissionsPanelProps) {
           variant={"destructive"}
           className="w-28"
           disabled={isDeleting || submissions.length == 0}
-          onClick={handleDelete}
+          onClick={onDelete}
         >
           {isDeleting ? <Spinner /> : "Clear History"}
         </Button>
@@ -108,8 +96,7 @@ export default function SubmissionsPanel({ phaseId }: SubmissionsPanelProps) {
                   <TableCell>{submission.language.name}</TableCell>
                   <TableCell>
                     <Link
-                      to="/interviews/$interviewId/technical/submissions"
-                      params={{ interviewId }}
+                      to="."
                       search={(prev) => ({ ...prev, submission: index })}
                       className={cn(buttonVariants({ variant: "link" }), "p-0")}
                     >
@@ -148,15 +135,11 @@ type SubmissionPanelProps = {
 }
 
 function SubmissionPanel({ submission }: SubmissionPanelProps) {
-  const { interviewId } = useParams({
-    from: "/_protected/interviews/$interviewId",
-  })
-
   return (
     <div className="flex flex-col gap-4 p-6">
       <Link
-        to="/interviews/$interviewId/technical/submissions"
-        params={{ interviewId }}
+        to="."
+        search={(prev) => ({ ...prev, submission: undefined })}
         className={cn(
           buttonVariants({ variant: "link" }),
           "flex w-min flex-row gap-2 px-0"
