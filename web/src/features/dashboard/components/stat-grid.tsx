@@ -5,7 +5,6 @@ import {
   MessageSquare,
   type LucideIcon,
 } from "lucide-react"
-import { type ReactNode } from "react"
 import StatCard from "./stat-card"
 import type { DashboardSummaryRead } from "@/lib/api/generated"
 
@@ -48,10 +47,9 @@ const STATS: StatDefinition[] = [
 
 type StatGridProps = {
   summary: DashboardSummaryRead
-  children?: ReactNode
 }
 
-export default function StatGrid({ summary, children }: StatGridProps) {
+export default function StatGrid({ summary }: StatGridProps) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {STATS.map(({ key, description, ...stat }) => (
@@ -66,7 +64,6 @@ export default function StatGrid({ summary, children }: StatGridProps) {
           {...stat}
         />
       ))}
-      {children}
     </div>
   )
 }

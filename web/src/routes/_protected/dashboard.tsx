@@ -1,5 +1,4 @@
 import { buttonVariants } from "@/components/ui/button"
-import RecentInterviewsList from "@/features/dashboard/components/recent-interviews-list"
 import StatGrid from "@/features/dashboard/components/stat-grid"
 import Welcome from "@/features/dashboard/components/welcome"
 import {
@@ -14,15 +13,10 @@ import {
 import { createFileRoute, Link } from "@tanstack/react-router"
 import { Play } from "lucide-react"
 
-const RECENT_INTERVIEWS_LIMIT = 5
-
 export const Route = createFileRoute("/_protected/dashboard")({
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.query(getDashboardQueryOptions()),
-      context.queryClient.query(
-        getInterviewsQueryOptions({ limit: RECENT_INTERVIEWS_LIMIT })
-      ),
       context.queryClient.query(
         getInterviewsQueryOptions({ status: "in_progress", limit: 1 })
       ),
@@ -32,9 +26,6 @@ export const Route = createFileRoute("/_protected/dashboard")({
 
 function DashboardPage() {
   const { data: dashboardSummary } = useDashboard()
-  const { data: recentInterviews } = useInterviews({
-    limit: RECENT_INTERVIEWS_LIMIT,
-  })
   const { data: inProgressInterviews } = useInterviews({
     status: "in_progress",
     limit: 1,
@@ -60,9 +51,7 @@ function DashboardPage() {
           <CreateInterviewDialog />
         </div>
       </div>
-      <StatGrid summary={dashboardSummary}>
-        <RecentInterviewsList recentInterviews={recentInterviews} />{" "}
-      </StatGrid>
+      <StatGrid summary={dashboardSummary} />
     </div>
   )
 }
