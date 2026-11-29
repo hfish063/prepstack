@@ -19,7 +19,7 @@ import {
   getRouteApi,
   useNavigate,
 } from "@tanstack/react-router"
-import { Search, Shuffle } from "lucide-react"
+import { CheckCircle, Search, Shuffle } from "lucide-react"
 import z from "zod"
 
 const searchSchema = z.object({
@@ -43,6 +43,15 @@ function RouteComponent() {
 
   const { data: problems } = useCodingProblems()
 
+  // Count solved problems
+  let solvedProblemCount = 0
+  problems.forEach((problem) => {
+    if (problem.solved) {
+      solvedProblemCount += 1
+    }
+  })
+
+  // Select a random problem
   const problemIds = new Set<number>()
   problems.forEach((problem) => problemIds.add(problem.id))
 
@@ -52,6 +61,7 @@ function RouteComponent() {
     return [...problemIds][Math.floor(Math.random() * problemIds.size)]
   }
 
+  // Apply query param filter(s)
   const filteredProblems = problems.filter((problem) =>
     problem.title.toLowerCase().includes(normalizedQuery)
   )
@@ -73,43 +83,52 @@ function RouteComponent() {
       <p className="text-muted-foreground">
         Practice structured coding problems outside of mock interview sessions.
       </p>
-      <div className="flex flex-row items-center justify-end gap-4">
-        <form role="search" onSubmit={handleSearch} className="w-full sm:w-fit">
-          <InputGroup>
-            <InputGroupInput
-              key={query}
-              name="query"
-              placeholder="Search problems..."
-              defaultValue={query}
-            />
-            <InputGroupAddon>
-              <Search />
-            </InputGroupAddon>
-          </InputGroup>
-        </form>
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <Button
-                className="cursor-pointer"
-                variant={"outline"}
-                size={"icon"}
-                onClick={() => {
-                  const randomProblemId = chooseRandomProblemId()
-                  if (!randomProblemId) return
+      <div className="flex w-full flex-row justify-between gap-4">
+        <div className="flex flex-row items-center gap-2 text-muted-foreground">
+          <CheckCircle className="size-4" /> {`${solvedProblemCount} solved`}
+        </div>
+        <div className="flex flex-row items-center gap-4">
+          <form
+            role="search"
+            onSubmit={handleSearch}
+            className="w-full sm:w-fit"
+          >
+            <InputGroup>
+              <InputGroupInput
+                key={query}
+                name="query"
+                placeholder="Search problems..."
+                defaultValue={query}
+              />
+              <InputGroupAddon>
+                <Search />
+              </InputGroupAddon>
+            </InputGroup>
+          </form>
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  className="cursor-pointer"
+                  variant={"outline"}
+                  size={"icon"}
+                  onClick={() => {
+                    const randomProblemId = chooseRandomProblemId()
+                    if (!randomProblemId) return
 
-                  navigate({
-                    to: "/playground/problem/$problemId",
-                    params: { problemId: randomProblemId },
-                  })
-                }}
-              >
-                <Shuffle />
-              </Button>
-            }
-          />
-          <TooltipContent>Choose random problem</TooltipContent>
-        </Tooltip>
+                    navigate({
+                      to: "/playground/problem/$problemId",
+                      params: { problemId: randomProblemId },
+                    })
+                  }}
+                >
+                  <Shuffle />
+                </Button>
+              }
+            />
+            <TooltipContent>Choose random problem</TooltipContent>
+          </Tooltip>
+        </div>
       </div>
       <CodingProblemTable codingProblems={filteredProblems} />
     </div>

@@ -1,17 +1,13 @@
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
-import type { InterviewSessionRead, InterviewStatus } from "@/lib/api/generated"
+import type { InterviewSessionRead } from "@/lib/api/generated"
 import ManageInterviewButton from "./manage-button"
 import { Link } from "@tanstack/react-router"
 import { buttonVariants } from "@/components/ui/button"
 import { Rocket } from "lucide-react"
 import { cn } from "cn"
 import { parseTopics } from "@/features/interviews/utils/utils"
-
-const INTERVIEW_STATUS_LABELS: Record<InterviewStatus, string> = {
-  in_progress: "In Progress",
-  completed: "Completed",
-}
+import InterviewStatusBadge from "./status-badge"
 
 type InterviewListProps = {
   interviews: InterviewSessionRead[]
@@ -52,7 +48,7 @@ function InterviewListItem({ interview }: InterviewListItemProps) {
           </div>
         )}
         <div className="flex flex-row items-center gap-2">
-          <Status interviewStatus={interview.status} />
+          <InterviewStatusBadge interviewStatus={interview.status} />
           <InterviewAction interview={interview} />
           <ManageInterviewButton interview={interview} />
         </div>
@@ -73,21 +69,6 @@ function StartedAt({ createdAt }: StartedAtProps) {
       Started {date.toLocaleDateString()} •{" "}
       {date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
     </time>
-  )
-}
-
-type StatusProps = {
-  interviewStatus: InterviewStatus
-}
-
-function Status({ interviewStatus }: StatusProps) {
-  return (
-    <Badge
-      className="mr-auto md:mr-2"
-      variant={interviewStatus === "completed" ? "success" : "secondary"}
-    >
-      {INTERVIEW_STATUS_LABELS[interviewStatus]}
-    </Badge>
   )
 }
 
