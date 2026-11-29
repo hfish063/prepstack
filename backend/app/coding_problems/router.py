@@ -10,17 +10,17 @@ from app.coding_problems.flows import (
     submit_candidate_code,
 )
 from app.coding_problems.schemas import CodingProblemRead, RunCodeRequest
-from app.coding_problems.service import get_coding_problem_by_phase
+from app.coding_problems import service as coding_problem_service
 from app.database.database import get_db
 from app.judge0.dependencies import Judge0ExecutionDeps
 from app.language_templates.schemas import ProblemLanguageTemplateRead
-from app.language_templates.service import get_language_template_for_problem
+from app.language_templates import service as language_template_service
 from app.submissions.schemas import (
     ProblemSubmissionHistoryRead,
     ProblemSubmissionSummaryRead,
     SubmissionResultRead,
 )
-from app.submissions.service import delete_all_submissions, get_all_submissions
+from app.submissions import service as submission_service
 
 router = APIRouter(prefix="/coding-problems")
 
@@ -52,13 +52,18 @@ def submit_code(
     return submit_candidate_code(deps, user_id, phase, run_code_request)
 
 
+@router.get("/all", response_model=list[CodingProblemRead])
+def find_all_coding_problems(db: Session = Depends(get_db)):
+    return coding_problem_service.get_all(db)
+
+
 @router.get("/{phase_id}", response_model=CodingProblemRead)
 def get_coding_problem(
     phase_id: int, db: Session = Depends(get_db), user_id=Depends(get_current_user_id)
 ):
     phase = get_phase_for_user(db, phase_id, user_id)
 
-    problem = get_coding_problem_by_phase(db, phase)
+    problem = coding_problem_service.get_for_phase(db, phase)
 
     return get_coding_problem_details(db, problem)
 
@@ -72,9 +77,9 @@ def get_coding_problem_language_template(
 ):
     phase = get_phase_for_user(db, phase_id, user_id)
 
-    problem = get_coding_problem_by_phase(db, phase)
+    problem = coding_problem_service.get_for_phase(db, phase)
 
-    return get_language_template_for_problem(db, problem.id, language_id)
+    return language_template_service.get_for_problem(db, problem.id, language_id)
 
 
 @router.get(
@@ -85,7 +90,7 @@ def get_problem_submissions(
 ):
     phase = get_phase_for_user(db, phase_id, user_id)
 
-    return get_all_submissions(db, phase)
+    return submission_service.get_all_for_phase(db, phase)
 
 
 @router.delete(
@@ -98,4 +103,4 @@ def delete_problem_submissions(
 ):
     phase = get_mutable_phase_for_user(db, phase_id, user_id)
 
-    return delete_all_submissions(db, phase)
+    return submission_service.delete_all_for_phase(db, phase)

@@ -9,7 +9,7 @@ from app.coding_problems.exceptions import (
 )
 from app.coding_problems.schemas import CodingProblemRead, RunCodeRequest
 from app.interviews.phases.models import InterviewPhase
-from app.language_templates.service import get_language_template_for_problem
+from app.language_templates import service as language_template_service
 from app.programming_languages.service import (
     get_available_languages_for_problem,
     get_programming_language,
@@ -61,7 +61,7 @@ def run_against_examples(
     language_id = request.language_id
     problem_id = phase.coding_problem_id
 
-    template = get_language_template_for_problem(deps.db, problem_id, language_id)
+    template = language_template_service.get_for_problem(deps.db, problem_id, language_id)
 
     examples = get_example_cases_for_problem(deps.db, problem_id)
     if not examples:
@@ -82,7 +82,7 @@ def submit_candidate_code(
     request: RunCodeRequest,
 ) -> ProblemSubmissionSummaryRead:
     """Runs candidate code against all test cases for the problem."""
-    template = get_language_template_for_problem(
+    template = language_template_service.get_for_problem(
         deps.db, phase.coding_problem_id, request.language_id
     )
 
@@ -98,7 +98,7 @@ def submit_candidate_code(
 
     passed_cases = sum(1 for result in results if result.passed == True)
 
-    submission = submissions_service.create_submission(
+    submission = submissions_service.save(
         deps.db,
         user_id=user_id,
         submission_create=ProblemSubmissionCreate(

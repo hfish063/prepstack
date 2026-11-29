@@ -40,8 +40,8 @@ class ConversationEvaluator(PhaseEvaluator):
 
 class CodingEvaluator(PhaseEvaluator):
     def evaluate(self, db) -> InterviewPhaseEvaluationCreate:
-        problem = coding_service.get_coding_problem_by_phase(db, self.phase)
-        submissions = submission_service.get_all_submissions(db, self.phase)
+        problem = coding_service.get_for_phase(db, self.phase)
+        submissions = submission_service.get_all_for_phase(db, self.phase)
 
         if not submissions:
             return InterviewPhaseEvaluationCreate(

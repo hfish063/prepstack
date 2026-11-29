@@ -5,7 +5,7 @@ from app.language_templates.models import ProblemLanguageTemplate
 from app.programming_languages.models import ProgrammingLanguage
 
 
-def get_language_template_for_problem(
+def get_for_problem(
     db: Session, problem_id: int, language_id: int
 ) -> ProblemLanguageTemplate:
     statement = (

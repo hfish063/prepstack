@@ -91,7 +91,7 @@ def _build_summary_read(
 
     for evaluation in phase_evaluations:
         if evaluation.coding_evaluation:
-            submission_stats = submission_service.get_submission_stats(
+            submission_stats = submission_service.get_stats_for_phase(
                 db, evaluation.phase
             )
 

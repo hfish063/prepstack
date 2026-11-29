@@ -14,7 +14,7 @@ from app.submissions.schemas import (
 MAX_ATTEMPTS_SHOWN = 20
 
 
-def get_all_submissions(db: Session, phase: InterviewPhase) -> list[ProblemSubmission]:
+def get_all_for_phase(db: Session, phase: InterviewPhase) -> list[ProblemSubmission]:
     if phase.phase_type != PhaseType.TECHNICAL:
         raise InvalidPhaseTypeError(
             "This interview phase does not support code execution."
@@ -27,8 +27,8 @@ def get_all_submissions(db: Session, phase: InterviewPhase) -> list[ProblemSubmi
     ).all()
 
 
-def get_submission_stats(db: Session, phase: InterviewPhase) -> SubmissionStatsRead:
-    submissions = get_all_submissions(db, phase)
+def get_stats_for_phase(db: Session, phase: InterviewPhase) -> SubmissionStatsRead:
+    submissions = get_all_for_phase(db, phase)
 
     attempts = [
         SubmissionAttemptRead(attempt_number=number, **submission.model_dump())
@@ -48,7 +48,7 @@ def get_submission_stats(db: Session, phase: InterviewPhase) -> SubmissionStatsR
     )
 
 
-def create_submission(
+def save(
     db: Session, user_id: str, submission_create: ProblemSubmissionCreate
 ) -> ProblemSubmission:
     submission = ProblemSubmission(user_id=user_id, **submission_create.model_dump())
@@ -64,7 +64,7 @@ def create_submission(
     return submission
 
 
-def delete_all_submissions(db: Session, phase: InterviewPhase) -> None:
+def delete_all_for_phase(db: Session, phase: InterviewPhase) -> None:
     if phase.phase_type != PhaseType.TECHNICAL:
         raise InvalidPhaseTypeError("Submissions do not exist for this interview type.")
 

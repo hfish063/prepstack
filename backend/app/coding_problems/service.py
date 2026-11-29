@@ -5,14 +5,18 @@ from app.exceptions import ResourceNotFoundError
 from app.interviews.phases.models import InterviewPhase
 
 
-def get_coding_problem(db: Session, problem_id: int) -> CodingProblem | None:
+def get_all(db: Session) -> list[CodingProblem]:
+    return db.exec(select(CodingProblem)).all()
+
+
+def get(db: Session, problem_id: int) -> CodingProblem | None:
     statement = select(CodingProblem).where(
         CodingProblem.id == problem_id, CodingProblem.is_published == True
     )
     return db.exec(statement).one_or_none()
 
 
-def get_coding_problem_by_phase(db: Session, phase: InterviewPhase) -> CodingProblem:
+def get_for_phase(db: Session, phase: InterviewPhase) -> CodingProblem:
     problem = None
 
     if phase.coding_problem_id:
