@@ -1,6 +1,11 @@
 import { buttonVariants } from "@/components/ui/button"
+import ActivityGraph from "@/features/dashboard/components/activity-graph"
 import StatGrid from "@/features/dashboard/components/stat-grid"
 import Welcome from "@/features/dashboard/components/welcome"
+import {
+  getActivityQueryOptions,
+  useActivity,
+} from "@/features/dashboard/hooks/use-activity"
 import {
   getDashboardQueryOptions,
   useDashboard,
@@ -17,6 +22,7 @@ export const Route = createFileRoute("/_protected/dashboard")({
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.query(getDashboardQueryOptions()),
+      context.queryClient.query(getActivityQueryOptions()),
       context.queryClient.query(
         getInterviewsQueryOptions({ status: "in_progress", limit: 1 })
       ),
@@ -26,6 +32,7 @@ export const Route = createFileRoute("/_protected/dashboard")({
 
 function DashboardPage() {
   const { data: dashboardSummary } = useDashboard()
+  const { data: activity } = useActivity()
   const { data: inProgressInterviews } = useInterviews({
     status: "in_progress",
     limit: 1,
@@ -52,6 +59,7 @@ function DashboardPage() {
         </div>
       </div>
       <StatGrid summary={dashboardSummary} />
+      <ActivityGraph activity={activity} />
     </div>
   )
 }
