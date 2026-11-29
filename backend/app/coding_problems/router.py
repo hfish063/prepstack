@@ -9,7 +9,11 @@ from app.coding_problems.flows import (
     run_against_examples,
     submit_candidate_code,
 )
-from app.coding_problems.schemas import CodingProblemRead, RunCodeRequest
+from app.coding_problems.schemas import (
+    CodingProblemRead,
+    CodingProblemSummaryRead,
+    RunCodeRequest,
+)
 from app.coding_problems import service as coding_problem_service
 from app.database.database import get_db
 from app.judge0.dependencies import Judge0ExecutionDeps
@@ -52,7 +56,7 @@ def submit_code(
     return submit_candidate_code(deps, user_id, phase, run_code_request)
 
 
-@router.get("/all", response_model=list[CodingProblemRead])
+@router.get("/all", response_model=list[CodingProblemSummaryRead])
 def find_all_coding_problems(db: Session = Depends(get_db)):
     return coding_problem_service.get_all(db)
 

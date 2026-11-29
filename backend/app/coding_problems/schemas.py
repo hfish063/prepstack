@@ -20,6 +20,14 @@ class CodingProblemRead(CamelModel):
     updated_at: datetime
 
 
+class CodingProblemSummaryRead(CamelModel):
+    id: int
+    title: str
+    difficulty: Difficulty
+    created_at: datetime
+    updated_at: datetime
+
+
 class RunCodeRequest(CamelModel):
     source_code: str
     language_id: int

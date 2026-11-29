@@ -60,6 +60,29 @@ export type CodingProblemRead = {
 };
 
 /**
+ * CodingProblemSummaryRead
+ */
+export type CodingProblemSummaryRead = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Title
+     */
+    title: string;
+    difficulty: Difficulty;
+    /**
+     * Createdat
+     */
+    createdAt: string;
+    /**
+     * Updatedat
+     */
+    updatedAt: string;
+};
+
+/**
  * CustomQuestionAdd
  */
 export type CustomQuestionAdd = {
@@ -1323,6 +1346,24 @@ export type SubmitCodeApiCodingProblemsPhaseIdSubmitPostResponses = {
 };
 
 export type SubmitCodeApiCodingProblemsPhaseIdSubmitPostResponse = SubmitCodeApiCodingProblemsPhaseIdSubmitPostResponses[keyof SubmitCodeApiCodingProblemsPhaseIdSubmitPostResponses];
+
+export type FindAllCodingProblemsApiCodingProblemsAllGetData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/coding-problems/all';
+};
+
+export type FindAllCodingProblemsApiCodingProblemsAllGetResponses = {
+    /**
+     * Response Find All Coding Problems Api Coding Problems All Get
+     *
+     * Successful Response
+     */
+    200: Array<CodingProblemSummaryRead>;
+};
+
+export type FindAllCodingProblemsApiCodingProblemsAllGetResponse = FindAllCodingProblemsApiCodingProblemsAllGetResponses[keyof FindAllCodingProblemsApiCodingProblemsAllGetResponses];
 
 export type GetCodingProblemApiCodingProblemsPhaseIdGetData = {
     body?: never;

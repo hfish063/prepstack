@@ -6,7 +6,9 @@ from app.interviews.phases.models import InterviewPhase
 
 
 def get_all(db: Session) -> list[CodingProblem]:
-    return db.exec(select(CodingProblem)).all()
+    return db.exec(
+        select(CodingProblem).where(CodingProblem.is_published == True)
+    ).all()
 
 
 def get(db: Session, problem_id: int) -> CodingProblem | None:

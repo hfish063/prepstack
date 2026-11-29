@@ -61,7 +61,9 @@ def run_against_examples(
     language_id = request.language_id
     problem_id = phase.coding_problem_id
 
-    template = language_template_service.get_for_problem(deps.db, problem_id, language_id)
+    template = language_template_service.get_for_problem(
+        deps.db, problem_id, language_id
+    )
 
     examples = get_example_cases_for_problem(deps.db, problem_id)
     if not examples:
