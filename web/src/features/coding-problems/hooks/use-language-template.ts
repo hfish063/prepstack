@@ -1,4 +1,4 @@
-import { getCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetOptions } from "@/lib/api/generated/@tanstack/react-query.gen"
+import { findCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetOptions } from "@/lib/api/generated/@tanstack/react-query.gen"
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query"
 
 export function getLanguageTemplateQueryOptions(
@@ -6,7 +6,7 @@ export function getLanguageTemplateQueryOptions(
   languageId: number
 ) {
   return queryOptions(
-    getCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetOptions(
+    findCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetOptions(
       {
         path: { problem_id: problemId },
         query: { language_id: languageId },

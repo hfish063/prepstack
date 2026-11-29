@@ -1,9 +1,9 @@
-import { getProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetOptions } from "@/lib/api/generated/@tanstack/react-query.gen"
+import { findProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetOptions } from "@/lib/api/generated/@tanstack/react-query.gen"
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query"
 
 export function getProblemSubmissionsQueryOptions(problemId: number) {
   return queryOptions(
-    getProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetOptions({
+    findProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetOptions({
       path: { problem_id: problemId },
     })
   )

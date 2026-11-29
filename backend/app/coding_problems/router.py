@@ -52,12 +52,12 @@ def find_all_coding_problems(db: Session = Depends(get_db)):
 
 
 @router.get("/{problem_id}", response_model=CodingProblemRead)
-def get_coding_problem(problem: CurrentCodingProblem, db: Session = Depends(get_db)):
+def find_coding_problem(problem: CurrentCodingProblem, db: Session = Depends(get_db)):
     return get_coding_problem_details(db, problem)
 
 
 @router.get("/{problem_id}/template", response_model=ProblemLanguageTemplateRead)
-def get_coding_problem_language_template(
+def find_coding_problem_language_template(
     problem: CurrentCodingProblem,
     language_id: int,
     db: Session = Depends(get_db),
@@ -88,7 +88,7 @@ def submit_code(
 @router.get(
     "/{problem_id}/submissions", response_model=list[ProblemSubmissionHistoryRead]
 )
-def get_problem_submissions(
+def find_problem_submissions(
     problem: CurrentCodingProblem,
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),

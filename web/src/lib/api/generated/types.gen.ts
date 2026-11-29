@@ -1399,7 +1399,7 @@ export type FindAllCodingProblemsApiCodingProblemsGetResponses = {
 
 export type FindAllCodingProblemsApiCodingProblemsGetResponse = FindAllCodingProblemsApiCodingProblemsGetResponses[keyof FindAllCodingProblemsApiCodingProblemsGetResponses];
 
-export type GetCodingProblemApiCodingProblemsProblemIdGetData = {
+export type FindCodingProblemApiCodingProblemsProblemIdGetData = {
     body?: never;
     path: {
         /**
@@ -1411,25 +1411,25 @@ export type GetCodingProblemApiCodingProblemsProblemIdGetData = {
     url: '/api/coding-problems/{problem_id}';
 };
 
-export type GetCodingProblemApiCodingProblemsProblemIdGetErrors = {
+export type FindCodingProblemApiCodingProblemsProblemIdGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetCodingProblemApiCodingProblemsProblemIdGetError = GetCodingProblemApiCodingProblemsProblemIdGetErrors[keyof GetCodingProblemApiCodingProblemsProblemIdGetErrors];
+export type FindCodingProblemApiCodingProblemsProblemIdGetError = FindCodingProblemApiCodingProblemsProblemIdGetErrors[keyof FindCodingProblemApiCodingProblemsProblemIdGetErrors];
 
-export type GetCodingProblemApiCodingProblemsProblemIdGetResponses = {
+export type FindCodingProblemApiCodingProblemsProblemIdGetResponses = {
     /**
      * Successful Response
      */
     200: CodingProblemRead;
 };
 
-export type GetCodingProblemApiCodingProblemsProblemIdGetResponse = GetCodingProblemApiCodingProblemsProblemIdGetResponses[keyof GetCodingProblemApiCodingProblemsProblemIdGetResponses];
+export type FindCodingProblemApiCodingProblemsProblemIdGetResponse = FindCodingProblemApiCodingProblemsProblemIdGetResponses[keyof FindCodingProblemApiCodingProblemsProblemIdGetResponses];
 
-export type GetCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetData = {
+export type FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetData = {
     body?: never;
     path: {
         /**
@@ -1446,23 +1446,23 @@ export type GetCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGe
     url: '/api/coding-problems/{problem_id}/template';
 };
 
-export type GetCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetErrors = {
+export type FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetError = GetCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetErrors[keyof GetCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetErrors];
+export type FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetError = FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetErrors[keyof FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetErrors];
 
-export type GetCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetResponses = {
+export type FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetResponses = {
     /**
      * Successful Response
      */
     200: ProblemLanguageTemplateRead;
 };
 
-export type GetCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetResponse = GetCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetResponses[keyof GetCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetResponses];
+export type FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetResponse = FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetResponses[keyof FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetResponses];
 
 export type RunCodeApiCodingProblemsProblemIdRunPostData = {
     body: RunCodeRequest;
@@ -1556,7 +1556,7 @@ export type DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteR
 
 export type DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteResponse = DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteResponses[keyof DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteResponses];
 
-export type GetProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetData = {
+export type FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetData = {
     body?: never;
     path: {
         /**
@@ -1568,25 +1568,25 @@ export type GetProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetData = 
     url: '/api/coding-problems/{problem_id}/submissions';
 };
 
-export type GetProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetErrors = {
+export type FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetError = GetProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetErrors[keyof GetProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetErrors];
+export type FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetError = FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetErrors[keyof FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetErrors];
 
-export type GetProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetResponses = {
+export type FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetResponses = {
     /**
-     * Response Get Problem Submissions Api Coding Problems  Problem Id  Submissions Get
+     * Response Find Problem Submissions Api Coding Problems  Problem Id  Submissions Get
      *
      * Successful Response
      */
     200: Array<ProblemSubmissionHistoryRead>;
 };
 
-export type GetProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetResponse = GetProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetResponses[keyof GetProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetResponses];
+export type FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetResponse = FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetResponses[keyof FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetResponses];
 
 export type GetQuestionsForPhaseApiQuestionsPhaseIdAllGetData = {
     body?: never;

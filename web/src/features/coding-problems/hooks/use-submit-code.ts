@@ -1,6 +1,6 @@
 import { submitCodeApiCodingProblemsProblemIdSubmitPost } from "@/lib/api/generated"
 import type { RunCodeRequest } from "@/lib/api/generated"
-import { getProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetQueryKey } from "@/lib/api/generated/@tanstack/react-query.gen"
+import { findProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetQueryKey } from "@/lib/api/generated/@tanstack/react-query.gen"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 /**
@@ -23,7 +23,7 @@ export function useSubmitCode(problemId: number) {
     onSuccess: () =>
       queryClient.invalidateQueries({
         queryKey:
-          getProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetQueryKey(
+          findProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetQueryKey(
             { path: { problem_id: problemId } }
           ),
       }),
