@@ -66,7 +66,7 @@ def create_question(
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),
 ):
-    phase = phase_service.get_phase_for_user(db, phase_id, user_id)
+    phase = phase_service.get_mutable_phase_for_user(db, phase_id, user_id)
 
     return question_flows.add_question_to_interview(db, phase, custom_question, user_id)
 
@@ -78,7 +78,7 @@ def create_questions(
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),
 ):
-    phase = phase_service.get_phase_for_user(db, phase_id, user_id)
+    phase = phase_service.get_mutable_phase_for_user(db, phase_id, user_id)
 
     return question_flows.add_questions_to_interview(db, phase, batch_add)
 

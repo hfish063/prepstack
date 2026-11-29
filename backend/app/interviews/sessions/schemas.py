@@ -13,10 +13,10 @@ class PhaseQuestionConfig(CamelModel):
 
 
 class InterviewSessionCreate(CamelModel):
-    role: str
+    role: str = Field(min_length=1, max_length=100)
     experience_level: ExperienceLevel
-    topics: Optional[str] = None
-    description: Optional[str] = None
+    topics: Optional[str] = Field(default=None, max_length=300)
+    description: Optional[str] = Field(default=None, max_length=2000)
     question_counts: PhaseQuestionConfig = PhaseQuestionConfig()
 
 

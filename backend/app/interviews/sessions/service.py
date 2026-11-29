@@ -1,7 +1,7 @@
 from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Session, select
 
-from app.exceptions import ResourceNotFoundError
+from app.exceptions import ResourceConflictError, ResourceNotFoundError
 from app.enums import InterviewStatus
 from app.interviews.sessions.models import InterviewSession
 from app.interviews.sessions.schemas import InterviewSessionCreate
@@ -50,6 +50,21 @@ def get(db: Session, user_id: str, interview_id: int) -> InterviewSession:
 
     if not interview:
         raise ResourceNotFoundError("Interview session with this id does not exist.")
+
+    return interview
+
+
+def get_mutable(db: Session, user_id: str, interview_id: int) -> InterviewSession:
+    """Retrieve an in-progress interview.
+
+    Completed interviews are read-only, and cannot be modified.
+    """
+    interview = get(db, user_id, interview_id)
+
+    if interview.status == InterviewStatus.COMPLETED:
+        raise ResourceConflictError(
+            "This interview has already been completed and can no longer be modified."
+        )
 
     return interview
 

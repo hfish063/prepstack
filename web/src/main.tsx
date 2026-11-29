@@ -76,8 +76,8 @@ createRoot(document.getElementById("root")!).render(
       <ClerkProvider
         appearance={{ theme: shadcn }}
         publishableKey={CLERK_PUBLISHABLE_KEY}
-        signInUrl="/sign-in"
-        signUpUrl="/sign-up"
+        signInUrl="/auth/sign-in"
+        signUpUrl="/auth/sign-up"
         afterSignOutUrl="/"
       >
         <QueryClientProvider client={queryClient}>

@@ -1,6 +1,6 @@
-from typing import Optional
+from typing import Annotated, Optional
 
-from pydantic import Field
+from pydantic import Field, StringConstraints
 
 from app.schemas import CamelModel
 
@@ -17,10 +17,13 @@ class InterviewQuestionCreate(CamelModel):
     ordinal: int
 
 
+QuestionText = Annotated[str, StringConstraints(min_length=1, max_length=500)]
+
+
 class CustomQuestionAdd(CamelModel):
-    text: str
+    text: QuestionText
     save_to_question_bank: bool = False
 
 
 class CustomQuestionBatchAdd(CamelModel):
-    texts: list[str] = Field(min_length=1)
+    texts: list[QuestionText] = Field(min_length=1, max_length=20)

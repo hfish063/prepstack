@@ -20,7 +20,7 @@ class SavedQuestionCreate(CamelModel):
     content: str = Field(max_length=500, min_length=1)
     phase_type: PhaseType
     source_question_id: Optional[int] = None
-    tags: Optional[list[SavedQuestionTagCreate]] = None
+    tags: Optional[list[SavedQuestionTagCreate]] = Field(default=None, max_length=10)
 
 
 class SavedQuestionTagRead(CamelModel):
