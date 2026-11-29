@@ -9,6 +9,7 @@ from app.openai.prompts.strings import (
     SYSTEM_QUESTION_PROMPT,
     CODING_EVALUATION_PROMPT,
     QUESTION_ANALYSIS_PROMPT,
+    TOPIC_RECOMMENDATION_PROMPT,
 )
 
 MESSAGE_PROMPTS: dict[PhaseType, str] = {
@@ -43,3 +44,7 @@ def build_coding_evaluation_prompt() -> str:
 
 def build_question_analysis_prompt() -> str:
     return BASE_SYSTEM_PROMPT + "\n" + QUESTION_ANALYSIS_PROMPT
+
+
+def build_topic_recommendation_prompt() -> str:
+    return BASE_SYSTEM_PROMPT + "\n" + TOPIC_RECOMMENDATION_PROMPT

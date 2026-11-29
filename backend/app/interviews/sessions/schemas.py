@@ -30,3 +30,8 @@ class InterviewSessionRead(CamelModel):
     status: InterviewStatus
     created_at: datetime
     updated_at: datetime
+
+
+class TopicRecommendationRequest(CamelModel):
+    role: str = Field(min_length=1, max_length=100)
+    experience_level: ExperienceLevel

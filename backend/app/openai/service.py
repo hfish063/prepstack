@@ -1,7 +1,7 @@
 from collections import defaultdict
 
 from app.coding_problems.models import CodingProblem
-from app.enums import FeedbackType
+from app.enums import ExperienceLevel, FeedbackType
 from app.exceptions import UpstreamServiceError
 from app.interviews.evaluations.models import InterviewPhaseEvaluation
 from app.interviews.evaluations.schemas import (
@@ -25,6 +25,7 @@ from app.openai.prompts.context import (
     QuestionAnalysisContext,
     QuestionContext,
     QuestionTranscript,
+    TopicRecommendationContext,
     TranscriptMessage,
 )
 from app.openai.prompts.builders import (
@@ -35,12 +36,14 @@ from app.openai.prompts.builders import (
     build_question_analysis_prompt,
     build_question_prompt,
     build_coding_evaluation_prompt,
+    build_topic_recommendation_prompt,
 )
 from app.openai.schemas import (
     InterviewPhaseEvaluationResponse,
     InterviewSummaryResponse,
     CodingEvaluationResponse,
     QuestionAnalysisResponse,
+    TopicRecommendationResponse,
 )
 from app.questions.models import InterviewQuestion
 from app.questions.saved.models import SavedQuestion
@@ -273,3 +276,20 @@ def generate_question_analysis(
         raise UpstreamServiceError("Failed to generate a question analysis.")
 
     return response
+
+
+def generate_topic_recommendations(
+    role: str, experience_level: ExperienceLevel
+) -> list[str]:
+    """Recommends a list of interview topics for a provided candidate role and experience level."""
+    context = TopicRecommendationContext(role=role, experience_level=experience_level)
+    sys_prompt = build_topic_recommendation_prompt()
+
+    client = OpenAIClient(system_message=sys_prompt)
+
+    response = client.chat_parse(context, TopicRecommendationResponse)
+
+    if not response:
+        raise UpstreamServiceError("Failed to generate topic recommendations.")
+
+    return response.topics

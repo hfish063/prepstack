@@ -107,3 +107,10 @@ class QuestionAnalysisContext(PromptContext):
 
     question: str
     phase_type: PhaseType
+
+
+class TopicRecommendationContext(PromptContext):
+    """Context class used by the AI client to generate interview topic recommendations."""
+
+    role: str
+    experience_level: ExperienceLevel

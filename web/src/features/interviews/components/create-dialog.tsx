@@ -17,10 +17,15 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Button } from "@/components/ui/button"
-import { Plus } from "lucide-react"
+import { Plus, Sparkles } from "lucide-react"
 import { Spinner } from "@/components/ui/spinner"
 import { useCreateInterview } from "@/features/interviews/hooks/use-create-interview"
 import type { ExperienceLevel } from "@/lib/api/generated"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 // Mirrors PhaseQuestionConfig bounds on the backend
 const QUESTION_COUNT = { min: 1, max: 20, default: 5 }
@@ -123,11 +128,23 @@ export default function CreateInterviewDialog() {
             </Field>
             <Field>
               <FieldLabel>Topics</FieldLabel>
-              <Input
-                name="topics"
-                placeholder="(Comma-separated, e.g. React, Next.js, FastAPI)"
-                disabled={loading}
-              />
+              <div className="flex flex-row gap-4">
+                <Input
+                  name="topics"
+                  placeholder="(Comma-separated, e.g. React, Next.js, FastAPI)"
+                  disabled={loading}
+                />
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Button variant={"outline"} size={"icon"}>
+                        <Sparkles />
+                      </Button>
+                    }
+                  />
+                  <TooltipContent>Recommend Topics</TooltipContent>
+                </Tooltip>
+              </div>
             </Field>
             <Field>
               <FieldLabel>Description</FieldLabel>

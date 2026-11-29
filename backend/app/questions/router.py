@@ -68,9 +68,7 @@ def create_question(
 ):
     phase = phase_service.get_phase_for_user(db, phase_id, user_id)
 
-    return question_flows.add_question_to_interview(
-        db, phase, custom_question, user_id
-    )
+    return question_flows.add_question_to_interview(db, phase, custom_question, user_id)
 
 
 @router.post("/{phase_id}/batch", response_model=list[InterviewQuestionRead])

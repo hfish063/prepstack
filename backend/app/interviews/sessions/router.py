@@ -11,14 +11,15 @@ from app.interviews.sessions.flows import (
     create_interview_with_phases,
 )
 from app.interviews.notes.router import router as notes_router
-from app.interviews.sessions.schemas import InterviewSessionCreate, InterviewSessionRead
-from app.interviews.sessions.service import (
-    delete,
-    get_all,
-    get,
+from app.interviews.sessions.schemas import (
+    InterviewSessionCreate,
+    InterviewSessionRead,
+    TopicRecommendationRequest,
 )
+from app.interviews.sessions import service as interview_session_service
 from app.interviews.phases.schemas import InterviewPhaseRead
 from app.interviews.phases.service import get_phases_for_interview
+from app.openai import service as openai_service
 
 router = APIRouter(prefix="/interviews")
 router.include_router(notes_router)
@@ -31,7 +32,7 @@ def find_all_interview_sessions(
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),
 ):
-    return get_all(db, user_id, interview_status, limit)
+    return interview_session_service.get_all(db, user_id, interview_status, limit)
 
 
 @router.get("/{interview_id}", response_model=InterviewSessionRead)
@@ -40,7 +41,7 @@ def find_interview_session(
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),
 ):
-    interview = get(db, user_id, interview_id)
+    interview = interview_session_service.get(db, user_id, interview_id)
 
     return interview
 
@@ -56,15 +57,24 @@ def save_interview_session(
     return create_interview_with_phases(db, interview_create, user_id)
 
 
+@router.post("/topics/recommend", response_model=list[str])
+def recommend_topics(
+    request: TopicRecommendationRequest, user_id=Depends(get_current_user_id)
+):
+    return openai_service.generate_topic_recommendations(
+        request.role, request.experience_level
+    )
+
+
 @router.delete("/delete/{interview_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_interview_session(
     interview_id: int,
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),
 ):
-    interview = get(db, user_id, interview_id)
+    interview = interview_session_service.get(db, user_id, interview_id)
 
-    delete(db, interview)
+    interview_session_service.delete(db, interview)
 
 
 @router.get("/{interview_id}/phases", response_model=list[InterviewPhaseRead])
@@ -73,7 +83,7 @@ def find_phases_for_interview(
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),
 ):
-    interview = get(db, user_id, interview_id)
+    interview = interview_session_service.get(db, user_id, interview_id)
 
     return get_phases_for_interview(db, interview)
 
@@ -84,7 +94,7 @@ def complete_interview_session(
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),
 ):
-    interview = get(db, user_id, interview_id)
+    interview = interview_session_service.get(db, user_id, interview_id)
 
     return complete_interview(db, interview)
 
@@ -95,7 +105,7 @@ def get_interview_summary(
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),
 ):
-    interview = get(db, user_id, interview_id)
+    interview = interview_session_service.get(db, user_id, interview_id)
 
     return evaluation_flows.get_interview_summary(db, interview)
 
@@ -106,6 +116,6 @@ def evaluate_interview_session(
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),
 ):
-    interview = get(db, user_id, interview_id)
+    interview = interview_session_service.get(db, user_id, interview_id)
 
     return evaluation_flows.evaluate_interview(db, interview)
