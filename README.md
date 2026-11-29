@@ -6,18 +6,19 @@ Many computer science students face significant hurdles entering the job market 
 
 ## Architecture
 
-This is a mono-repo with two apps:
+This is a mono-repo with three parts:
 
-- **`web/`** — React- (Vite) app, using [Clerk](https://clerk.com) for authentication.
-- **`backend/`** — FastAPI app, using SQLModel + Alembic on Postgres for persistence, Clerk for auth verification, and the OpenAI API for interview generation.
+- **`web/`** — React (Vite) app, using [Clerk](https://clerk.com) for authentication.
+- **`backend/`** — FastAPI app, using SQLModel + Alembic on Postgres for persistence, Clerk for auth verification, and the OpenAI API for interview generation and evaluation.
+- **`judge0/`** — Docker Compose config for a self-hosted [Judge0](https://github.com/judge0/judge0) instance, which executes candidate code.
 
-The frontend talks to the backend's `/api` routes; the backend talks to Postgres and OpenAI.
+The frontend talks to the backend's `/api` routes; the backend talks to Postgres, OpenAI, and Judge0.
 
 ## Prerequisites
 
 - Python 3.14+
 - Node.js 20+
-- Docker (for a local Postgres instance)
+- Docker (for Postgres and Judge0)
 - A [Clerk](https://clerk.com) account and application
 - An [OpenAI](https://platform.openai.com) API key
 
@@ -31,7 +32,20 @@ Start a local Postgres instance:
 docker run --name prepstack -e POSTGRES_PASSWORD=password -e POSTGRES_DB=prepstack -p 5432:5432 -d postgres
 ```
 
-### 2. Backend
+### 2. Judge0
+
+Before starting Judge0, open `judge0/judge0.conf` and replace `REDIS_PASSWORD` and `POSTGRES_PASSWORD` with your own values.
+
+```bash
+cd judge0
+docker compose up -d
+```
+
+Judge0 listens on `http://localhost:2358`. It runs sandboxed code in privileged containers, so don't expose this port publicly.
+
+> Judge0 requires cgroup v1. On recent Linux distributions you may need to boot with `systemd.unified_cgroup_hierarchy=0`.
+
+### 3. Backend
 
 ```bash
 cd backend
@@ -41,31 +55,41 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Edit `backend/.env` and fill in:
+Edit `backend/.env`:
 
-- `DATABASE_URL` — connection string for the Postgres instance above (defaults match the `docker run` command)
-- `CLERK_SECRET_KEY` — from your Clerk dashboard
-- `OPENAI_API_KEY` — from your OpenAI account
+| Variable           | Description                                                                 |
+| ------------------ | --------------------------------------------------------------------------- |
+| `DATABASE_URL`     | Postgres connection string (defaults match the `docker run` command above)  |
+| `JUDGE0_URL`       | URL of your Judge0 instance (default `http://localhost:2358`)               |
+| `FRONTEND_URL`     | Origin the web app is served from; used for CORS and Clerk authorized parties |
+| `CLERK_SECRET_KEY` | From your Clerk dashboard                                                   |
+| `OPENAI_API_KEY`   | From your OpenAI account                                                    |
+| `OPENAI_MODEL`     | OpenAI model used for generation and evaluation (default `gpt-6-luna`)      |
+| `LOG_LEVEL`        | `INFO`, `WARN`, or `ERROR`                                                  |
 
-Apply the database migrations:
+Apply the database migrations, then seed the programming languages and coding problems:
 
 ```bash
 alembic upgrade head
+python -m app.cli seed
 ```
 
-### 3. Frontend
+Seeding is idempotent: existing languages and problems are skipped.
+
+### 4. Frontend
 
 ```bash
 cd web
 npm install
+cp .env.example .env.local
 ```
 
-Create `frontend/.env.local` with these environment variables:
+Edit `web/.env.local`:
 
-```
-VITE_CLERK_PUBLISHABLE_KEY=
-VITE_API_BASE_URL="http://localhost:8000"
-```
+| Variable                     | Description                                          |
+| ---------------------------- | ---------------------------------------------------- |
+| `VITE_CLERK_PUBLISHABLE_KEY` | From your Clerk dashboard                            |
+| `VITE_API_BASE_URL`          | URL of the backend (default `http://localhost:8000`) |
 
 ## Running the Application
 
@@ -82,3 +106,10 @@ npm run dev
 ```
 
 The frontend runs at `http://localhost:3000` and the backend API at `http://localhost:8000`.
+
+## Deploying
+
+- Serve the backend with `fastapi run app/main.py` (or `uvicorn app.main:app --host 0.0.0.0`).
+- Build the frontend with `npm run build` (the build regenerates the API client from `http://localhost:8000/openapi.json`, so the backend must be running) and serve `web/dist/` from any static host. Configure it to fall back to `index.html` so client-side routes work.
+- Set `FRONTEND_URL` in `backend/.env` to the origin the frontend is served from, and `VITE_API_BASE_URL` to the public backend URL **before** building the frontend.
+- In your Clerk dashboard, add your production domain and set the sign-in and sign-up URLs to `/auth/sign-in` and `/auth/sign-up`.

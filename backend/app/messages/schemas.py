@@ -1,11 +1,13 @@
 from datetime import datetime
 
+from pydantic import Field
+
 from app.enums import MessageKind, MessageRole
 from app.schemas import CamelModel
 
 
 class MessageCreate(CamelModel):
-    content: str
+    content: str = Field(min_length=1, max_length=5000)
 
 
 class MessageRead(CamelModel):

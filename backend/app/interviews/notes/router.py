@@ -9,6 +9,7 @@ from app.interviews.notes.schemas import (
     InterviewSessionNotesRead,
     InterviewSessionNotesUpdate,
 )
+from app.interviews.sessions import service as interview_session_service
 
 router = APIRouter(prefix="/interviews")
 
@@ -29,7 +30,9 @@ def save_interview_notes(
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),
 ):
-    return save(db, user_id, interview_id, notes)
+    interview = interview_session_service.get_mutable(db, user_id, interview_id)
+
+    return save(db, interview, notes)
 
 
 @router.put("/{interview_id}/notes/update", response_model=InterviewSessionNotesRead)
@@ -39,6 +42,7 @@ def update_interview_notes(
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),
 ):
+    interview_session_service.get_mutable(db, user_id, interview_id)
     notes = get(db, user_id, interview_id)
 
     return update(db, notes, notes_update)
@@ -50,4 +54,6 @@ def delete_interview_notes(
     db: Session = Depends(get_db),
     user_id=Depends(get_current_user_id),
 ):
+    interview_session_service.get_mutable(db, user_id, interview_id)
+
     delete(db, user_id, interview_id)

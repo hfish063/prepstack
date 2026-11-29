@@ -16,11 +16,12 @@ class OpenAIClient:
     def __init__(
         self,
         system_message: str,
-        model: str = "gpt-6-luna",
+        model: str | None = None,
     ):
-        self.api_key = get_settings().OPENAI_API_KEY
+        settings = get_settings()
+        self.api_key = settings.OPENAI_API_KEY
         self.system_message = system_message
-        self.model = model
+        self.model = model or settings.OPENAI_MODEL
 
     def chat_completion(
         self,

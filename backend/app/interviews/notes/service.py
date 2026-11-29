@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlmodel import Session, select
 
@@ -29,19 +31,10 @@ def get(db: Session, user_id: str, interview_id: int) -> InterviewSessionNotes:
 
 
 def save(
-    db: Session, user_id: str, interview_id: int, notes: InterviewSessionNotesCreate
+    db: Session, interview: InterviewSession, notes: InterviewSessionNotesCreate
 ) -> InterviewSessionNotes:
-    interview = db.exec(
-        select(InterviewSession).where(
-            InterviewSession.id == interview_id, InterviewSession.user_id == user_id
-        )
-    ).one_or_none()
-
-    if not interview:
-        raise ResourceNotFoundError("Interview session with this id does not exist.")
-
     interview_notes = InterviewSessionNotes(
-        **notes.model_dump(), interview_id=interview_id
+        **notes.model_dump(), interview_id=interview.id
     )
     try:
         db.add(interview_notes)
@@ -64,6 +57,7 @@ def update(
 ) -> InterviewSessionNotes:
     update_data = notes_update.model_dump(exclude_unset=True)
     notes.sqlmodel_update(update_data)
+    notes.updated_at = datetime.now(timezone.utc)
 
     db.add(notes)
     db.commit()

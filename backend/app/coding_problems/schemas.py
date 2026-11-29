@@ -1,5 +1,7 @@
 from datetime import datetime
 
+from pydantic import Field
+
 from app.enums import Difficulty
 from app.schemas import CamelModel
 from app.test_cases.schemas import ProblemExampleRead
@@ -29,5 +31,5 @@ class CodingProblemSummaryRead(CamelModel):
 
 
 class RunCodeRequest(CamelModel):
-    source_code: str
+    source_code: str = Field(min_length=1, max_length=50_000)
     language_id: int
