@@ -134,9 +134,9 @@ function InterviewPhaseIndicatorIcon({
   let icon = <Circle className="text-muted-foreground" />
 
   if (phase.status === "completed") {
-    icon = <CircleCheck className="text-confirmation" />
+    icon = <CircleCheck className="text-success" />
   } else if (phase.status === "in_progress") {
-    icon = <CircleDot className="text-pending" />
+    icon = <CircleDot className="text-warn" />
   }
 
   return icon

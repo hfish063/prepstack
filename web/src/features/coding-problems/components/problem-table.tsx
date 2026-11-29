@@ -9,9 +9,9 @@ import {
 } from "@/components/ui/table"
 import { Circle } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Link } from "@tanstack/react-router"
 import DifficultyLabel from "./difficulty"
 import type { CodingProblemSummaryRead } from "@/lib/api/generated"
+import { useNavigate } from "@tanstack/react-router"
 
 type CodingProblemTableProps = {
   codingProblems: CodingProblemSummaryRead[]
@@ -20,6 +20,8 @@ type CodingProblemTableProps = {
 export default function CodingProblemTable({
   codingProblems,
 }: CodingProblemTableProps) {
+  const navigate = useNavigate()
+
   if (codingProblems.length == 0) {
     return
   }
@@ -36,28 +38,30 @@ export default function CodingProblemTable({
         </TableHeader>
         <TableBody>
           {codingProblems.map((problem) => (
-            <Link
+            <TableRow
               key={problem.id}
-              to="/playground/problem/$problemId"
-              params={{ problemId: problem.id }}
-              className="contents"
+              className="cursor-pointer"
+              onClick={() =>
+                navigate({
+                  to: "/playground/problem/$problemId",
+                  params: { problemId: problem.id },
+                })
+              }
             >
-              <TableRow>
-                <TableCell>
-                  <Button
-                    variant={"ghost"}
-                    size={"icon-sm"}
-                    className="text-muted-foreground"
-                  >
-                    <Circle />
-                  </Button>
-                </TableCell>
-                <TableCell>{problem.title}</TableCell>
-                <TableCell>
-                  <DifficultyLabel difficulty={problem.difficulty} />
-                </TableCell>
-              </TableRow>
-            </Link>
+              <TableCell>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  className="text-muted-foreground"
+                >
+                  <Circle />
+                </Button>
+              </TableCell>
+              <TableCell>{problem.title}</TableCell>
+              <TableCell>
+                <DifficultyLabel difficulty={problem.difficulty} />
+              </TableCell>
+            </TableRow>
           ))}
         </TableBody>
       </Table>

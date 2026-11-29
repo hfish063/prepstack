@@ -241,7 +241,7 @@ export default function EditorPanel({
             {isRunning ? <Spinner /> : <Play />}
           </Button>
           <Button
-            variant={"confirmation"}
+            variant={"success"}
             onClick={handleSubmitCode}
             disabled={isRunning || isSubmissionLoading}
           >

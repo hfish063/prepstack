@@ -5,16 +5,16 @@ type DifficultyLabel = {
 }
 
 export default function DifficultyLabel({ difficulty }: DifficultyLabel) {
-  let textColor = "confirmation"
+  let textColor = "text-success"
 
   if (difficulty == "medium") {
-    textColor = "warning"
+    textColor = "text-warn"
   } else if (difficulty == "hard") {
-    textColor = "destructive"
+    textColor = "text-destructive"
   }
 
   return (
-    <p className={`font-semibold text-${textColor}`}>
+    <p className={`font-semibold ${textColor}`}>
       {difficulty[0].toUpperCase() + difficulty.slice(1)}
     </p>
   )

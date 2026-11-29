@@ -69,7 +69,7 @@ function RouteComponent() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Coding Problems</h1>
+      <h1 className="text-4xl font-semibold">Coding Problems</h1>
       <p className="text-muted-foreground">
         Practice structured coding problems outside of mock interview sessions.
       </p>

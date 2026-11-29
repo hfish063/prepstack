@@ -41,7 +41,7 @@ export default function AnalysisResults() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-confirmation">
+            <CardTitle className="text-success">
               Optimal Response
             </CardTitle>
             <CardDescription>

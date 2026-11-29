@@ -51,7 +51,7 @@ function DashboardPage() {
             <Link
               to="/interviews/$interviewId"
               params={{ interviewId: resumeInterview.id }}
-              className={buttonVariants({ variant: "confirmation" })}
+              className={buttonVariants({ variant: "success" })}
             >
               <Play /> Resume
             </Link>

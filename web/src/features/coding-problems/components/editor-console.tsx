@@ -51,7 +51,7 @@ function SubmissionContent({ submission }: SubmissionContentProps) {
     <div className="flex flex-col gap-4 p-4">
       <div className="flex flex-row items-center justify-between">
         {submission.accepted ? (
-          <p className="text-lg text-confirmation">Accepted</p>
+          <p className="text-lg text-success">Accepted</p>
         ) : (
           <p className="text-lg text-destructive">Failed</p>
         )}
@@ -114,7 +114,7 @@ function RunResultContent({ runResults, examples }: RunResultContentProps) {
             <p
               className={
                 status === "accepted"
-                  ? "text-lg text-confirmation"
+                  ? "text-lg text-success"
                   : "text-lg text-destructive"
               }
             >
@@ -140,7 +140,7 @@ function ExampleTabsLine({ results }: ExampleTabsLineProps) {
         {results.map((result, index) => (
           <TabsTrigger key={result.example.id} value={result.example.id}>
             {result.passed ? (
-              <Check className="text-confirmation" />
+              <Check className="text-success" />
             ) : (
               <X className="text-destructive" />
             )}
@@ -165,7 +165,7 @@ type ExampleTabContentProps = {
 function ExampleTabContent({ testCase, runResult }: ExampleTabContentProps) {
   const borderClass = cn(
     "h-13 rounded-none border-l-4 p-4",
-    runResult.passed ? "border-l-confirmation" : "border-l-destructive"
+    runResult.passed ? "border-l-success" : "border-l-destructive"
   )
   const expectedOutput = testCase.expectedOutput
   const candidateOutput = runResult.actualOutput

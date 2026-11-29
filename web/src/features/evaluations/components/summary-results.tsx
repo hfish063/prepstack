@@ -117,13 +117,13 @@ function KeyStrengthsCard({ summary }: InterviewSummaryProps) {
     <Card>
       <CardHeader>
         <CardTitle className="flex flex-row gap-2">
-          <CheckCircle className="text-confirmation" />
+          <CheckCircle className="text-success" />
           Key Strengths
         </CardTitle>
         <CardDescription>
           <ul className="list-disc pl-3">
             {strengths.map((strength, index) => (
-              <li key={index} className="marker:text-confirmation">
+              <li key={index} className="marker:text-success">
                 {strength.content}
               </li>
             ))}
@@ -147,13 +147,13 @@ function AreasToImproveCard({ summary }: InterviewSummaryProps) {
     <Card>
       <CardHeader>
         <CardTitle className="flex flex-row gap-2">
-          <CircleExclamationPoint className="text-pending" />
+          <CircleExclamationPoint className="text-warn" />
           Areas to Improve
         </CardTitle>
         <CardDescription>
           <ul className="list-disc pl-3">
             {improvements.map((improvement, index) => (
-              <li key={index} className="marker:text-pending">
+              <li key={index} className="marker:text-warn">
                 {improvement.content}
               </li>
             ))}

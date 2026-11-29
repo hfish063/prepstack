@@ -80,7 +80,7 @@ export default function SubmissionsPanel({
                   <TableCell>
                     <div className="flex flex-col gap-2">
                       {submission.accepted ? (
-                        <p className="font-semibold text-confirmation">
+                        <p className="font-semibold text-success">
                           Accepted
                         </p>
                       ) : (
@@ -154,7 +154,7 @@ function SubmissionPanel({ submission }: SubmissionPanelProps) {
           <h1
             className={cn(
               "text-2xl font-semibold",
-              submission.accepted ? "text-confirmation" : "text-destructive"
+              submission.accepted ? "text-success" : "text-destructive"
             )}
           >
             {submission.accepted ? "Accepted" : "Failed"}
