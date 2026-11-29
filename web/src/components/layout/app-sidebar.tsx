@@ -1,4 +1,10 @@
-import { Database, Layers, LayoutDashboard, MessageSquare } from "lucide-react"
+import {
+  Database,
+  Layers,
+  LayoutDashboard,
+  MessageSquare,
+  SquareTerminal,
+} from "lucide-react"
 import {
   Sidebar,
   SidebarContent,
@@ -14,6 +20,7 @@ const SIDEBAR_LINKS = [
   { icon: LayoutDashboard, link: "/dashboard", label: "Dashboard" },
   { icon: MessageSquare, link: "/interviews", label: "Interviews" },
   { icon: Database, link: "/question-bank", label: "Question Bank" },
+  { icon: SquareTerminal, link: "/playground", label: "Code Playground" },
 ]
 
 export default function AppSidebar() {
