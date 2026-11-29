@@ -1,0 +1,2641 @@
+{
+  "languages": [
+    {
+      "name": "Python",
+      "is_enabled": true,
+      "judge0_language_id": 71,
+      "extension": "py"
+    }
+  ],
+  "problems": [
+    {
+      "optimal_time_complexity": null,
+      "is_published": true,
+      "title": "Two Sum",
+      "prompt": "Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.\n\nYou may assume that each input has exactly one solution, and you may not use the same element twice.\n\nYou can return the answer in any order.",
+      "optimal_space_complexity": null,
+      "difficulty": "easy",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              2,
+              7,
+              11,
+              15
+            ],
+            "target": 9
+          },
+          "explanation": "Because nums[0] + nums[1] == 9, we return [0, 1].",
+          "expected_output": [
+            0,
+            1
+          ],
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              3,
+              2,
+              4
+            ],
+            "target": 6
+          },
+          "explanation": null,
+          "expected_output": [
+            1,
+            2
+          ],
+          "hidden": false
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              3,
+              3
+            ],
+            "target": 6
+          },
+          "explanation": null,
+          "expected_output": [
+            0,
+            1
+          ],
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "target": 9
+          },
+          "explanation": null,
+          "expected_output": [
+            3,
+            4
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              -1,
+              -2,
+              -3,
+              -4,
+              -5
+            ],
+            "target": -8
+          },
+          "explanation": null,
+          "expected_output": [
+            2,
+            4
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              0,
+              4,
+              3,
+              0
+            ],
+            "target": 0
+          },
+          "explanation": null,
+          "expected_output": [
+            0,
+            3
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "nums": [
+              -3,
+              4,
+              3,
+              90
+            ],
+            "target": 0
+          },
+          "explanation": null,
+          "expected_output": [
+            0,
+            2
+          ],
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        # Write your solution here\n        pass\n",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.twoSum(data[\"nums\"], data[\"target\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Valid Palindrome",
+      "prompt": "Given a string `s`, return `true` if it reads the same forwards and backwards once every letter is lowercased and every character that is not a letter or digit is removed. Otherwise return `false`.\n\nAn empty string counts as a palindrome.",
+      "optimal_space_complexity": "O(1)",
+      "difficulty": "easy",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "s": "A man, a plan, a canal: Panama"
+          },
+          "explanation": "After cleaning, the string becomes \"amanaplanacanalpanama\".",
+          "expected_output": true,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "s": "race a car"
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": false
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "s": " "
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "s": "0P"
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "s": "ab_a"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "s": "No 'x' in Nixon"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "s": "a"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "s": ".,"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        },
+        {
+          "ordinal": 5,
+          "input": {
+            "s": "Was it a car or a cat I saw?"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.isPalindrome(data[\"s\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Valid Anagram",
+      "prompt": "Given two strings `s` and `t`, return `true` if `t` uses exactly the same characters as `s`, each the same number of times, and `false` otherwise.",
+      "optimal_space_complexity": "O(1)",
+      "difficulty": "easy",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "s": "anagram",
+            "t": "nagaram"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "s": "rat",
+            "t": "car"
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "s": "a",
+            "t": "ab"
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "s": "",
+            "t": ""
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "s": "aacc",
+            "t": "ccac"
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "s": "listen",
+            "t": "silent"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "s": "abc",
+            "t": "cba"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.isAnagram(data[\"s\"], data[\"t\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Contains Duplicate",
+      "prompt": "Given an integer array `nums`, return `true` if any value appears more than once, and `false` if every element is distinct.",
+      "optimal_space_complexity": "O(n)",
+      "difficulty": "easy",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              1,
+              2,
+              3,
+              1
+            ]
+          },
+          "explanation": "The value 1 appears twice.",
+          "expected_output": true,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": false
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              1,
+              1,
+              1,
+              3,
+              3,
+              4,
+              3,
+              2,
+              4,
+              2
+            ]
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              -1,
+              -1
+            ]
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              0,
+              4,
+              5,
+              0,
+              3,
+              6
+            ]
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "nums": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "nums": [
+              1000000000,
+              -1000000000,
+              1000000000
+            ]
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.containsDuplicate(data[\"nums\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Best Time to Buy and Sell Stock",
+      "prompt": "You are given an array `prices` where `prices[i]` is the price of a stock on day `i`.\n\nChoose one day to buy and a later day to sell. Return the maximum profit you can make from that single transaction, or `0` if no profitable transaction exists.",
+      "optimal_space_complexity": "O(1)",
+      "difficulty": "easy",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "prices": [
+              7,
+              1,
+              5,
+              3,
+              6,
+              4
+            ]
+          },
+          "explanation": "Buy on day 1 (price 1) and sell on day 4 (price 6) for a profit of 5.",
+          "expected_output": 5,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "prices": [
+              7,
+              6,
+              4,
+              3,
+              1
+            ]
+          },
+          "explanation": "Prices only fall, so no profitable transaction exists.",
+          "expected_output": 0,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "prices": [
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": 0,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "prices": [
+              2,
+              4,
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": 2,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "prices": [
+              3,
+              2,
+              6,
+              5,
+              0,
+              3
+            ]
+          },
+          "explanation": null,
+          "expected_output": 4,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "prices": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "explanation": null,
+          "expected_output": 4,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "prices": [
+              2,
+              1,
+              2,
+              1,
+              0,
+              1,
+              2
+            ]
+          },
+          "explanation": null,
+          "expected_output": 2,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.maxProfit(data[\"prices\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Valid Parentheses",
+      "prompt": "Given a string `s` containing only the characters `(`, `)`, `{`, `}`, `[` and `]`, return `true` if the brackets are valid.\n\nA string is valid when every opening bracket is closed by the same type of bracket, and brackets close in the reverse order they were opened.",
+      "optimal_space_complexity": "O(n)",
+      "difficulty": "easy",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "s": "()"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "s": "()[]{}"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": false
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "s": "(]"
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": false
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "s": "([])"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "s": "("
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "s": "]"
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "s": "([)]"
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "s": "{[]}"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "s": "(((())))[]{}"
+          },
+          "explanation": null,
+          "expected_output": true,
+          "hidden": true
+        },
+        {
+          "ordinal": 5,
+          "input": {
+            "s": "(()"
+          },
+          "explanation": null,
+          "expected_output": false,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "class Solution:\n    def isValid(self, s: str) -> bool:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.isValid(data[\"s\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Missing Number",
+      "prompt": "Given an array `nums` of `n` distinct numbers taken from the range `[0, n]`, return the one number in that range that is missing from the array.",
+      "optimal_space_complexity": "O(1)",
+      "difficulty": "easy",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              3,
+              0,
+              1
+            ]
+          },
+          "explanation": "n = 3, so the range is [0, 3]. The number 2 is missing.",
+          "expected_output": 2,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              0,
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": 2,
+          "hidden": false
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              9,
+              6,
+              4,
+              2,
+              3,
+              5,
+              7,
+              0,
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": 8,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              0
+            ]
+          },
+          "explanation": null,
+          "expected_output": 1,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": 0,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "explanation": null,
+          "expected_output": 0,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "nums": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ]
+          },
+          "explanation": null,
+          "expected_output": 6,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "nums": [
+              0,
+              2
+            ]
+          },
+          "explanation": null,
+          "expected_output": 1,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.missingNumber(data[\"nums\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Climbing Stairs",
+      "prompt": "You are climbing a staircase that takes `n` steps to reach the top. Each move you climb either 1 or 2 steps.\n\nReturn the number of distinct ways to reach the top.",
+      "optimal_space_complexity": "O(1)",
+      "difficulty": "easy",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "n": 2
+          },
+          "explanation": "Either 1 + 1 or 2.",
+          "expected_output": 2,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "n": 3
+          },
+          "explanation": "1 + 1 + 1, 1 + 2, or 2 + 1.",
+          "expected_output": 3,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "n": 1
+          },
+          "explanation": null,
+          "expected_output": 1,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "n": 4
+          },
+          "explanation": null,
+          "expected_output": 5,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "n": 5
+          },
+          "explanation": null,
+          "expected_output": 8,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "n": 10
+          },
+          "explanation": null,
+          "expected_output": 89,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "n": 45
+          },
+          "explanation": null,
+          "expected_output": 1836311903,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.climbStairs(data[\"n\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(log n)",
+      "is_published": true,
+      "title": "Binary Search",
+      "prompt": "Given an array of distinct integers `nums` sorted in ascending order and an integer `target`, return the index of `target` in `nums`, or `-1` if it is not present.\n\nYour solution should run in `O(log n)` time.",
+      "optimal_space_complexity": "O(1)",
+      "difficulty": "easy",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              -1,
+              0,
+              3,
+              5,
+              9,
+              12
+            ],
+            "target": 9
+          },
+          "explanation": "9 is at index 4.",
+          "expected_output": 4,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              -1,
+              0,
+              3,
+              5,
+              9,
+              12
+            ],
+            "target": 2
+          },
+          "explanation": "2 does not appear in nums.",
+          "expected_output": -1,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              5
+            ],
+            "target": 5
+          },
+          "explanation": null,
+          "expected_output": 0,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              5
+            ],
+            "target": -5
+          },
+          "explanation": null,
+          "expected_output": -1,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13
+            ],
+            "target": 1
+          },
+          "explanation": null,
+          "expected_output": 0,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "nums": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13
+            ],
+            "target": 13
+          },
+          "explanation": null,
+          "expected_output": 6,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "nums": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "target": 7
+          },
+          "explanation": null,
+          "expected_output": -1,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.search(data[\"nums\"], data[\"target\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Majority Element",
+      "prompt": "Given an array `nums` of size `n`, return the majority element: the value that appears more than `n / 2` times.\n\nYou may assume the majority element always exists.",
+      "optimal_space_complexity": "O(1)",
+      "difficulty": "easy",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              3,
+              2,
+              3
+            ]
+          },
+          "explanation": null,
+          "expected_output": 3,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              2,
+              2,
+              1,
+              1,
+              1,
+              2,
+              2
+            ]
+          },
+          "explanation": null,
+          "expected_output": 2,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": 1,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              6,
+              5,
+              5
+            ]
+          },
+          "explanation": null,
+          "expected_output": 5,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              -1,
+              -1,
+              2,
+              -1
+            ]
+          },
+          "explanation": null,
+          "expected_output": -1,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "nums": [
+              4,
+              4,
+              4,
+              1,
+              2,
+              4,
+              3
+            ]
+          },
+          "explanation": null,
+          "expected_output": 4,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "nums": [
+              8,
+              9,
+              8,
+              9,
+              8
+            ]
+          },
+          "explanation": null,
+          "expected_output": 8,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def majorityElement(self, nums: List[int]) -> int:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.majorityElement(data[\"nums\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n * k log k)",
+      "is_published": true,
+      "title": "Group Anagrams",
+      "prompt": "Given an array of strings `strs`, group the strings that are anagrams of each other.\n\nYou may return the groups, and the strings within each group, in any order.",
+      "optimal_space_complexity": "O(n * k)",
+      "difficulty": "medium",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "strs": [
+              "eat",
+              "tea",
+              "tan",
+              "ate",
+              "nat",
+              "bat"
+            ]
+          },
+          "explanation": "\"bat\" has no anagram in the list, while \"nat\"/\"tan\" and \"ate\"/\"eat\"/\"tea\" each form a group.",
+          "expected_output": [
+            [
+              "ate",
+              "eat",
+              "tea"
+            ],
+            [
+              "bat"
+            ],
+            [
+              "nat",
+              "tan"
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "strs": [
+              ""
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            [
+              ""
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "strs": [
+              "a"
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            [
+              "a"
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "strs": [
+              "",
+              ""
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            [
+              "",
+              ""
+            ]
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "strs": [
+              "abc",
+              "bca",
+              "cab",
+              "xyz",
+              "zyx",
+              "q"
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            [
+              "abc",
+              "bca",
+              "cab"
+            ],
+            [
+              "q"
+            ],
+            [
+              "xyz",
+              "zyx"
+            ]
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "strs": [
+              "ab",
+              "ba",
+              "abc",
+              "cba",
+              "a"
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            [
+              "a"
+            ],
+            [
+              "ab",
+              "ba"
+            ],
+            [
+              "abc",
+              "cba"
+            ]
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "strs": [
+              "listen",
+              "silent",
+              "enlist",
+              "google",
+              "gogole"
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            [
+              "enlist",
+              "listen",
+              "silent"
+            ],
+            [
+              "gogole",
+              "google"
+            ]
+          ],
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.groupAnagrams(data[\"strs\"])\n    result = sorted(sorted(group) for group in result)\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Top K Frequent Elements",
+      "prompt": "Given an integer array `nums` and an integer `k`, return the `k` most frequent elements.\n\nThe answer is guaranteed to be unique, and you may return it in any order.",
+      "optimal_space_complexity": "O(n)",
+      "difficulty": "medium",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "k": 2,
+            "nums": [
+              1,
+              1,
+              1,
+              2,
+              2,
+              3
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            1,
+            2
+          ],
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "k": 1,
+            "nums": [
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            1
+          ],
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "k": 3,
+            "nums": [
+              4,
+              4,
+              4,
+              4,
+              5,
+              5,
+              5,
+              6,
+              6,
+              7
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            4,
+            5,
+            6
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "k": 1,
+            "nums": [
+              -1,
+              -1,
+              2,
+              2,
+              2,
+              3
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            2
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "k": 2,
+            "nums": [
+              5,
+              3,
+              1,
+              1,
+              1,
+              3,
+              73,
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            1,
+            3
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "k": 3,
+            "nums": [
+              9,
+              8,
+              7
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            7,
+            8,
+            9
+          ],
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.topKFrequent(data[\"nums\"], data[\"k\"])\n    result = sorted(result)\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Product of Array Except Self",
+      "prompt": "Given an integer array `nums`, return an array `answer` where `answer[i]` is the product of every element of `nums` except `nums[i]`.\n\nSolve it in `O(n)` time without using division.",
+      "optimal_space_complexity": "O(1) extra",
+      "difficulty": "medium",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            24,
+            12,
+            8,
+            6
+          ],
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              -1,
+              1,
+              0,
+              -3,
+              3
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              2,
+              3
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            3,
+            2
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              0,
+              0
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              5,
+              0,
+              2
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            0,
+            10,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "nums": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "nums": [
+              -2,
+              -3,
+              4,
+              5
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            -60,
+            -40,
+            30,
+            24
+          ],
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.productExceptSelf(data[\"nums\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Longest Substring Without Repeating Characters",
+      "prompt": "Given a string `s`, return the length of the longest substring that contains no repeated characters.",
+      "optimal_space_complexity": "O(min(n, m))",
+      "difficulty": "medium",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "s": "abcabcbb"
+          },
+          "explanation": "The answer is \"abc\", with length 3.",
+          "expected_output": 3,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "s": "bbbbb"
+          },
+          "explanation": "The answer is \"b\", with length 1.",
+          "expected_output": 1,
+          "hidden": false
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "s": "pwwkew"
+          },
+          "explanation": "The answer is \"wke\". \"pwke\" is a subsequence, not a substring.",
+          "expected_output": 3,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "s": ""
+          },
+          "explanation": null,
+          "expected_output": 0,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "s": " "
+          },
+          "explanation": null,
+          "expected_output": 1,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "s": "dvdf"
+          },
+          "explanation": null,
+          "expected_output": 3,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "s": "abba"
+          },
+          "explanation": null,
+          "expected_output": 2,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "s": "tmmzuxt"
+          },
+          "explanation": null,
+          "expected_output": 5,
+          "hidden": true
+        },
+        {
+          "ordinal": 5,
+          "input": {
+            "s": "abcdefghijklmnopqrstuvwxyz"
+          },
+          "explanation": null,
+          "expected_output": 26,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.lengthOfLongestSubstring(data[\"s\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Container With Most Water",
+      "prompt": "You are given an integer array `height` of length `n`. Line `i` is drawn vertically from `(i, 0)` to `(i, height[i])`.\n\nPick two lines that, together with the x-axis, form a container. Return the maximum amount of water such a container can hold.",
+      "optimal_space_complexity": "O(1)",
+      "difficulty": "medium",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "height": [
+              1,
+              8,
+              6,
+              2,
+              5,
+              4,
+              8,
+              3,
+              7
+            ]
+          },
+          "explanation": "The lines at indices 1 and 8 hold min(8, 7) * 7 = 49 units.",
+          "expected_output": 49,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "height": [
+              1,
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": 1,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "height": [
+              4,
+              3,
+              2,
+              1,
+              4
+            ]
+          },
+          "explanation": null,
+          "expected_output": 16,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "height": [
+              1,
+              2,
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": 2,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "height": [
+              2,
+              3,
+              4,
+              5,
+              18,
+              17,
+              6
+            ]
+          },
+          "explanation": null,
+          "expected_output": 17,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "height": [
+              0,
+              0
+            ]
+          },
+          "explanation": null,
+          "expected_output": 0,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "height": [
+              1,
+              2,
+              4,
+              3
+            ]
+          },
+          "explanation": null,
+          "expected_output": 4,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def maxArea(self, height: List[int]) -> int:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.maxArea(data[\"height\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n^2)",
+      "is_published": true,
+      "title": "3Sum",
+      "prompt": "Given an integer array `nums`, return every unique triplet `[nums[i], nums[j], nums[k]]` where `i`, `j` and `k` are distinct indices and the three values sum to `0`.\n\nThe result must not contain duplicate triplets. You may return the triplets, and the values within each triplet, in any order.",
+      "optimal_space_complexity": "O(1) extra",
+      "difficulty": "medium",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              -1,
+              0,
+              1,
+              2,
+              -1,
+              -4
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            [
+              -1,
+              -1,
+              2
+            ],
+            [
+              -1,
+              0,
+              1
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              0,
+              1,
+              1
+            ]
+          },
+          "explanation": "No triplet sums to 0.",
+          "expected_output": [],
+          "hidden": false
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              0,
+              0,
+              0
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              -2,
+              0,
+              1,
+              1,
+              2
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            [
+              -2,
+              0,
+              2
+            ],
+            [
+              -2,
+              1,
+              1
+            ]
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              1,
+              2,
+              -2,
+              -1
+            ]
+          },
+          "explanation": null,
+          "expected_output": [],
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "nums": [
+              -4,
+              -2,
+              -2,
+              -2,
+              0,
+              1,
+              2,
+              2,
+              2,
+              3,
+              3,
+              4,
+              4,
+              6,
+              6
+            ]
+          },
+          "explanation": null,
+          "expected_output": [
+            [
+              -4,
+              -2,
+              6
+            ],
+            [
+              -4,
+              0,
+              4
+            ],
+            [
+              -4,
+              1,
+              3
+            ],
+            [
+              -4,
+              2,
+              2
+            ],
+            [
+              -2,
+              -2,
+              4
+            ],
+            [
+              -2,
+              0,
+              2
+            ]
+          ],
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "nums": [
+              3,
+              -2,
+              1,
+              0
+            ]
+          },
+          "explanation": null,
+          "expected_output": [],
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.threeSum(data[\"nums\"])\n    result = sorted(sorted(triplet) for triplet in result)\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(amount * coins)",
+      "is_published": true,
+      "title": "Coin Change",
+      "prompt": "You are given an array `coins` of coin denominations and a target `amount`.\n\nReturn the fewest coins needed to make up exactly `amount`, or `-1` if it cannot be done. You have an unlimited supply of each coin.",
+      "optimal_space_complexity": "O(amount)",
+      "difficulty": "medium",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "coins": [
+              1,
+              2,
+              5
+            ],
+            "amount": 11
+          },
+          "explanation": "11 = 5 + 5 + 1.",
+          "expected_output": 3,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "coins": [
+              2
+            ],
+            "amount": 3
+          },
+          "explanation": null,
+          "expected_output": -1,
+          "hidden": false
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "coins": [
+              1
+            ],
+            "amount": 0
+          },
+          "explanation": null,
+          "expected_output": 0,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "coins": [
+              1
+            ],
+            "amount": 2
+          },
+          "explanation": null,
+          "expected_output": 2,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "coins": [
+              2,
+              5,
+              10,
+              1
+            ],
+            "amount": 27
+          },
+          "explanation": null,
+          "expected_output": 4,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "coins": [
+              186,
+              419,
+              83,
+              408
+            ],
+            "amount": 6249
+          },
+          "explanation": null,
+          "expected_output": 20,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "coins": [
+              3,
+              7
+            ],
+            "amount": 5
+          },
+          "explanation": null,
+          "expected_output": -1,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "coins": [
+              1,
+              3,
+              4
+            ],
+            "amount": 6
+          },
+          "explanation": null,
+          "expected_output": 2,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.coinChange(data[\"coins\"], data[\"amount\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(m * n)",
+      "is_published": true,
+      "title": "Number of Islands",
+      "prompt": "Given an `m x n` grid of `\"1\"` (land) and `\"0\"` (water), return the number of islands.\n\nAn island is a group of land cells connected horizontally or vertically. Everything outside the grid is water.",
+      "optimal_space_complexity": "O(m * n)",
+      "difficulty": "medium",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "grid": [
+              [
+                "1",
+                "1",
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "explanation": null,
+          "expected_output": 1,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "grid": [
+              [
+                "1",
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "1"
+              ]
+            ]
+          },
+          "explanation": null,
+          "expected_output": 3,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "grid": [
+              [
+                "0"
+              ]
+            ]
+          },
+          "explanation": null,
+          "expected_output": 0,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "grid": [
+              [
+                "1"
+              ]
+            ]
+          },
+          "explanation": null,
+          "expected_output": 1,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "grid": [
+              [
+                "1",
+                "0",
+                "1",
+                "0",
+                "1"
+              ]
+            ]
+          },
+          "explanation": null,
+          "expected_output": 3,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "grid": [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1"
+              ]
+            ]
+          },
+          "explanation": null,
+          "expected_output": 2,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "grid": [
+              [
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "1"
+              ]
+            ]
+          },
+          "explanation": null,
+          "expected_output": 1,
+          "hidden": true
+        },
+        {
+          "ordinal": 5,
+          "input": {
+            "grid": [
+              [
+                "1",
+                "0",
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "1",
+                "0",
+                "1"
+              ]
+            ]
+          },
+          "explanation": null,
+          "expected_output": 4,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.numIslands(data[\"grid\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Longest Consecutive Sequence",
+      "prompt": "Given an unsorted integer array `nums`, return the length of the longest run of consecutive integers that can be formed from its elements.\n\nYour solution should run in `O(n)` time.",
+      "optimal_space_complexity": "O(n)",
+      "difficulty": "medium",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": [
+              100,
+              4,
+              200,
+              1,
+              3,
+              2
+            ]
+          },
+          "explanation": "The longest run is [1, 2, 3, 4].",
+          "expected_output": 4,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              0,
+              3,
+              7,
+              2,
+              5,
+              8,
+              4,
+              6,
+              0,
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": 9,
+          "hidden": false
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              1,
+              0,
+              1,
+              2
+            ]
+          },
+          "explanation": null,
+          "expected_output": 3,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "nums": []
+          },
+          "explanation": null,
+          "expected_output": 0,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "nums": [
+              5
+            ]
+          },
+          "explanation": null,
+          "expected_output": 1,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "nums": [
+              10,
+              30,
+              20
+            ]
+          },
+          "explanation": null,
+          "expected_output": 1,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "nums": [
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              5,
+              6
+            ]
+          },
+          "explanation": null,
+          "expected_output": 5,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "nums": [
+              9,
+              1,
+              4,
+              7,
+              3,
+              -1,
+              0,
+              5,
+              8,
+              -1,
+              6
+            ]
+          },
+          "explanation": null,
+          "expected_output": 7,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.longestConsecutive(data[\"nums\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    },
+    {
+      "optimal_time_complexity": "O(n)",
+      "is_published": true,
+      "title": "Trapping Rain Water",
+      "prompt": "Given `n` non-negative integers describing an elevation map where each bar has width `1`, return how many units of rain water the map traps after it rains.",
+      "optimal_space_complexity": "O(1)",
+      "difficulty": "hard",
+      "test_cases": [
+        {
+          "ordinal": 0,
+          "input": {
+            "height": [
+              0,
+              1,
+              0,
+              2,
+              1,
+              0,
+              1,
+              3,
+              2,
+              1,
+              2,
+              1
+            ]
+          },
+          "explanation": "The bars trap 6 units of water between them.",
+          "expected_output": 6,
+          "hidden": false
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "height": [
+              4,
+              2,
+              0,
+              3,
+              2,
+              5
+            ]
+          },
+          "explanation": null,
+          "expected_output": 9,
+          "hidden": false
+        },
+        {
+          "ordinal": 0,
+          "input": {
+            "height": [
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": 0,
+          "hidden": true
+        },
+        {
+          "ordinal": 1,
+          "input": {
+            "height": [
+              3,
+              0,
+              3
+            ]
+          },
+          "explanation": null,
+          "expected_output": 3,
+          "hidden": true
+        },
+        {
+          "ordinal": 2,
+          "input": {
+            "height": [
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          },
+          "explanation": null,
+          "expected_output": 0,
+          "hidden": true
+        },
+        {
+          "ordinal": 3,
+          "input": {
+            "height": [
+              2,
+              0,
+              2,
+              0,
+              2
+            ]
+          },
+          "explanation": null,
+          "expected_output": 4,
+          "hidden": true
+        },
+        {
+          "ordinal": 4,
+          "input": {
+            "height": [
+              0,
+              7,
+              1,
+              4,
+              6
+            ]
+          },
+          "explanation": null,
+          "expected_output": 7,
+          "hidden": true
+        },
+        {
+          "ordinal": 5,
+          "input": {
+            "height": [
+              5,
+              2,
+              1,
+              2,
+              1,
+              5
+            ]
+          },
+          "explanation": null,
+          "expected_output": 14,
+          "hidden": true
+        }
+      ],
+      "templates": [
+        {
+          "language": "Python",
+          "starter_code": "from typing import List\n\nclass Solution:\n    def trap(self, height: List[int]) -> int:\n        # Write your solution here\n        pass",
+          "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.trap(data[\"height\"])\n    print(json.dumps(result))\n"
+        }
+      ]
+    }
+  ]
+}

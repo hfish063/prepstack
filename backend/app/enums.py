@@ -4,7 +4,6 @@ from enum import Enum
 class InterviewStatus(Enum):
     IN_PROGRESS = "in_progress"
     COMPLETED = "completed"
-    ABANDONED = "abandoned"
 
 
 class PhaseType(Enum):
@@ -25,17 +24,23 @@ class MessageRole(Enum):
     ASSISTANT = "assistant"
 
 
+class MessageKind(Enum):
+    MESSAGE = "message"
+    HINT = "hint"
+
+
 class Difficulty(Enum):
     EASY = "easy"
     MEDIUM = "medium"
     HARD = "hard"
 
 
-class SubmissionStatus(Enum):
-    PENDING = "pending"
-    ACCEPTED = "accepted"
-    WRONG_ANSWER = "wrong_answer"
-    TIME_LIMIT_EXCEEDED = "time_limit_exceeded"
-    RUNTIME_ERROR = "runtime_error"
-    COMPILE_ERROR = "compile_error"
-    MEMORY_LIMIT_EXCEEDED = "memory_limit_exceeded"
+class ExperienceLevel(Enum):
+    BEGINNER = "beginner"
+    INTERMEDIATE = "intermediate"
+    ADVANCED = "advanced"
+
+
+class FeedbackType(Enum):
+    STRENGTH = "strength"
+    IMPROVEMENT = "improvement"

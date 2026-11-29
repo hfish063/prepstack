@@ -1,49 +1,82 @@
-import asyncio
+import logging
+import time
 
 from fastapi import HTTPException
 import httpx
+from pydantic import TypeAdapter
 
-from app.config import get_settings
 from app.judge0.response import Judge0Response
-
-settings = get_settings()
-client = httpx.AsyncClient(base_url=settings.JUDGE0_URL)
 
 MAX_POLL_ATTEMPTS = 15
 POLLING_INTERVAL_SECONDS = 1
 IN_PROGRESS_STATUSES = {1, 2}  # 1 (In Queue), 2 (Processing)
 
+_batch_adapter = TypeAdapter(list[Judge0Response])
 
-async def submit_code(source_code, stdin, language_id) -> str:
-    response = await client.post(
-        "/submissions",
-        json={"source_code": source_code, "language_id": language_id, "stdin": stdin},
+log = logging.getLogger(__name__)
+
+
+def create_submission_batch(
+    client: httpx.Client, source_code: str, language_id: int, inputs: list[str]
+) -> list[str]:
+    if not inputs:
+        raise ValueError("At least one test case is required.")
+
+    response = client.post(
+        "/submissions/batch",
+        json={
+            "submissions": [
+                {"language_id": language_id, "source_code": source_code, "stdin": stdin}
+                for stdin in inputs
+            ]
+        },
     )
     response.raise_for_status()
     data = response.json()
 
-    return data["token"]
+    return [result["token"] for result in data]
 
 
-async def get_submission(token: str) -> Judge0Response:
-    response = await client.get(f"/submissions/{token}")
-    response.raise_for_status()
-    data = response.json()
-
-    return Judge0Response.model_validate(data)
-
-
-async def poll_submission(token: str) -> Judge0Response:
+def poll_submission_batch(
+    client: httpx.Client, tokens: list[str]
+) -> list[Judge0Response]:
     for _ in range(MAX_POLL_ATTEMPTS):
-        response = await get_submission(token)
+        submissions = _get_submission_batch(client, tokens)
 
-        if response.status.id in IN_PROGRESS_STATUSES:
-            await asyncio.sleep(POLLING_INTERVAL_SECONDS)
+        if any(
+            submission.status.id in IN_PROGRESS_STATUSES for submission in submissions
+        ):
+            time.sleep(POLLING_INTERVAL_SECONDS)
             continue
 
-        return response
+        return submissions
+
+    log.warning(
+        f"Judge0 batch did not complete after {MAX_POLL_ATTEMPTS} polls: {tokens}"
+    )
 
     raise HTTPException(
         status_code=504,
-        detail=f"Judge0 submission {token} did not complete within {MAX_POLL_ATTEMPTS * POLLING_INTERVAL_SECONDS}s.",
+        detail=f"Judge0 submissions did not complete within {MAX_POLL_ATTEMPTS * POLLING_INTERVAL_SECONDS}s.",
     )
+
+
+def _get_submission_batch(
+    client: httpx.Client, tokens: list[str]
+) -> list[Judge0Response]:
+    response = client.get(f"/submissions/batch", params={"tokens": ",".join(tokens)})
+    response.raise_for_status()
+    data = response.json()
+
+    submissions = _batch_adapter.validate_python(data["submissions"])
+
+    if len(submissions) != len(tokens):
+        log.error(
+            f"Judge0 returned {len(submissions)} submissions for {len(tokens)} tokens"
+        )
+        raise HTTPException(
+            status_code=502,
+            detail="Judge0 returned an unexpected number of submissions",
+        )
+
+    return submissions
