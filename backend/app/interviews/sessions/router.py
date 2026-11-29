@@ -10,7 +10,6 @@ from app.interviews.sessions.flows import (
     complete_interview,
     create_interview_with_phases,
 )
-from app.interviews.notes.router import router as notes_router
 from app.interviews.sessions.schemas import (
     InterviewSessionCreate,
     InterviewSessionRead,
@@ -22,7 +21,6 @@ from app.interviews.phases.service import get_phases_for_interview
 from app.openai import service as openai_service
 
 router = APIRouter(prefix="/interviews")
-router.include_router(notes_router)
 
 
 @router.get("/all", response_model=list[InterviewSessionRead])

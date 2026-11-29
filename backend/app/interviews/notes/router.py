@@ -10,7 +10,7 @@ from app.interviews.notes.schemas import (
     InterviewSessionNotesUpdate,
 )
 
-router = APIRouter()
+router = APIRouter(prefix="/interviews")
 
 
 @router.get("/{interview_id}/notes", response_model=InterviewSessionNotesRead)
