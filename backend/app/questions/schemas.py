@@ -1,5 +1,7 @@
 from typing import Optional
 
+from pydantic import Field
+
 from app.schemas import CamelModel
 
 
@@ -17,3 +19,8 @@ class InterviewQuestionCreate(CamelModel):
 
 class CustomQuestionAdd(CamelModel):
     text: str
+    save_to_question_bank: bool = False
+
+
+class CustomQuestionBatchAdd(CamelModel):
+    texts: list[str] = Field(min_length=1)

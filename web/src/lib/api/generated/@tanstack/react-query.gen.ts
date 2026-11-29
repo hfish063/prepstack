@@ -3,8 +3,8 @@
 import { type DefaultError, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { advancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPost, analyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePost, completeInterviewSessionApiInterviewsInterviewIdCompletePost, createHintForQuestionApiQuestionsQuestionIdHintsPost, createMessageForQuestionApiQuestionsQuestionIdMessagesPost, createQuestionApiQuestionsPhaseIdPost, createSavedQuestionApiSavedQuestionsSavePost, deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDelete, deleteInterviewSessionApiInterviewsDeleteInterviewIdDelete, deleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDelete, deleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDelete, evaluateInterviewSessionApiInterviewsInterviewIdEvaluatePost, findAllInterviewSessionsApiInterviewsAllGet, findAllSavedQuestionsApiSavedQuestionsAllGet, findInterviewSessionApiInterviewsInterviewIdGet, findMessagesForPhaseApiPhasesPhaseIdMessagesGet, findPhasesForInterviewApiInterviewsInterviewIdPhasesGet, findSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGet, findSavedQuestionApiSavedQuestionsSavedQuestionIdGet, getCodingProblemApiCodingProblemsPhaseIdGet, getCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGet, getDashboardSummaryApiDashboardGet, getInterviewNotesApiInterviewsInterviewIdNotesGet, getInterviewSummaryApiInterviewsInterviewIdEvaluateGet, getMessagesForQuestionApiQuestionsQuestionIdMessagesGet, getProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGet, getQuestionApiQuestionsQuestionIdGet, getQuestionsForPhaseApiQuestionsPhaseIdAllGet, healthCheckApiHealthGet, type Options, runCodeApiCodingProblemsPhaseIdRunPost, saveInterviewNotesApiInterviewsInterviewIdNotesSavePost, saveInterviewSessionApiInterviewsSavePost, submitCodeApiCodingProblemsPhaseIdSubmitPost, updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePut } from '../sdk.gen';
-import type { AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostData, AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostError, AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponse, AnalyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePostData, AnalyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePostError, AnalyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePostResponse, CompleteInterviewSessionApiInterviewsInterviewIdCompletePostData, CompleteInterviewSessionApiInterviewsInterviewIdCompletePostError, CompleteInterviewSessionApiInterviewsInterviewIdCompletePostResponse, CreateHintForQuestionApiQuestionsQuestionIdHintsPostData, CreateHintForQuestionApiQuestionsQuestionIdHintsPostError, CreateHintForQuestionApiQuestionsQuestionIdHintsPostResponse, CreateMessageForQuestionApiQuestionsQuestionIdMessagesPostData, CreateMessageForQuestionApiQuestionsQuestionIdMessagesPostError, CreateMessageForQuestionApiQuestionsQuestionIdMessagesPostResponse, CreateQuestionApiQuestionsPhaseIdPostData, CreateQuestionApiQuestionsPhaseIdPostError, CreateQuestionApiQuestionsPhaseIdPostResponse, CreateSavedQuestionApiSavedQuestionsSavePostData, CreateSavedQuestionApiSavedQuestionsSavePostError, CreateSavedQuestionApiSavedQuestionsSavePostResponse, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteError, DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteData, DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteError, DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteResponse, DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteData, DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteError, DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteResponse, DeleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDeleteData, DeleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDeleteError, DeleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDeleteResponse, EvaluateInterviewSessionApiInterviewsInterviewIdEvaluatePostData, EvaluateInterviewSessionApiInterviewsInterviewIdEvaluatePostError, EvaluateInterviewSessionApiInterviewsInterviewIdEvaluatePostResponse, FindAllInterviewSessionsApiInterviewsAllGetData, FindAllInterviewSessionsApiInterviewsAllGetError, FindAllInterviewSessionsApiInterviewsAllGetResponse, FindAllSavedQuestionsApiSavedQuestionsAllGetData, FindAllSavedQuestionsApiSavedQuestionsAllGetResponse, FindInterviewSessionApiInterviewsInterviewIdGetData, FindInterviewSessionApiInterviewsInterviewIdGetError, FindInterviewSessionApiInterviewsInterviewIdGetResponse, FindMessagesForPhaseApiPhasesPhaseIdMessagesGetData, FindMessagesForPhaseApiPhasesPhaseIdMessagesGetError, FindMessagesForPhaseApiPhasesPhaseIdMessagesGetResponse, FindPhasesForInterviewApiInterviewsInterviewIdPhasesGetData, FindPhasesForInterviewApiInterviewsInterviewIdPhasesGetError, FindPhasesForInterviewApiInterviewsInterviewIdPhasesGetResponse, FindSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetData, FindSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetError, FindSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetResponse, FindSavedQuestionApiSavedQuestionsSavedQuestionIdGetData, FindSavedQuestionApiSavedQuestionsSavedQuestionIdGetError, FindSavedQuestionApiSavedQuestionsSavedQuestionIdGetResponse, GetCodingProblemApiCodingProblemsPhaseIdGetData, GetCodingProblemApiCodingProblemsPhaseIdGetError, GetCodingProblemApiCodingProblemsPhaseIdGetResponse, GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetData, GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetError, GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetResponse, GetDashboardSummaryApiDashboardGetData, GetDashboardSummaryApiDashboardGetResponse, GetInterviewNotesApiInterviewsInterviewIdNotesGetData, GetInterviewNotesApiInterviewsInterviewIdNotesGetError, GetInterviewNotesApiInterviewsInterviewIdNotesGetResponse, GetInterviewSummaryApiInterviewsInterviewIdEvaluateGetData, GetInterviewSummaryApiInterviewsInterviewIdEvaluateGetError, GetInterviewSummaryApiInterviewsInterviewIdEvaluateGetResponse, GetMessagesForQuestionApiQuestionsQuestionIdMessagesGetData, GetMessagesForQuestionApiQuestionsQuestionIdMessagesGetError, GetMessagesForQuestionApiQuestionsQuestionIdMessagesGetResponse, GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetData, GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetError, GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetResponse, GetQuestionApiQuestionsQuestionIdGetData, GetQuestionApiQuestionsQuestionIdGetError, GetQuestionApiQuestionsQuestionIdGetResponse, GetQuestionsForPhaseApiQuestionsPhaseIdAllGetData, GetQuestionsForPhaseApiQuestionsPhaseIdAllGetError, GetQuestionsForPhaseApiQuestionsPhaseIdAllGetResponse, HealthCheckApiHealthGetData, RunCodeApiCodingProblemsPhaseIdRunPostData, RunCodeApiCodingProblemsPhaseIdRunPostError, RunCodeApiCodingProblemsPhaseIdRunPostResponse, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostError, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponse, SaveInterviewSessionApiInterviewsSavePostData, SaveInterviewSessionApiInterviewsSavePostError, SaveInterviewSessionApiInterviewsSavePostResponse, SubmitCodeApiCodingProblemsPhaseIdSubmitPostData, SubmitCodeApiCodingProblemsPhaseIdSubmitPostError, SubmitCodeApiCodingProblemsPhaseIdSubmitPostResponse, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutError, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponse } from '../types.gen';
+import { advancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPost, analyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePost, completeInterviewSessionApiInterviewsInterviewIdCompletePost, createHintForQuestionApiQuestionsQuestionIdHintsPost, createMessageForQuestionApiQuestionsQuestionIdMessagesPost, createQuestionApiQuestionsPhaseIdPost, createQuestionsApiQuestionsPhaseIdBatchPost, createSavedQuestionApiSavedQuestionsSavePost, deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDelete, deleteInterviewSessionApiInterviewsDeleteInterviewIdDelete, deleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDelete, deleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDelete, evaluateInterviewSessionApiInterviewsInterviewIdEvaluatePost, findAllInterviewSessionsApiInterviewsAllGet, findAllSavedQuestionsApiSavedQuestionsAllGet, findInterviewSessionApiInterviewsInterviewIdGet, findMessagesForPhaseApiPhasesPhaseIdMessagesGet, findPhasesForInterviewApiInterviewsInterviewIdPhasesGet, findSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGet, findSavedQuestionApiSavedQuestionsSavedQuestionIdGet, getCodingProblemApiCodingProblemsPhaseIdGet, getCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGet, getDashboardSummaryApiDashboardGet, getInterviewNotesApiInterviewsInterviewIdNotesGet, getInterviewSummaryApiInterviewsInterviewIdEvaluateGet, getMessagesForQuestionApiQuestionsQuestionIdMessagesGet, getProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGet, getQuestionApiQuestionsQuestionIdGet, getQuestionsForPhaseApiQuestionsPhaseIdAllGet, healthCheckApiHealthGet, type Options, recommendTopicsApiInterviewsTopicsRecommendPost, runCodeApiCodingProblemsPhaseIdRunPost, saveInterviewNotesApiInterviewsInterviewIdNotesSavePost, saveInterviewSessionApiInterviewsSavePost, submitCodeApiCodingProblemsPhaseIdSubmitPost, updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePut } from '../sdk.gen';
+import type { AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostData, AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostError, AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponse, AnalyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePostData, AnalyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePostError, AnalyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePostResponse, CompleteInterviewSessionApiInterviewsInterviewIdCompletePostData, CompleteInterviewSessionApiInterviewsInterviewIdCompletePostError, CompleteInterviewSessionApiInterviewsInterviewIdCompletePostResponse, CreateHintForQuestionApiQuestionsQuestionIdHintsPostData, CreateHintForQuestionApiQuestionsQuestionIdHintsPostError, CreateHintForQuestionApiQuestionsQuestionIdHintsPostResponse, CreateMessageForQuestionApiQuestionsQuestionIdMessagesPostData, CreateMessageForQuestionApiQuestionsQuestionIdMessagesPostError, CreateMessageForQuestionApiQuestionsQuestionIdMessagesPostResponse, CreateQuestionApiQuestionsPhaseIdPostData, CreateQuestionApiQuestionsPhaseIdPostError, CreateQuestionApiQuestionsPhaseIdPostResponse, CreateQuestionsApiQuestionsPhaseIdBatchPostData, CreateQuestionsApiQuestionsPhaseIdBatchPostError, CreateQuestionsApiQuestionsPhaseIdBatchPostResponse, CreateSavedQuestionApiSavedQuestionsSavePostData, CreateSavedQuestionApiSavedQuestionsSavePostError, CreateSavedQuestionApiSavedQuestionsSavePostResponse, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteError, DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteData, DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteError, DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteResponse, DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteData, DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteError, DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteResponse, DeleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDeleteData, DeleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDeleteError, DeleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDeleteResponse, EvaluateInterviewSessionApiInterviewsInterviewIdEvaluatePostData, EvaluateInterviewSessionApiInterviewsInterviewIdEvaluatePostError, EvaluateInterviewSessionApiInterviewsInterviewIdEvaluatePostResponse, FindAllInterviewSessionsApiInterviewsAllGetData, FindAllInterviewSessionsApiInterviewsAllGetError, FindAllInterviewSessionsApiInterviewsAllGetResponse, FindAllSavedQuestionsApiSavedQuestionsAllGetData, FindAllSavedQuestionsApiSavedQuestionsAllGetResponse, FindInterviewSessionApiInterviewsInterviewIdGetData, FindInterviewSessionApiInterviewsInterviewIdGetError, FindInterviewSessionApiInterviewsInterviewIdGetResponse, FindMessagesForPhaseApiPhasesPhaseIdMessagesGetData, FindMessagesForPhaseApiPhasesPhaseIdMessagesGetError, FindMessagesForPhaseApiPhasesPhaseIdMessagesGetResponse, FindPhasesForInterviewApiInterviewsInterviewIdPhasesGetData, FindPhasesForInterviewApiInterviewsInterviewIdPhasesGetError, FindPhasesForInterviewApiInterviewsInterviewIdPhasesGetResponse, FindSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetData, FindSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetError, FindSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetResponse, FindSavedQuestionApiSavedQuestionsSavedQuestionIdGetData, FindSavedQuestionApiSavedQuestionsSavedQuestionIdGetError, FindSavedQuestionApiSavedQuestionsSavedQuestionIdGetResponse, GetCodingProblemApiCodingProblemsPhaseIdGetData, GetCodingProblemApiCodingProblemsPhaseIdGetError, GetCodingProblemApiCodingProblemsPhaseIdGetResponse, GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetData, GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetError, GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetResponse, GetDashboardSummaryApiDashboardGetData, GetDashboardSummaryApiDashboardGetResponse, GetInterviewNotesApiInterviewsInterviewIdNotesGetData, GetInterviewNotesApiInterviewsInterviewIdNotesGetError, GetInterviewNotesApiInterviewsInterviewIdNotesGetResponse, GetInterviewSummaryApiInterviewsInterviewIdEvaluateGetData, GetInterviewSummaryApiInterviewsInterviewIdEvaluateGetError, GetInterviewSummaryApiInterviewsInterviewIdEvaluateGetResponse, GetMessagesForQuestionApiQuestionsQuestionIdMessagesGetData, GetMessagesForQuestionApiQuestionsQuestionIdMessagesGetError, GetMessagesForQuestionApiQuestionsQuestionIdMessagesGetResponse, GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetData, GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetError, GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetResponse, GetQuestionApiQuestionsQuestionIdGetData, GetQuestionApiQuestionsQuestionIdGetError, GetQuestionApiQuestionsQuestionIdGetResponse, GetQuestionsForPhaseApiQuestionsPhaseIdAllGetData, GetQuestionsForPhaseApiQuestionsPhaseIdAllGetError, GetQuestionsForPhaseApiQuestionsPhaseIdAllGetResponse, HealthCheckApiHealthGetData, RecommendTopicsApiInterviewsTopicsRecommendPostData, RecommendTopicsApiInterviewsTopicsRecommendPostError, RecommendTopicsApiInterviewsTopicsRecommendPostResponse, RunCodeApiCodingProblemsPhaseIdRunPostData, RunCodeApiCodingProblemsPhaseIdRunPostError, RunCodeApiCodingProblemsPhaseIdRunPostResponse, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostError, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponse, SaveInterviewSessionApiInterviewsSavePostData, SaveInterviewSessionApiInterviewsSavePostError, SaveInterviewSessionApiInterviewsSavePostResponse, SubmitCodeApiCodingProblemsPhaseIdSubmitPostData, SubmitCodeApiCodingProblemsPhaseIdSubmitPostError, SubmitCodeApiCodingProblemsPhaseIdSubmitPostResponse, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutError, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -37,113 +37,6 @@ const createQueryKey = <TOptions extends Options>(id: string, options?: TOptions
         params.query = options.query;
     }
     return [params];
-};
-
-export const getInterviewNotesApiInterviewsInterviewIdNotesGetQueryKey = (options: Options<GetInterviewNotesApiInterviewsInterviewIdNotesGetData>) => createQueryKey('getInterviewNotesApiInterviewsInterviewIdNotesGet', options);
-
-/**
- * Get Interview Notes
- */
-export const getInterviewNotesApiInterviewsInterviewIdNotesGetOptions = (options: Options<GetInterviewNotesApiInterviewsInterviewIdNotesGetData>) => queryOptions<GetInterviewNotesApiInterviewsInterviewIdNotesGetResponse, GetInterviewNotesApiInterviewsInterviewIdNotesGetError, GetInterviewNotesApiInterviewsInterviewIdNotesGetResponse, ReturnType<typeof getInterviewNotesApiInterviewsInterviewIdNotesGetQueryKey>>({
-    queryFn: async ({ queryKey, signal }) => {
-        const { data } = await getInterviewNotesApiInterviewsInterviewIdNotesGet({
-            ...options,
-            ...queryKey[0],
-            signal,
-            throwOnError: true
-        });
-        return data;
-    },
-    queryKey: getInterviewNotesApiInterviewsInterviewIdNotesGetQueryKey(options)
-});
-
-export type MutationKey<TOptions extends Partial<Options>> = [
-    Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
-        _id: string;
-        tags?: ReadonlyArray<string>;
-    }
-];
-
-const createMutationKey = <TOptions extends Partial<Options>>(id: string, options?: TOptions, tags?: ReadonlyArray<string>): [
-    MutationKey<TOptions>[0]
-] => {
-    const params: MutationKey<TOptions>[0] = { _id: id, baseUrl: options?.baseUrl || (options?.client ?? client).getConfig().baseUrl };
-    if (tags) {
-        params.tags = tags;
-    }
-    if (options?.body) {
-        params.body = options.body;
-    }
-    if (options?.headers) {
-        params.headers = options.headers;
-    }
-    if (options?.path) {
-        params.path = options.path;
-    }
-    if (options?.query) {
-        params.query = options.query;
-    }
-    return [params];
-};
-
-export const saveInterviewNotesApiInterviewsInterviewIdNotesSavePostMutationKey = (options?: Partial<Options<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData>>) => createMutationKey('saveInterviewNotesApiInterviewsInterviewIdNotesSavePost', options);
-
-/**
- * Save Interview Notes
- */
-export const saveInterviewNotesApiInterviewsInterviewIdNotesSavePostMutation = (options?: Partial<Options<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData>>): UseMutationOptions<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponse, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostError, Options<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData>> => {
-    const mutationOptions: UseMutationOptions<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponse, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostError, Options<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await saveInterviewNotesApiInterviewsInterviewIdNotesSavePost({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        },
-        mutationKey: saveInterviewNotesApiInterviewsInterviewIdNotesSavePostMutationKey(options)
-    };
-    return mutationOptions;
-};
-
-export const updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutMutationKey = (options?: Partial<Options<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData>>) => createMutationKey('updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePut', options);
-
-/**
- * Update Interview Notes
- */
-export const updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutMutation = (options?: Partial<Options<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData>>): UseMutationOptions<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponse, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutError, Options<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData>> => {
-    const mutationOptions: UseMutationOptions<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponse, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutError, Options<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePut({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        },
-        mutationKey: updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutMutationKey(options)
-    };
-    return mutationOptions;
-};
-
-export const deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteMutationKey = (options?: Partial<Options<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData>>) => createMutationKey('deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDelete', options);
-
-/**
- * Delete Interview Notes
- */
-export const deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteMutation = (options?: Partial<Options<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData>>): UseMutationOptions<unknown, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteError, Options<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData>> => {
-    const mutationOptions: UseMutationOptions<unknown, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteError, Options<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDelete({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        },
-        mutationKey: deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteMutationKey(options)
-    };
-    return mutationOptions;
 };
 
 export const findAllInterviewSessionsApiInterviewsAllGetQueryKey = (options?: Options<FindAllInterviewSessionsApiInterviewsAllGetData>) => createQueryKey('findAllInterviewSessionsApiInterviewsAllGet', options);
@@ -182,6 +75,35 @@ export const findInterviewSessionApiInterviewsInterviewIdGetOptions = (options: 
     queryKey: findInterviewSessionApiInterviewsInterviewIdGetQueryKey(options)
 });
 
+export type MutationKey<TOptions extends Partial<Options>> = [
+    Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
+        _id: string;
+        tags?: ReadonlyArray<string>;
+    }
+];
+
+const createMutationKey = <TOptions extends Partial<Options>>(id: string, options?: TOptions, tags?: ReadonlyArray<string>): [
+    MutationKey<TOptions>[0]
+] => {
+    const params: MutationKey<TOptions>[0] = { _id: id, baseUrl: options?.baseUrl || (options?.client ?? client).getConfig().baseUrl };
+    if (tags) {
+        params.tags = tags;
+    }
+    if (options?.body) {
+        params.body = options.body;
+    }
+    if (options?.headers) {
+        params.headers = options.headers;
+    }
+    if (options?.path) {
+        params.path = options.path;
+    }
+    if (options?.query) {
+        params.query = options.query;
+    }
+    return [params];
+};
+
 export const saveInterviewSessionApiInterviewsSavePostMutationKey = (options?: Partial<Options<SaveInterviewSessionApiInterviewsSavePostData>>) => createMutationKey('saveInterviewSessionApiInterviewsSavePost', options);
 
 /**
@@ -198,6 +120,26 @@ export const saveInterviewSessionApiInterviewsSavePostMutation = (options?: Part
             return data;
         },
         mutationKey: saveInterviewSessionApiInterviewsSavePostMutationKey(options)
+    };
+    return mutationOptions;
+};
+
+export const recommendTopicsApiInterviewsTopicsRecommendPostMutationKey = (options?: Partial<Options<RecommendTopicsApiInterviewsTopicsRecommendPostData>>) => createMutationKey('recommendTopicsApiInterviewsTopicsRecommendPost', options);
+
+/**
+ * Recommend Topics
+ */
+export const recommendTopicsApiInterviewsTopicsRecommendPostMutation = (options?: Partial<Options<RecommendTopicsApiInterviewsTopicsRecommendPostData>>): UseMutationOptions<RecommendTopicsApiInterviewsTopicsRecommendPostResponse, RecommendTopicsApiInterviewsTopicsRecommendPostError, Options<RecommendTopicsApiInterviewsTopicsRecommendPostData>> => {
+    const mutationOptions: UseMutationOptions<RecommendTopicsApiInterviewsTopicsRecommendPostResponse, RecommendTopicsApiInterviewsTopicsRecommendPostError, Options<RecommendTopicsApiInterviewsTopicsRecommendPostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await recommendTopicsApiInterviewsTopicsRecommendPost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        },
+        mutationKey: recommendTopicsApiInterviewsTopicsRecommendPostMutationKey(options)
     };
     return mutationOptions;
 };
@@ -332,6 +274,84 @@ export const advancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostMutation = (
             return data;
         },
         mutationKey: advancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostMutationKey(options)
+    };
+    return mutationOptions;
+};
+
+export const getInterviewNotesApiInterviewsInterviewIdNotesGetQueryKey = (options: Options<GetInterviewNotesApiInterviewsInterviewIdNotesGetData>) => createQueryKey('getInterviewNotesApiInterviewsInterviewIdNotesGet', options);
+
+/**
+ * Get Interview Notes
+ */
+export const getInterviewNotesApiInterviewsInterviewIdNotesGetOptions = (options: Options<GetInterviewNotesApiInterviewsInterviewIdNotesGetData>) => queryOptions<GetInterviewNotesApiInterviewsInterviewIdNotesGetResponse, GetInterviewNotesApiInterviewsInterviewIdNotesGetError, GetInterviewNotesApiInterviewsInterviewIdNotesGetResponse, ReturnType<typeof getInterviewNotesApiInterviewsInterviewIdNotesGetQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getInterviewNotesApiInterviewsInterviewIdNotesGet({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getInterviewNotesApiInterviewsInterviewIdNotesGetQueryKey(options)
+});
+
+export const saveInterviewNotesApiInterviewsInterviewIdNotesSavePostMutationKey = (options?: Partial<Options<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData>>) => createMutationKey('saveInterviewNotesApiInterviewsInterviewIdNotesSavePost', options);
+
+/**
+ * Save Interview Notes
+ */
+export const saveInterviewNotesApiInterviewsInterviewIdNotesSavePostMutation = (options?: Partial<Options<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData>>): UseMutationOptions<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponse, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostError, Options<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData>> => {
+    const mutationOptions: UseMutationOptions<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponse, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostError, Options<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await saveInterviewNotesApiInterviewsInterviewIdNotesSavePost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        },
+        mutationKey: saveInterviewNotesApiInterviewsInterviewIdNotesSavePostMutationKey(options)
+    };
+    return mutationOptions;
+};
+
+export const updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutMutationKey = (options?: Partial<Options<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData>>) => createMutationKey('updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePut', options);
+
+/**
+ * Update Interview Notes
+ */
+export const updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutMutation = (options?: Partial<Options<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData>>): UseMutationOptions<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponse, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutError, Options<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData>> => {
+    const mutationOptions: UseMutationOptions<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponse, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutError, Options<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePut({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        },
+        mutationKey: updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutMutationKey(options)
+    };
+    return mutationOptions;
+};
+
+export const deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteMutationKey = (options?: Partial<Options<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData>>) => createMutationKey('deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDelete', options);
+
+/**
+ * Delete Interview Notes
+ */
+export const deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteMutation = (options?: Partial<Options<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData>>): UseMutationOptions<unknown, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteError, Options<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData>> => {
+    const mutationOptions: UseMutationOptions<unknown, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteError, Options<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDelete({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        },
+        mutationKey: deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteMutationKey(options)
     };
     return mutationOptions;
 };
@@ -540,6 +560,26 @@ export const createQuestionApiQuestionsPhaseIdPostMutation = (options?: Partial<
             return data;
         },
         mutationKey: createQuestionApiQuestionsPhaseIdPostMutationKey(options)
+    };
+    return mutationOptions;
+};
+
+export const createQuestionsApiQuestionsPhaseIdBatchPostMutationKey = (options?: Partial<Options<CreateQuestionsApiQuestionsPhaseIdBatchPostData>>) => createMutationKey('createQuestionsApiQuestionsPhaseIdBatchPost', options);
+
+/**
+ * Create Questions
+ */
+export const createQuestionsApiQuestionsPhaseIdBatchPostMutation = (options?: Partial<Options<CreateQuestionsApiQuestionsPhaseIdBatchPostData>>): UseMutationOptions<CreateQuestionsApiQuestionsPhaseIdBatchPostResponse, CreateQuestionsApiQuestionsPhaseIdBatchPostError, Options<CreateQuestionsApiQuestionsPhaseIdBatchPostData>> => {
+    const mutationOptions: UseMutationOptions<CreateQuestionsApiQuestionsPhaseIdBatchPostResponse, CreateQuestionsApiQuestionsPhaseIdBatchPostError, Options<CreateQuestionsApiQuestionsPhaseIdBatchPostData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createQuestionsApiQuestionsPhaseIdBatchPost({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        },
+        mutationKey: createQuestionsApiQuestionsPhaseIdBatchPostMutationKey(options)
     };
     return mutationOptions;
 };

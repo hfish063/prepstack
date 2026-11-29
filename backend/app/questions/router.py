@@ -9,7 +9,11 @@ from app.questions import service as question_service
 from app.messages import service as message_service
 from app.messages import flows as message_flows
 from app.questions import flows as question_flows
-from app.questions.schemas import CustomQuestionAdd, InterviewQuestionRead
+from app.questions.schemas import (
+    CustomQuestionAdd,
+    CustomQuestionBatchAdd,
+    InterviewQuestionRead,
+)
 
 router = APIRouter(prefix="/questions")
 
@@ -64,7 +68,19 @@ def create_question(
 ):
     phase = phase_service.get_phase_for_user(db, phase_id, user_id)
 
-    return question_flows.add_question_to_interview(db, phase, custom_question)
+    return question_flows.add_question_to_interview(db, phase, custom_question, user_id)
+
+
+@router.post("/{phase_id}/batch", response_model=list[InterviewQuestionRead])
+def create_questions(
+    phase_id: int,
+    batch_add: CustomQuestionBatchAdd,
+    db: Session = Depends(get_db),
+    user_id=Depends(get_current_user_id),
+):
+    phase = phase_service.get_phase_for_user(db, phase_id, user_id)
+
+    return question_flows.add_questions_to_interview(db, phase, batch_add)
 
 
 @router.post("/{question_id}/hints", response_model=MessageRead)

@@ -22,3 +22,7 @@ export function findCurrentPhase(phases: InterviewPhaseRead[]) {
 export function findPhaseByType(phases: InterviewPhaseRead[], type: PhaseType) {
   return phases.find((phase) => phase.phaseType === type)
 }
+
+export function capitalize(str: string) {
+  return str[0].toUpperCase() + str.slice(1)
+}

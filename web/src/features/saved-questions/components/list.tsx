@@ -1,9 +1,13 @@
-import { useSavedQuestions } from "../hooks/use-saved-questions"
+import type { SavedQuestionRead } from "@/lib/api/generated"
 import SavedQuestionCard from "./card"
 
-export default function SavedQuestionList() {
-  const { data: savedQuestions } = useSavedQuestions()
+type SavedQuestionListProps = {
+  savedQuestions: SavedQuestionRead[]
+}
 
+export default function SavedQuestionList({
+  savedQuestions,
+}: SavedQuestionListProps) {
   return (
     <div className="flex flex-col gap-4">
       {savedQuestions.map((savedQuestion) => (

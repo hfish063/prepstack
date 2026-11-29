@@ -67,6 +67,20 @@ export type CustomQuestionAdd = {
      * Text
      */
     text: string;
+    /**
+     * Savetoquestionbank
+     */
+    saveToQuestionBank?: boolean;
+};
+
+/**
+ * CustomQuestionBatchAdd
+ */
+export type CustomQuestionBatchAdd = {
+    /**
+     * Texts
+     */
+    texts: Array<string>;
 };
 
 /**
@@ -103,6 +117,11 @@ export type DashboardSummaryRead = {
  * Difficulty
  */
 export type Difficulty = 'easy' | 'medium' | 'hard';
+
+/**
+ * ExperienceLevel
+ */
+export type ExperienceLevel = 'beginner' | 'intermediate' | 'advanced';
 
 /**
  * FeedbackType
@@ -212,10 +231,7 @@ export type InterviewSessionCreate = {
      * Role
      */
     role: string;
-    /**
-     * Experiencelevel
-     */
-    experienceLevel: string;
+    experienceLevel: ExperienceLevel;
     /**
      * Topics
      */
@@ -277,10 +293,7 @@ export type InterviewSessionRead = {
      * Role
      */
     role: string;
-    /**
-     * Experiencelevel
-     */
-    experienceLevel: string;
+    experienceLevel: ExperienceLevel;
     /**
      * Topics
      */
@@ -757,6 +770,17 @@ export type SubmissionStatsRead = {
 };
 
 /**
+ * TopicRecommendationRequest
+ */
+export type TopicRecommendationRequest = {
+    /**
+     * Role
+     */
+    role: string;
+    experienceLevel: ExperienceLevel;
+};
+
+/**
  * ValidationError
  */
 export type ValidationError = {
@@ -782,124 +806,6 @@ export type ValidationError = {
     ctx?: {
         [key: string]: unknown;
     };
-};
-
-export type GetInterviewNotesApiInterviewsInterviewIdNotesGetData = {
-    body?: never;
-    path: {
-        /**
-         * Interview Id
-         */
-        interview_id: number;
-    };
-    query?: never;
-    url: '/api/interviews/{interview_id}/notes';
-};
-
-export type GetInterviewNotesApiInterviewsInterviewIdNotesGetErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type GetInterviewNotesApiInterviewsInterviewIdNotesGetError = GetInterviewNotesApiInterviewsInterviewIdNotesGetErrors[keyof GetInterviewNotesApiInterviewsInterviewIdNotesGetErrors];
-
-export type GetInterviewNotesApiInterviewsInterviewIdNotesGetResponses = {
-    /**
-     * Successful Response
-     */
-    200: InterviewSessionNotesRead;
-};
-
-export type GetInterviewNotesApiInterviewsInterviewIdNotesGetResponse = GetInterviewNotesApiInterviewsInterviewIdNotesGetResponses[keyof GetInterviewNotesApiInterviewsInterviewIdNotesGetResponses];
-
-export type SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData = {
-    body: InterviewSessionNotesCreate;
-    path: {
-        /**
-         * Interview Id
-         */
-        interview_id: number;
-    };
-    query?: never;
-    url: '/api/interviews/{interview_id}/notes/save';
-};
-
-export type SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostError = SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostErrors[keyof SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostErrors];
-
-export type SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponses = {
-    /**
-     * Successful Response
-     */
-    200: InterviewSessionNotesRead;
-};
-
-export type SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponse = SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponses[keyof SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponses];
-
-export type UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData = {
-    body: InterviewSessionNotesUpdate;
-    path: {
-        /**
-         * Interview Id
-         */
-        interview_id: number;
-    };
-    query?: never;
-    url: '/api/interviews/{interview_id}/notes/update';
-};
-
-export type UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutError = UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutErrors[keyof UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutErrors];
-
-export type UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponses = {
-    /**
-     * Successful Response
-     */
-    200: InterviewSessionNotesRead;
-};
-
-export type UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponse = UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponses[keyof UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponses];
-
-export type DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData = {
-    body?: never;
-    path: {
-        /**
-         * Interview Id
-         */
-        interview_id: number;
-    };
-    query?: never;
-    url: '/api/interviews/{interview_id}/notes/delete';
-};
-
-export type DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteError = DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteErrors[keyof DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteErrors];
-
-export type DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteResponses = {
-    /**
-     * Successful Response
-     */
-    200: unknown;
 };
 
 export type FindAllInterviewSessionsApiInterviewsAllGetData = {
@@ -992,6 +898,33 @@ export type SaveInterviewSessionApiInterviewsSavePostResponses = {
 };
 
 export type SaveInterviewSessionApiInterviewsSavePostResponse = SaveInterviewSessionApiInterviewsSavePostResponses[keyof SaveInterviewSessionApiInterviewsSavePostResponses];
+
+export type RecommendTopicsApiInterviewsTopicsRecommendPostData = {
+    body: TopicRecommendationRequest;
+    path?: never;
+    query?: never;
+    url: '/api/interviews/topics/recommend';
+};
+
+export type RecommendTopicsApiInterviewsTopicsRecommendPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type RecommendTopicsApiInterviewsTopicsRecommendPostError = RecommendTopicsApiInterviewsTopicsRecommendPostErrors[keyof RecommendTopicsApiInterviewsTopicsRecommendPostErrors];
+
+export type RecommendTopicsApiInterviewsTopicsRecommendPostResponses = {
+    /**
+     * Response Recommend Topics Api Interviews Topics Recommend Post
+     *
+     * Successful Response
+     */
+    200: Array<string>;
+};
+
+export type RecommendTopicsApiInterviewsTopicsRecommendPostResponse = RecommendTopicsApiInterviewsTopicsRecommendPostResponses[keyof RecommendTopicsApiInterviewsTopicsRecommendPostResponses];
 
 export type DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteData = {
     body?: never;
@@ -1210,6 +1143,124 @@ export type AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponses = {
 };
 
 export type AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponse = AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponses[keyof AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponses];
+
+export type GetInterviewNotesApiInterviewsInterviewIdNotesGetData = {
+    body?: never;
+    path: {
+        /**
+         * Interview Id
+         */
+        interview_id: number;
+    };
+    query?: never;
+    url: '/api/interviews/{interview_id}/notes';
+};
+
+export type GetInterviewNotesApiInterviewsInterviewIdNotesGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetInterviewNotesApiInterviewsInterviewIdNotesGetError = GetInterviewNotesApiInterviewsInterviewIdNotesGetErrors[keyof GetInterviewNotesApiInterviewsInterviewIdNotesGetErrors];
+
+export type GetInterviewNotesApiInterviewsInterviewIdNotesGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: InterviewSessionNotesRead;
+};
+
+export type GetInterviewNotesApiInterviewsInterviewIdNotesGetResponse = GetInterviewNotesApiInterviewsInterviewIdNotesGetResponses[keyof GetInterviewNotesApiInterviewsInterviewIdNotesGetResponses];
+
+export type SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData = {
+    body: InterviewSessionNotesCreate;
+    path: {
+        /**
+         * Interview Id
+         */
+        interview_id: number;
+    };
+    query?: never;
+    url: '/api/interviews/{interview_id}/notes/save';
+};
+
+export type SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostError = SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostErrors[keyof SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostErrors];
+
+export type SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponses = {
+    /**
+     * Successful Response
+     */
+    200: InterviewSessionNotesRead;
+};
+
+export type SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponse = SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponses[keyof SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponses];
+
+export type UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData = {
+    body: InterviewSessionNotesUpdate;
+    path: {
+        /**
+         * Interview Id
+         */
+        interview_id: number;
+    };
+    query?: never;
+    url: '/api/interviews/{interview_id}/notes/update';
+};
+
+export type UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutError = UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutErrors[keyof UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutErrors];
+
+export type UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponses = {
+    /**
+     * Successful Response
+     */
+    200: InterviewSessionNotesRead;
+};
+
+export type UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponse = UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponses[keyof UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponses];
+
+export type DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Interview Id
+         */
+        interview_id: number;
+    };
+    query?: never;
+    url: '/api/interviews/{interview_id}/notes/delete';
+};
+
+export type DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteError = DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteErrors[keyof DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteErrors];
+
+export type DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteResponses = {
+    /**
+     * Successful Response
+     */
+    200: unknown;
+};
 
 export type RunCodeApiCodingProblemsPhaseIdRunPostData = {
     body: RunCodeRequest;
@@ -1553,6 +1604,38 @@ export type CreateQuestionApiQuestionsPhaseIdPostResponses = {
 };
 
 export type CreateQuestionApiQuestionsPhaseIdPostResponse = CreateQuestionApiQuestionsPhaseIdPostResponses[keyof CreateQuestionApiQuestionsPhaseIdPostResponses];
+
+export type CreateQuestionsApiQuestionsPhaseIdBatchPostData = {
+    body: CustomQuestionBatchAdd;
+    path: {
+        /**
+         * Phase Id
+         */
+        phase_id: number;
+    };
+    query?: never;
+    url: '/api/questions/{phase_id}/batch';
+};
+
+export type CreateQuestionsApiQuestionsPhaseIdBatchPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateQuestionsApiQuestionsPhaseIdBatchPostError = CreateQuestionsApiQuestionsPhaseIdBatchPostErrors[keyof CreateQuestionsApiQuestionsPhaseIdBatchPostErrors];
+
+export type CreateQuestionsApiQuestionsPhaseIdBatchPostResponses = {
+    /**
+     * Response Create Questions Api Questions  Phase Id  Batch Post
+     *
+     * Successful Response
+     */
+    200: Array<InterviewQuestionRead>;
+};
+
+export type CreateQuestionsApiQuestionsPhaseIdBatchPostResponse = CreateQuestionsApiQuestionsPhaseIdBatchPostResponses[keyof CreateQuestionsApiQuestionsPhaseIdBatchPostResponses];
 
 export type CreateHintForQuestionApiQuestionsQuestionIdHintsPostData = {
     body?: never;

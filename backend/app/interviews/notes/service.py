@@ -1,6 +1,7 @@
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlmodel import Session, select
 
-from app.exceptions import ResourceNotFoundError
+from app.exceptions import ResourceConflictError, ResourceNotFoundError
 from app.interviews.sessions.models import InterviewSession
 from app.interviews.notes.models import InterviewSessionNotes
 from app.interviews.notes.schemas import (
@@ -9,7 +10,7 @@ from app.interviews.notes.schemas import (
 )
 
 
-def get(db: Session, user_id: str, interview_id: int) -> InterviewSessionNotes | None:
+def get(db: Session, user_id: str, interview_id: int) -> InterviewSessionNotes:
     notes = db.exec(
         select(InterviewSessionNotes)
         .join(
@@ -42,10 +43,17 @@ def save(
     interview_notes = InterviewSessionNotes(
         **notes.model_dump(), interview_id=interview_id
     )
-    db.add(interview_notes)
-    db.commit()
-    db.refresh(interview_notes)
+    try:
+        db.add(interview_notes)
+        db.commit()
+    except IntegrityError as e:
+        db.rollback()
+        raise ResourceConflictError("Notes already exist for this interview.") from e
+    except SQLAlchemyError:
+        db.rollback()
+        raise
 
+    db.refresh(interview_notes)
     return interview_notes
 
 

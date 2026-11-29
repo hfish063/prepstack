@@ -25,3 +25,7 @@ class QuestionAnalysisResponse(BaseModel):
     example_response: str
     follow_ups: list[str]
     tips: list[str]
+
+
+class TopicRecommendationResponse(BaseModel):
+    topics: list[str]

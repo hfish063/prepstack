@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostData, AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostErrors, AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponses, AnalyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePostData, AnalyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePostErrors, AnalyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePostResponses, CompleteInterviewSessionApiInterviewsInterviewIdCompletePostData, CompleteInterviewSessionApiInterviewsInterviewIdCompletePostErrors, CompleteInterviewSessionApiInterviewsInterviewIdCompletePostResponses, CreateHintForQuestionApiQuestionsQuestionIdHintsPostData, CreateHintForQuestionApiQuestionsQuestionIdHintsPostErrors, CreateHintForQuestionApiQuestionsQuestionIdHintsPostResponses, CreateMessageForQuestionApiQuestionsQuestionIdMessagesPostData, CreateMessageForQuestionApiQuestionsQuestionIdMessagesPostErrors, CreateMessageForQuestionApiQuestionsQuestionIdMessagesPostResponses, CreateQuestionApiQuestionsPhaseIdPostData, CreateQuestionApiQuestionsPhaseIdPostErrors, CreateQuestionApiQuestionsPhaseIdPostResponses, CreateSavedQuestionApiSavedQuestionsSavePostData, CreateSavedQuestionApiSavedQuestionsSavePostErrors, CreateSavedQuestionApiSavedQuestionsSavePostResponses, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteErrors, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteResponses, DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteData, DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteErrors, DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteResponses, DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteData, DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteErrors, DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteResponses, DeleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDeleteData, DeleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDeleteErrors, DeleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDeleteResponses, EvaluateInterviewSessionApiInterviewsInterviewIdEvaluatePostData, EvaluateInterviewSessionApiInterviewsInterviewIdEvaluatePostErrors, EvaluateInterviewSessionApiInterviewsInterviewIdEvaluatePostResponses, FindAllInterviewSessionsApiInterviewsAllGetData, FindAllInterviewSessionsApiInterviewsAllGetErrors, FindAllInterviewSessionsApiInterviewsAllGetResponses, FindAllSavedQuestionsApiSavedQuestionsAllGetData, FindAllSavedQuestionsApiSavedQuestionsAllGetResponses, FindInterviewSessionApiInterviewsInterviewIdGetData, FindInterviewSessionApiInterviewsInterviewIdGetErrors, FindInterviewSessionApiInterviewsInterviewIdGetResponses, FindMessagesForPhaseApiPhasesPhaseIdMessagesGetData, FindMessagesForPhaseApiPhasesPhaseIdMessagesGetErrors, FindMessagesForPhaseApiPhasesPhaseIdMessagesGetResponses, FindPhasesForInterviewApiInterviewsInterviewIdPhasesGetData, FindPhasesForInterviewApiInterviewsInterviewIdPhasesGetErrors, FindPhasesForInterviewApiInterviewsInterviewIdPhasesGetResponses, FindSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetData, FindSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetErrors, FindSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetResponses, FindSavedQuestionApiSavedQuestionsSavedQuestionIdGetData, FindSavedQuestionApiSavedQuestionsSavedQuestionIdGetErrors, FindSavedQuestionApiSavedQuestionsSavedQuestionIdGetResponses, GetCodingProblemApiCodingProblemsPhaseIdGetData, GetCodingProblemApiCodingProblemsPhaseIdGetErrors, GetCodingProblemApiCodingProblemsPhaseIdGetResponses, GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetData, GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetErrors, GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetResponses, GetDashboardSummaryApiDashboardGetData, GetDashboardSummaryApiDashboardGetResponses, GetInterviewNotesApiInterviewsInterviewIdNotesGetData, GetInterviewNotesApiInterviewsInterviewIdNotesGetErrors, GetInterviewNotesApiInterviewsInterviewIdNotesGetResponses, GetInterviewSummaryApiInterviewsInterviewIdEvaluateGetData, GetInterviewSummaryApiInterviewsInterviewIdEvaluateGetErrors, GetInterviewSummaryApiInterviewsInterviewIdEvaluateGetResponses, GetMessagesForQuestionApiQuestionsQuestionIdMessagesGetData, GetMessagesForQuestionApiQuestionsQuestionIdMessagesGetErrors, GetMessagesForQuestionApiQuestionsQuestionIdMessagesGetResponses, GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetData, GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetErrors, GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetResponses, GetQuestionApiQuestionsQuestionIdGetData, GetQuestionApiQuestionsQuestionIdGetErrors, GetQuestionApiQuestionsQuestionIdGetResponses, GetQuestionsForPhaseApiQuestionsPhaseIdAllGetData, GetQuestionsForPhaseApiQuestionsPhaseIdAllGetErrors, GetQuestionsForPhaseApiQuestionsPhaseIdAllGetResponses, HealthCheckApiHealthGetData, HealthCheckApiHealthGetResponses, RunCodeApiCodingProblemsPhaseIdRunPostData, RunCodeApiCodingProblemsPhaseIdRunPostErrors, RunCodeApiCodingProblemsPhaseIdRunPostResponses, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostErrors, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponses, SaveInterviewSessionApiInterviewsSavePostData, SaveInterviewSessionApiInterviewsSavePostErrors, SaveInterviewSessionApiInterviewsSavePostResponses, SubmitCodeApiCodingProblemsPhaseIdSubmitPostData, SubmitCodeApiCodingProblemsPhaseIdSubmitPostErrors, SubmitCodeApiCodingProblemsPhaseIdSubmitPostResponses, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutErrors, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponses } from './types.gen';
+import type { AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostData, AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostErrors, AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponses, AnalyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePostData, AnalyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePostErrors, AnalyzeSavedQuestionApiSavedQuestionsSavedQuestionIdAnalyzePostResponses, CompleteInterviewSessionApiInterviewsInterviewIdCompletePostData, CompleteInterviewSessionApiInterviewsInterviewIdCompletePostErrors, CompleteInterviewSessionApiInterviewsInterviewIdCompletePostResponses, CreateHintForQuestionApiQuestionsQuestionIdHintsPostData, CreateHintForQuestionApiQuestionsQuestionIdHintsPostErrors, CreateHintForQuestionApiQuestionsQuestionIdHintsPostResponses, CreateMessageForQuestionApiQuestionsQuestionIdMessagesPostData, CreateMessageForQuestionApiQuestionsQuestionIdMessagesPostErrors, CreateMessageForQuestionApiQuestionsQuestionIdMessagesPostResponses, CreateQuestionApiQuestionsPhaseIdPostData, CreateQuestionApiQuestionsPhaseIdPostErrors, CreateQuestionApiQuestionsPhaseIdPostResponses, CreateQuestionsApiQuestionsPhaseIdBatchPostData, CreateQuestionsApiQuestionsPhaseIdBatchPostErrors, CreateQuestionsApiQuestionsPhaseIdBatchPostResponses, CreateSavedQuestionApiSavedQuestionsSavePostData, CreateSavedQuestionApiSavedQuestionsSavePostErrors, CreateSavedQuestionApiSavedQuestionsSavePostResponses, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteErrors, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteResponses, DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteData, DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteErrors, DeleteInterviewSessionApiInterviewsDeleteInterviewIdDeleteResponses, DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteData, DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteErrors, DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteResponses, DeleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDeleteData, DeleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDeleteErrors, DeleteSavedQuestionApiSavedQuestionsSavedQuestionIdDeleteDeleteResponses, EvaluateInterviewSessionApiInterviewsInterviewIdEvaluatePostData, EvaluateInterviewSessionApiInterviewsInterviewIdEvaluatePostErrors, EvaluateInterviewSessionApiInterviewsInterviewIdEvaluatePostResponses, FindAllInterviewSessionsApiInterviewsAllGetData, FindAllInterviewSessionsApiInterviewsAllGetErrors, FindAllInterviewSessionsApiInterviewsAllGetResponses, FindAllSavedQuestionsApiSavedQuestionsAllGetData, FindAllSavedQuestionsApiSavedQuestionsAllGetResponses, FindInterviewSessionApiInterviewsInterviewIdGetData, FindInterviewSessionApiInterviewsInterviewIdGetErrors, FindInterviewSessionApiInterviewsInterviewIdGetResponses, FindMessagesForPhaseApiPhasesPhaseIdMessagesGetData, FindMessagesForPhaseApiPhasesPhaseIdMessagesGetErrors, FindMessagesForPhaseApiPhasesPhaseIdMessagesGetResponses, FindPhasesForInterviewApiInterviewsInterviewIdPhasesGetData, FindPhasesForInterviewApiInterviewsInterviewIdPhasesGetErrors, FindPhasesForInterviewApiInterviewsInterviewIdPhasesGetResponses, FindSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetData, FindSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetErrors, FindSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetResponses, FindSavedQuestionApiSavedQuestionsSavedQuestionIdGetData, FindSavedQuestionApiSavedQuestionsSavedQuestionIdGetErrors, FindSavedQuestionApiSavedQuestionsSavedQuestionIdGetResponses, GetCodingProblemApiCodingProblemsPhaseIdGetData, GetCodingProblemApiCodingProblemsPhaseIdGetErrors, GetCodingProblemApiCodingProblemsPhaseIdGetResponses, GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetData, GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetErrors, GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetResponses, GetDashboardSummaryApiDashboardGetData, GetDashboardSummaryApiDashboardGetResponses, GetInterviewNotesApiInterviewsInterviewIdNotesGetData, GetInterviewNotesApiInterviewsInterviewIdNotesGetErrors, GetInterviewNotesApiInterviewsInterviewIdNotesGetResponses, GetInterviewSummaryApiInterviewsInterviewIdEvaluateGetData, GetInterviewSummaryApiInterviewsInterviewIdEvaluateGetErrors, GetInterviewSummaryApiInterviewsInterviewIdEvaluateGetResponses, GetMessagesForQuestionApiQuestionsQuestionIdMessagesGetData, GetMessagesForQuestionApiQuestionsQuestionIdMessagesGetErrors, GetMessagesForQuestionApiQuestionsQuestionIdMessagesGetResponses, GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetData, GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetErrors, GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetResponses, GetQuestionApiQuestionsQuestionIdGetData, GetQuestionApiQuestionsQuestionIdGetErrors, GetQuestionApiQuestionsQuestionIdGetResponses, GetQuestionsForPhaseApiQuestionsPhaseIdAllGetData, GetQuestionsForPhaseApiQuestionsPhaseIdAllGetErrors, GetQuestionsForPhaseApiQuestionsPhaseIdAllGetResponses, HealthCheckApiHealthGetData, HealthCheckApiHealthGetResponses, RecommendTopicsApiInterviewsTopicsRecommendPostData, RecommendTopicsApiInterviewsTopicsRecommendPostErrors, RecommendTopicsApiInterviewsTopicsRecommendPostResponses, RunCodeApiCodingProblemsPhaseIdRunPostData, RunCodeApiCodingProblemsPhaseIdRunPostErrors, RunCodeApiCodingProblemsPhaseIdRunPostResponses, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostErrors, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponses, SaveInterviewSessionApiInterviewsSavePostData, SaveInterviewSessionApiInterviewsSavePostErrors, SaveInterviewSessionApiInterviewsSavePostResponses, SubmitCodeApiCodingProblemsPhaseIdSubmitPostData, SubmitCodeApiCodingProblemsPhaseIdSubmitPostErrors, SubmitCodeApiCodingProblemsPhaseIdSubmitPostResponses, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutErrors, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -19,40 +19,6 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 };
 
 /**
- * Get Interview Notes
- */
-export const getInterviewNotesApiInterviewsInterviewIdNotesGet = <ThrowOnError extends boolean = false>(options: Options<GetInterviewNotesApiInterviewsInterviewIdNotesGetData, ThrowOnError>): RequestResult<GetInterviewNotesApiInterviewsInterviewIdNotesGetResponses, GetInterviewNotesApiInterviewsInterviewIdNotesGetErrors, ThrowOnError> => (options.client ?? client).get<GetInterviewNotesApiInterviewsInterviewIdNotesGetResponses, GetInterviewNotesApiInterviewsInterviewIdNotesGetErrors, ThrowOnError>({ url: '/api/interviews/{interview_id}/notes', ...options });
-
-/**
- * Save Interview Notes
- */
-export const saveInterviewNotesApiInterviewsInterviewIdNotesSavePost = <ThrowOnError extends boolean = false>(options: Options<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData, ThrowOnError>): RequestResult<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponses, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostErrors, ThrowOnError> => (options.client ?? client).post<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponses, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostErrors, ThrowOnError>({
-    url: '/api/interviews/{interview_id}/notes/save',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Update Interview Notes
- */
-export const updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePut = <ThrowOnError extends boolean = false>(options: Options<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData, ThrowOnError>): RequestResult<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponses, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutErrors, ThrowOnError> => (options.client ?? client).put<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponses, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutErrors, ThrowOnError>({
-    url: '/api/interviews/{interview_id}/notes/update',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Delete Interview Notes
- */
-export const deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDelete = <ThrowOnError extends boolean = false>(options: Options<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData, ThrowOnError>): RequestResult<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteResponses, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteErrors, ThrowOnError> => (options.client ?? client).delete<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteResponses, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteErrors, ThrowOnError>({ url: '/api/interviews/{interview_id}/notes/delete', ...options });
-
-/**
  * Find All Interview Sessions
  */
 export const findAllInterviewSessionsApiInterviewsAllGet = <ThrowOnError extends boolean = false>(options?: Options<FindAllInterviewSessionsApiInterviewsAllGetData, ThrowOnError>): RequestResult<FindAllInterviewSessionsApiInterviewsAllGetResponses, FindAllInterviewSessionsApiInterviewsAllGetErrors, ThrowOnError> => (options?.client ?? client).get<FindAllInterviewSessionsApiInterviewsAllGetResponses, FindAllInterviewSessionsApiInterviewsAllGetErrors, ThrowOnError>({ url: '/api/interviews/all', ...options });
@@ -67,6 +33,18 @@ export const findInterviewSessionApiInterviewsInterviewIdGet = <ThrowOnError ext
  */
 export const saveInterviewSessionApiInterviewsSavePost = <ThrowOnError extends boolean = false>(options: Options<SaveInterviewSessionApiInterviewsSavePostData, ThrowOnError>): RequestResult<SaveInterviewSessionApiInterviewsSavePostResponses, SaveInterviewSessionApiInterviewsSavePostErrors, ThrowOnError> => (options.client ?? client).post<SaveInterviewSessionApiInterviewsSavePostResponses, SaveInterviewSessionApiInterviewsSavePostErrors, ThrowOnError>({
     url: '/api/interviews/save',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Recommend Topics
+ */
+export const recommendTopicsApiInterviewsTopicsRecommendPost = <ThrowOnError extends boolean = false>(options: Options<RecommendTopicsApiInterviewsTopicsRecommendPostData, ThrowOnError>): RequestResult<RecommendTopicsApiInterviewsTopicsRecommendPostResponses, RecommendTopicsApiInterviewsTopicsRecommendPostErrors, ThrowOnError> => (options.client ?? client).post<RecommendTopicsApiInterviewsTopicsRecommendPostResponses, RecommendTopicsApiInterviewsTopicsRecommendPostErrors, ThrowOnError>({
+    url: '/api/interviews/topics/recommend',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -108,6 +86,40 @@ export const findMessagesForPhaseApiPhasesPhaseIdMessagesGet = <ThrowOnError ext
  * Advance Phase
  */
 export const advancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPost = <ThrowOnError extends boolean = false>(options: Options<AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostData, ThrowOnError>): RequestResult<AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponses, AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostErrors, ThrowOnError> => (options.client ?? client).post<AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponses, AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostErrors, ThrowOnError>({ url: '/api/phases/{phase_id}/advance/{target_phase_index}', ...options });
+
+/**
+ * Get Interview Notes
+ */
+export const getInterviewNotesApiInterviewsInterviewIdNotesGet = <ThrowOnError extends boolean = false>(options: Options<GetInterviewNotesApiInterviewsInterviewIdNotesGetData, ThrowOnError>): RequestResult<GetInterviewNotesApiInterviewsInterviewIdNotesGetResponses, GetInterviewNotesApiInterviewsInterviewIdNotesGetErrors, ThrowOnError> => (options.client ?? client).get<GetInterviewNotesApiInterviewsInterviewIdNotesGetResponses, GetInterviewNotesApiInterviewsInterviewIdNotesGetErrors, ThrowOnError>({ url: '/api/interviews/{interview_id}/notes', ...options });
+
+/**
+ * Save Interview Notes
+ */
+export const saveInterviewNotesApiInterviewsInterviewIdNotesSavePost = <ThrowOnError extends boolean = false>(options: Options<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostData, ThrowOnError>): RequestResult<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponses, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostErrors, ThrowOnError> => (options.client ?? client).post<SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostResponses, SaveInterviewNotesApiInterviewsInterviewIdNotesSavePostErrors, ThrowOnError>({
+    url: '/api/interviews/{interview_id}/notes/save',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Update Interview Notes
+ */
+export const updateInterviewNotesApiInterviewsInterviewIdNotesUpdatePut = <ThrowOnError extends boolean = false>(options: Options<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutData, ThrowOnError>): RequestResult<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponses, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutErrors, ThrowOnError> => (options.client ?? client).put<UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutResponses, UpdateInterviewNotesApiInterviewsInterviewIdNotesUpdatePutErrors, ThrowOnError>({
+    url: '/api/interviews/{interview_id}/notes/update',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Interview Notes
+ */
+export const deleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDelete = <ThrowOnError extends boolean = false>(options: Options<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteData, ThrowOnError>): RequestResult<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteResponses, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteErrors, ThrowOnError> => (options.client ?? client).delete<DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteResponses, DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteErrors, ThrowOnError>({ url: '/api/interviews/{interview_id}/notes/delete', ...options });
 
 /**
  * Run Code
@@ -185,6 +197,18 @@ export const createMessageForQuestionApiQuestionsQuestionIdMessagesPost = <Throw
  */
 export const createQuestionApiQuestionsPhaseIdPost = <ThrowOnError extends boolean = false>(options: Options<CreateQuestionApiQuestionsPhaseIdPostData, ThrowOnError>): RequestResult<CreateQuestionApiQuestionsPhaseIdPostResponses, CreateQuestionApiQuestionsPhaseIdPostErrors, ThrowOnError> => (options.client ?? client).post<CreateQuestionApiQuestionsPhaseIdPostResponses, CreateQuestionApiQuestionsPhaseIdPostErrors, ThrowOnError>({
     url: '/api/questions/{phase_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Create Questions
+ */
+export const createQuestionsApiQuestionsPhaseIdBatchPost = <ThrowOnError extends boolean = false>(options: Options<CreateQuestionsApiQuestionsPhaseIdBatchPostData, ThrowOnError>): RequestResult<CreateQuestionsApiQuestionsPhaseIdBatchPostResponses, CreateQuestionsApiQuestionsPhaseIdBatchPostErrors, ThrowOnError> => (options.client ?? client).post<CreateQuestionsApiQuestionsPhaseIdBatchPostResponses, CreateQuestionsApiQuestionsPhaseIdBatchPostErrors, ThrowOnError>({
+    url: '/api/questions/{phase_id}/batch',
     ...options,
     headers: {
         'Content-Type': 'application/json',

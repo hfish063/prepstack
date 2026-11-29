@@ -35,6 +35,12 @@ class Difficulty(Enum):
     HARD = "hard"
 
 
+class ExperienceLevel(Enum):
+    BEGINNER = "beginner"
+    INTERMEDIATE = "intermediate"
+    ADVANCED = "advanced"
+
+
 class FeedbackType(Enum):
     STRENGTH = "strength"
     IMPROVEMENT = "improvement"

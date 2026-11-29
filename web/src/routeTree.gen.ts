@@ -16,6 +16,7 @@ import { Route as AuthSignInRouteImport } from './routes/auth/sign-in'
 import { Route as AuthSignUpRouteImport } from './routes/auth/sign-up'
 import { Route as ProtectedInterviewsIndexRouteImport } from './routes/_protected/interviews/index'
 import { Route as ProtectedInterviewsInterviewIdRouteRouteImport } from './routes/_protected/interviews/$interviewId/route'
+import { Route as ProtectedPlaygroundIndexRouteImport } from './routes/_protected/playground/index'
 import { Route as ProtectedQuestionBankIndexRouteImport } from './routes/_protected/question-bank/index'
 import { Route as ProtectedInterviewsInterviewIdIndexRouteImport } from './routes/_protected/interviews/$interviewId/index'
 import { Route as ProtectedInterviewsInterviewIdSplatRouteImport } from './routes/_protected/interviews/$interviewId/$'
@@ -64,6 +65,12 @@ const ProtectedInterviewsInterviewIdRouteRoute =
   ProtectedInterviewsInterviewIdRouteRouteImport.update({
     id: '/interviews/$interviewId',
     path: '/interviews/$interviewId',
+    getParentRoute: () => ProtectedRouteRoute,
+  } as any)
+const ProtectedPlaygroundIndexRoute =
+  ProtectedPlaygroundIndexRouteImport.update({
+    id: '/playground/',
+    path: '/playground/',
     getParentRoute: () => ProtectedRouteRoute,
   } as any)
 const ProtectedQuestionBankIndexRoute =
@@ -152,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/auth/sign-up': typeof AuthSignUpRoute
   '/interviews/$interviewId': typeof ProtectedInterviewsInterviewIdRouteRouteWithChildren
   '/interviews/': typeof ProtectedInterviewsIndexRoute
+  '/playground/': typeof ProtectedPlaygroundIndexRoute
   '/question-bank/': typeof ProtectedQuestionBankIndexRoute
   '/interviews/$interviewId/technical': typeof ProtectedInterviewsInterviewIdTechnicalRouteRouteWithChildren
   '/interviews/$interviewId/$': typeof ProtectedInterviewsInterviewIdSplatRoute
@@ -172,6 +180,7 @@ export interface FileRoutesByTo {
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
   '/interviews': typeof ProtectedInterviewsIndexRoute
+  '/playground': typeof ProtectedPlaygroundIndexRoute
   '/question-bank': typeof ProtectedQuestionBankIndexRoute
   '/interviews/$interviewId/$': typeof ProtectedInterviewsInterviewIdSplatRoute
   '/interviews/$interviewId/behavioral': typeof ProtectedInterviewsInterviewIdBehavioralRoute
@@ -194,6 +203,7 @@ export interface FileRoutesById {
   '/auth/sign-up': typeof AuthSignUpRoute
   '/_protected/interviews/$interviewId': typeof ProtectedInterviewsInterviewIdRouteRouteWithChildren
   '/_protected/interviews/': typeof ProtectedInterviewsIndexRoute
+  '/_protected/playground/': typeof ProtectedPlaygroundIndexRoute
   '/_protected/question-bank/': typeof ProtectedQuestionBankIndexRoute
   '/_protected/interviews/$interviewId/technical': typeof ProtectedInterviewsInterviewIdTechnicalRouteRouteWithChildren
   '/_protected/interviews/$interviewId/$': typeof ProtectedInterviewsInterviewIdSplatRoute
@@ -217,6 +227,7 @@ export interface FileRouteTypes {
     | '/auth/sign-up'
     | '/interviews/$interviewId'
     | '/interviews/'
+    | '/playground/'
     | '/question-bank/'
     | '/interviews/$interviewId/technical'
     | '/interviews/$interviewId/$'
@@ -237,6 +248,7 @@ export interface FileRouteTypes {
     | '/auth/sign-in'
     | '/auth/sign-up'
     | '/interviews'
+    | '/playground'
     | '/question-bank'
     | '/interviews/$interviewId/$'
     | '/interviews/$interviewId/behavioral'
@@ -258,6 +270,7 @@ export interface FileRouteTypes {
     | '/auth/sign-up'
     | '/_protected/interviews/$interviewId'
     | '/_protected/interviews/'
+    | '/_protected/playground/'
     | '/_protected/question-bank/'
     | '/_protected/interviews/$interviewId/technical'
     | '/_protected/interviews/$interviewId/$'
@@ -329,6 +342,13 @@ declare module '@tanstack/react-router' {
       path: '/interviews/$interviewId'
       fullPath: '/interviews/$interviewId'
       preLoaderRoute: typeof ProtectedInterviewsInterviewIdRouteRouteImport
+      parentRoute: typeof ProtectedRouteRoute
+    }
+    '/_protected/playground/': {
+      id: '/_protected/playground/'
+      path: '/playground'
+      fullPath: '/playground/'
+      preLoaderRoute: typeof ProtectedPlaygroundIndexRouteImport
       parentRoute: typeof ProtectedRouteRoute
     }
     '/_protected/question-bank/': {
@@ -483,6 +503,7 @@ interface ProtectedRouteRouteChildren {
   ProtectedDashboardRoute: typeof ProtectedDashboardRoute
   ProtectedInterviewsInterviewIdRouteRoute: typeof ProtectedInterviewsInterviewIdRouteRouteWithChildren
   ProtectedInterviewsIndexRoute: typeof ProtectedInterviewsIndexRoute
+  ProtectedPlaygroundIndexRoute: typeof ProtectedPlaygroundIndexRoute
   ProtectedQuestionBankIndexRoute: typeof ProtectedQuestionBankIndexRoute
   ProtectedQuestionBankQuestionIdAnalyzeRoute: typeof ProtectedQuestionBankQuestionIdAnalyzeRoute
   ProtectedQuestionBankQuestionIdIndexRoute: typeof ProtectedQuestionBankQuestionIdIndexRoute
@@ -493,6 +514,7 @@ const ProtectedRouteRouteChildren: ProtectedRouteRouteChildren = {
   ProtectedInterviewsInterviewIdRouteRoute:
     ProtectedInterviewsInterviewIdRouteRouteWithChildren,
   ProtectedInterviewsIndexRoute: ProtectedInterviewsIndexRoute,
+  ProtectedPlaygroundIndexRoute: ProtectedPlaygroundIndexRoute,
   ProtectedQuestionBankIndexRoute: ProtectedQuestionBankIndexRoute,
   ProtectedQuestionBankQuestionIdAnalyzeRoute:
     ProtectedQuestionBankQuestionIdAnalyzeRoute,

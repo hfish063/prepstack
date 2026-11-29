@@ -3,7 +3,7 @@ from typing import Optional
 
 from sqlmodel import Field
 
-from app.enums import InterviewStatus
+from app.enums import ExperienceLevel, InterviewStatus
 from app.schemas import CamelModel
 
 
@@ -14,7 +14,7 @@ class PhaseQuestionConfig(CamelModel):
 
 class InterviewSessionCreate(CamelModel):
     role: str
-    experience_level: str
+    experience_level: ExperienceLevel
     topics: Optional[str] = None
     description: Optional[str] = None
     question_counts: PhaseQuestionConfig = PhaseQuestionConfig()
@@ -23,10 +23,15 @@ class InterviewSessionCreate(CamelModel):
 class InterviewSessionRead(CamelModel):
     id: int
     role: str
-    experience_level: str
+    experience_level: ExperienceLevel
     topics: str | None
     description: str | None
     user_id: str
     status: InterviewStatus
     created_at: datetime
     updated_at: datetime
+
+
+class TopicRecommendationRequest(CamelModel):
+    role: str = Field(min_length=1, max_length=100)
+    experience_level: ExperienceLevel

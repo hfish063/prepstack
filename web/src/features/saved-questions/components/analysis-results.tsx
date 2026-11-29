@@ -13,6 +13,7 @@ import { ArrowLeft, Bot } from "lucide-react"
 import { useSavedQuestion } from "../hooks/use-saved-question"
 import { cn } from "cn"
 import { buttonVariants } from "@/components/ui/button"
+import Markdown from "react-markdown"
 
 export default function AnalysisResults() {
   const params = useParams({
@@ -43,7 +44,9 @@ export default function AnalysisResults() {
             <CardTitle className="text-confirmation">
               Optimal Response
             </CardTitle>
-            <CardDescription>{analysis.exampleResponse}</CardDescription>
+            <CardDescription>
+              <Markdown>{analysis.exampleResponse}</Markdown>
+            </CardDescription>
           </CardHeader>
         </Card>
         <Card>

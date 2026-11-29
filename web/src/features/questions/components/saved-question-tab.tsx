@@ -13,17 +13,24 @@ import {
   ItemActions,
   ItemContent,
   ItemGroup,
+  ItemMedia,
   ItemTitle,
 } from "@/components/ui/item"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Spinner } from "@/components/ui/spinner"
 import { useSavedQuestions } from "@/features/saved-questions/hooks/use-saved-questions"
 import type { SavedQuestionRead } from "@/lib/api/generated"
-import { Bookmark } from "lucide-react"
+import { Bookmark, Search } from "lucide-react"
+import { Checkbox } from "@/components/ui/checkbox"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 
 type SavedQuestionTabProps = {
   isAdding: boolean
-  onAdd: (text: string) => void
+  onAdd: (texts: string[]) => void
 }
 
 export default function SavedQuestionTab({
@@ -31,11 +38,23 @@ export default function SavedQuestionTab({
   onAdd,
 }: SavedQuestionTabProps) {
   const { data: savedQuestions } = useSavedQuestions()
-  const [selectedId, setSelectedId] = useState<number | null>(null)
+  const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set())
 
-  const selectedQuestion = savedQuestions.find(
-    (savedQuestion) => savedQuestion.id === selectedId
+  const selectedQuestions = savedQuestions.filter((savedQuestion) =>
+    selectedIds.has(savedQuestion.id)
   )
+
+  function toggleSelected(id: number) {
+    setSelectedIds((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) {
+        next.delete(id)
+      } else {
+        next.add(id)
+      }
+      return next
+    })
+  }
 
   if (savedQuestions.length === 0) {
     return (
@@ -55,24 +74,35 @@ export default function SavedQuestionTab({
 
   return (
     <div className="flex flex-col gap-4">
+      <InputGroup>
+        <InputGroupInput placeholder="Search questions..." />
+        <InputGroupAddon>
+          <Search />
+        </InputGroupAddon>
+      </InputGroup>
       <ScrollArea className="h-72">
-        <ItemGroup role="radiogroup" aria-label="Saved questions">
+        <ItemGroup aria-label="Saved questions">
           {savedQuestions.map((savedQuestion) => (
             <SavedQuestionItem
               key={savedQuestion.id}
               savedQuestion={savedQuestion}
-              selected={savedQuestion.id === selectedId}
+              selected={selectedIds.has(savedQuestion.id)}
               disabled={isAdding}
-              onSelect={() => setSelectedId(savedQuestion.id)}
+              onToggle={() => toggleSelected(savedQuestion.id)}
+              onAdd={() => onAdd([savedQuestion.content])}
             />
           ))}
         </ItemGroup>
       </ScrollArea>
       <Button
-        disabled={!selectedQuestion || isAdding}
-        onClick={() => selectedQuestion && onAdd(selectedQuestion.content)}
+        disabled={selectedQuestions.length === 0 || isAdding}
+        onClick={() => onAdd(selectedQuestions.map(({ content }) => content))}
       >
-        {isAdding ? <Spinner /> : "Add Question"}
+        {isAdding ? (
+          <Spinner />
+        ) : (
+          `Add Selected Questions (${selectedIds.size})`
+        )}
       </Button>
     </div>
   )
@@ -82,37 +112,43 @@ type SavedQuestionItemProps = {
   savedQuestion: SavedQuestionRead
   selected: boolean
   disabled: boolean
-  onSelect: () => void
+  onToggle: () => void
+  onAdd: () => void
 }
 
 function SavedQuestionItem({
   savedQuestion,
   selected,
   disabled,
-  onSelect,
+  onToggle,
+  onAdd,
 }: SavedQuestionItemProps) {
   return (
     <Item
       size="sm"
-      variant={selected ? "outline" : "default"}
-      className="cursor-pointer text-left hover:bg-muted/50 aria-checked:bg-muted"
-      render={
-        <button
-          type="button"
-          role="radio"
-          aria-checked={selected}
-          disabled={disabled}
-          onClick={onSelect}
-        />
-      }
+      variant={"outline"}
+      className="cursor-pointer text-left hover:bg-muted/50 has-data-checked:bg-muted"
+      render={<label />}
     >
+      <ItemMedia>
+        <Checkbox
+          checked={selected}
+          disabled={disabled}
+          onCheckedChange={onToggle}
+        />
+      </ItemMedia>
       <ItemContent>
-        <ItemTitle className="line-clamp-2">{savedQuestion.content}</ItemTitle>
+        <ItemTitle className="line-clamp-2 h-10">
+          {savedQuestion.content}
+        </ItemTitle>
       </ItemContent>
       <ItemActions>
         <Badge variant={"outline"} className="capitalize">
           {savedQuestion.phaseType}
         </Badge>
+        <Button size={"sm"} disabled={disabled} onClick={onAdd}>
+          Add
+        </Button>
       </ItemActions>
     </Item>
   )

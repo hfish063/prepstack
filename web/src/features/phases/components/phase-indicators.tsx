@@ -16,6 +16,7 @@ import type { InterviewPhaseRead } from "@/lib/api/generated"
 import { useAdvancePhase } from "@/features/phases/hooks/use-advance-phase"
 import { useNavigate } from "@tanstack/react-router"
 import { toast } from "@/components/ui/toast"
+import { capitalize } from "../utils/utils"
 
 type InterviewPhaseIndicatorsProps = {
   phases: InterviewPhaseRead[]
@@ -92,7 +93,7 @@ export default function InterviewPhaseIndicators({
               ) : (
                 <InterviewPhaseIndicatorIcon phase={phase} />
               )}
-              {phase.phaseType}
+              {capitalize(phase.phaseType)}
             </Button>
           </div>
         ))}

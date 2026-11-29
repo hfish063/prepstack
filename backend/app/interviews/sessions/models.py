@@ -4,7 +4,7 @@ from typing import Optional
 from sqlalchemy import Column, DateTime, func
 from sqlmodel import Field, SQLModel
 
-from app.enums import InterviewStatus
+from app.enums import ExperienceLevel, InterviewStatus
 
 
 class InterviewSession(SQLModel, table=True):
@@ -12,7 +12,7 @@ class InterviewSession(SQLModel, table=True):
 
     id: Optional[int] = Field(default=None, primary_key=True)
     role: str = Field(max_length=100)
-    experience_level: str
+    experience_level: ExperienceLevel
     topics: Optional[str] = Field(default=None, max_length=300)
     description: Optional[str] = Field(default=None, max_length=2000)
     user_id: str = Field(index=True)
