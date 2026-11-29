@@ -8,13 +8,21 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Circle } from "lucide-react"
-import { useCodingProblems } from "../hooks/use-coding-problems"
 import { Button } from "@/components/ui/button"
 import { Link } from "@tanstack/react-router"
 import DifficultyLabel from "./difficulty"
+import type { CodingProblemSummaryRead } from "@/lib/api/generated"
 
-export default function CodingProblemTable() {
-  const { data: problems } = useCodingProblems()
+type CodingProblemTableProps = {
+  codingProblems: CodingProblemSummaryRead[]
+}
+
+export default function CodingProblemTable({
+  codingProblems,
+}: CodingProblemTableProps) {
+  if (codingProblems.length == 0) {
+    return
+  }
 
   return (
     <Card className="p-0">
@@ -27,7 +35,7 @@ export default function CodingProblemTable() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {problems.map((problem) => (
+          {codingProblems.map((problem) => (
             <Link
               key={problem.id}
               to="/playground/problem/$problemId"
