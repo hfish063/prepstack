@@ -1,9 +1,6 @@
 from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Session, delete, select
 
-from app.coding_problems.exceptions import InvalidPhaseTypeError
-from app.enums import PhaseType
-from app.interviews.phases.models import InterviewPhase
 from app.submissions.models import ProblemSubmission
 from app.submissions.schemas import (
     ProblemSubmissionCreate,
@@ -14,21 +11,46 @@ from app.submissions.schemas import (
 MAX_ATTEMPTS_SHOWN = 20
 
 
-def get_all_submissions(db: Session, phase: InterviewPhase) -> list[ProblemSubmission]:
-    if phase.phase_type != PhaseType.TECHNICAL:
-        raise InvalidPhaseTypeError(
-            "This interview phase does not support code execution."
-        )
-
+def get_all_for_phase(db: Session, phase_id: int) -> list[ProblemSubmission]:
     return db.exec(
         select(ProblemSubmission)
-        .where(ProblemSubmission.phase_id == phase.id)
+        .where(ProblemSubmission.phase_id == phase_id)
         .order_by(ProblemSubmission.created_at, ProblemSubmission.id)
     ).all()
 
 
-def get_submission_stats(db: Session, phase: InterviewPhase) -> SubmissionStatsRead:
-    submissions = get_all_submissions(db, phase)
+def get_all_for_problem(
+    db: Session, user_id: str, problem_id: int
+) -> list[ProblemSubmission]:
+    """Retrieve the user's playground submissions, excluding interview submissions."""
+    return db.exec(
+        select(ProblemSubmission)
+        .where(
+            ProblemSubmission.user_id == user_id,
+            ProblemSubmission.problem_id == problem_id,
+            ProblemSubmission.phase_id == None,
+        )
+        .order_by(ProblemSubmission.created_at, ProblemSubmission.id)
+    ).all()
+
+
+def get_solved_problem_ids(db: Session, user_id: str) -> set[int]:
+    """Retrieve ids of problems the user has an accepted playground submission for."""
+    return set(
+        db.exec(
+            select(ProblemSubmission.problem_id)
+            .where(
+                ProblemSubmission.user_id == user_id,
+                ProblemSubmission.phase_id == None,
+                ProblemSubmission.accepted == True,
+            )
+            .distinct()
+        ).all()
+    )
+
+
+def get_stats_for_phase(db: Session, phase_id: int) -> SubmissionStatsRead:
+    submissions = get_all_for_phase(db, phase_id)
 
     attempts = [
         SubmissionAttemptRead(attempt_number=number, **submission.model_dump())
@@ -48,7 +70,7 @@ def get_submission_stats(db: Session, phase: InterviewPhase) -> SubmissionStatsR
     )
 
 
-def create_submission(
+def save(
     db: Session, user_id: str, submission_create: ProblemSubmissionCreate
 ) -> ProblemSubmission:
     submission = ProblemSubmission(user_id=user_id, **submission_create.model_dump())
@@ -64,11 +86,22 @@ def create_submission(
     return submission
 
 
-def delete_all_submissions(db: Session, phase: InterviewPhase) -> None:
-    if phase.phase_type != PhaseType.TECHNICAL:
-        raise InvalidPhaseTypeError("Submissions do not exist for this interview type.")
+def delete_all_for_phase(db: Session, phase_id: int) -> None:
+    _delete_where(db, ProblemSubmission.phase_id == phase_id)
 
-    statement = delete(ProblemSubmission).where(ProblemSubmission.phase_id == phase.id)
+
+def delete_all_for_problem(db: Session, user_id: str, problem_id: int) -> None:
+    """Delete the user's playground submissions, leaving interview submissions intact."""
+    _delete_where(
+        db,
+        ProblemSubmission.user_id == user_id,
+        ProblemSubmission.problem_id == problem_id,
+        ProblemSubmission.phase_id == None,
+    )
+
+
+def _delete_where(db: Session, *conditions) -> None:
+    statement = delete(ProblemSubmission).where(*conditions)
 
     try:
         db.exec(statement)

@@ -68,7 +68,7 @@ function PhaseSummaryCard({
           "mt-auto font-semibold",
           technicalEvaluation?.score < 70
             ? "text-destructive"
-            : "text-confirmation"
+            : "text-success"
         )}
       >
         {`Score of ${technicalEvaluation?.score} / 100`}
@@ -206,7 +206,7 @@ function SubmissionAttemptsCard({
                     variant={"icon"}
                     className={
                       submission.accepted
-                        ? "text-confirmation"
+                        ? "text-success"
                         : "text-destructive"
                     }
                   >
@@ -218,7 +218,7 @@ function SubmissionAttemptsCard({
                         className={cn(
                           "font-semibold",
                           submission.accepted
-                            ? "text-confirmation"
+                            ? "text-success"
                             : "text-destructive"
                         )}
                       >

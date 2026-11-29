@@ -3,7 +3,7 @@ import {
   usePhases,
 } from "@/features/phases/hooks/use-phases"
 import { findPhaseByType } from "@/features/phases/utils/utils"
-import SubmissionsPanel from "@/features/submissions/components/panel"
+import PhaseSubmissionsPanel from "@/features/submissions/components/phase-submissions-panel"
 import { getSubmissionsQueryOptions } from "@/features/submissions/hooks/use-submissions"
 import { createFileRoute } from "@tanstack/react-router"
 import { z } from "zod"
@@ -31,11 +31,17 @@ export const Route = createFileRoute(
 
 function RouteComponent() {
   const { interviewId } = Route.useParams()
+  const { submission } = Route.useSearch()
   const { data: phases } = usePhases(interviewId)
 
   const technicalPhase = findPhaseByType(phases, "technical")
 
   if (!technicalPhase) return
 
-  return <SubmissionsPanel phaseId={technicalPhase.id} />
+  return (
+    <PhaseSubmissionsPanel
+      phaseId={technicalPhase.id}
+      selectedIndex={submission}
+    />
+  )
 }

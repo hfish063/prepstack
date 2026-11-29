@@ -8,6 +8,7 @@ import { getCodingProblemQueryOptions } from "@/features/coding-problems/hooks/u
 import { getLanguageTemplateQueryOptions } from "@/features/coding-problems/hooks/use-language-template"
 import { getPreferredLanguage } from "@/features/coding-problems/utils/utils"
 import EditorPanel from "@/features/coding-problems/components/editor-panel"
+import { useSubmitPhaseCode } from "@/features/submissions/hooks/use-submit-phase-code"
 import {
   getPhasesQueryOptions,
   usePhases,
@@ -44,13 +45,17 @@ export const Route = createFileRoute(
       })
     }
 
+    const problemId = currentPhase.codingProblemId
+
+    if (problemId === null) return
+
     const codingProblem = await context.queryClient.query(
-      getCodingProblemQueryOptions(currentPhase.id)
+      getCodingProblemQueryOptions(problemId)
     )
     const preferredLanguage = getPreferredLanguage(codingProblem.languages)
 
     await context.queryClient.query(
-      getLanguageTemplateQueryOptions(currentPhase.id, preferredLanguage.id)
+      getLanguageTemplateQueryOptions(problemId, preferredLanguage.id)
     )
   },
   component: RouteComponent,
@@ -63,11 +68,34 @@ function RouteComponent() {
   const currentPhase = findCurrentPhase(phases)
   const technicalPhase = findPhaseByType(phases, "technical")
 
-  const navigate = useNavigate()
-
   if (!currentPhase || !technicalPhase) {
     return <EvaluationPrompt interviewId={interviewId} />
   }
+
+  if (technicalPhase.codingProblemId === null) return
+
+  return (
+    <TechnicalPhaseLayout
+      interviewId={interviewId}
+      phaseId={technicalPhase.id}
+      problemId={technicalPhase.codingProblemId}
+    />
+  )
+}
+
+type TechnicalPhaseLayoutProps = {
+  interviewId: number
+  phaseId: number
+  problemId: number
+}
+
+function TechnicalPhaseLayout({
+  interviewId,
+  phaseId,
+  problemId,
+}: TechnicalPhaseLayoutProps) {
+  const navigate = useNavigate()
+  const submitCode = useSubmitPhaseCode(phaseId)
 
   return (
     <ResizablePanelGroup orientation="horizontal">
@@ -88,7 +116,9 @@ function RouteComponent() {
       <ResizablePanel defaultSize={"50%"}>
         <div className="h-full p-4">
           <EditorPanel
-            phaseId={technicalPhase.id}
+            problemId={problemId}
+            draftKey={String(phaseId)}
+            submitCode={submitCode}
             onSubmitted={() =>
               navigate({
                 to: "/interviews/$interviewId/technical/submissions",

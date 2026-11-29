@@ -42,7 +42,7 @@ export default function CodeBlock({ code, language }: CodeBlockProps) {
               className="absolute top-4 right-2 z-10 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
               onClick={handleCopy}
             >
-              {copied ? <Check className="text-confirmation" /> : <Copy />}
+              {copied ? <Check className="text-success" /> : <Copy />}
             </Button>
           }
         />

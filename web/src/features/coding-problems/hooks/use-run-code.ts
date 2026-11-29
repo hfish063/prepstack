@@ -1,8 +1,8 @@
-import { runCodeApiCodingProblemsPhaseIdRunPostMutation } from "@/lib/api/generated/@tanstack/react-query.gen"
+import { runCodeApiCodingProblemsProblemIdRunPostMutation } from "@/lib/api/generated/@tanstack/react-query.gen"
 import { useMutation } from "@tanstack/react-query"
 
 type RunCodeMutationConfig = Omit<
-  ReturnType<typeof runCodeApiCodingProblemsPhaseIdRunPostMutation>,
+  ReturnType<typeof runCodeApiCodingProblemsProblemIdRunPostMutation>,
   "mutationFn"
 >
 
@@ -13,6 +13,6 @@ type UseRunCodeOptions = {
 export function useRunCode({ mutationConfig }: UseRunCodeOptions = {}) {
   return useMutation({
     ...mutationConfig,
-    mutationFn: runCodeApiCodingProblemsPhaseIdRunPostMutation().mutationFn,
+    mutationFn: runCodeApiCodingProblemsProblemIdRunPostMutation().mutationFn,
   })
 }

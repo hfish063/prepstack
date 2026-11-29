@@ -26,7 +26,7 @@ export function InterviewScoreChart({ score }: InterviewScoreChartProps) {
   const chartConfig = {
     score: {
       label: "Score",
-      color: isPassing ? "var(--confirmation)" : "var(--destructive)",
+      color: isPassing ? "var(--success)" : "var(--destructive)",
     },
   } satisfies ChartConfig
 

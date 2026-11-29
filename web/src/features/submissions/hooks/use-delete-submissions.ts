@@ -1,10 +1,10 @@
-import { deleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteMutation } from "@/lib/api/generated/@tanstack/react-query.gen"
+import { deleteSubmissionsForPhaseApiPhasesPhaseIdSubmissionsDeleteMutation } from "@/lib/api/generated/@tanstack/react-query.gen"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { getSubmissionsQueryOptions } from "./use-submissions"
 
 type DeleteSubmissionsMutationConfig = Omit<
   ReturnType<
-    typeof deleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteMutation
+    typeof deleteSubmissionsForPhaseApiPhasesPhaseIdSubmissionsDeleteMutation
   >,
   "mutationFn"
 >
@@ -30,7 +30,7 @@ export function useDeleteSubmissions({
     },
     ...restConfig,
     mutationFn:
-      deleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteMutation()
+      deleteSubmissionsForPhaseApiPhasesPhaseIdSubmissionsDeleteMutation()
         .mutationFn,
   })
 }

@@ -16,9 +16,8 @@ class ProblemSubmissionSummaryRead(CamelModel):
 class ProblemSubmissionCreate(CamelModel):
     problem_id: int
     language_id: int
-    phase_id: int
+    phase_id: Optional[int] = None
     source_code: str
-    accepted: bool
     total_test_cases: int
     passed_test_cases: int
     accepted: bool
@@ -37,7 +36,7 @@ class ProblemSubmissionHistoryRead(CamelModel):
     problem_id: int
     language_id: int
     language: ProgrammingLanguageRead
-    phase_id: int
+    phase_id: Optional[int]
     source_code: str
     total_test_cases: int
     passed_test_cases: int

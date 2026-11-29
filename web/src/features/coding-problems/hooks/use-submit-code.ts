@@ -1,36 +1,38 @@
-import {
-  getProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetQueryKey,
-  submitCodeApiCodingProblemsPhaseIdSubmitPostMutation,
-} from "@/lib/api/generated/@tanstack/react-query.gen"
+import { submitCodeApiCodingProblemsProblemIdSubmitPost } from "@/lib/api/generated"
+import type { RunCodeRequest } from "@/lib/api/generated"
+import { findProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetQueryKey } from "@/lib/api/generated/@tanstack/react-query.gen"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { getCodingProblemsQueryOptions } from "./use-coding-problems"
 
-type SubmitCodeMutationConfig = Omit<
-  ReturnType<typeof submitCodeApiCodingProblemsPhaseIdSubmitPostMutation>,
-  "mutationFn"
->
-
-type UseSubmitCodeOptions = {
-  mutationConfig?: SubmitCodeMutationConfig
-}
-
-export function useSubmitCode({ mutationConfig }: UseSubmitCodeOptions = {}) {
+/**
+ * Submits playground code for a problem, outside of any interview.
+ *
+ * @param problemId the problem the code is submitted against
+ */
+export function useSubmitCode(problemId: number) {
   const queryClient = useQueryClient()
 
-  const { onSuccess, ...restConfig } = mutationConfig ?? {}
-
   return useMutation({
-    onSuccess: async (...args) => {
-      const [, variables] = args
-      await queryClient.invalidateQueries({
-        queryKey:
-          getProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetQueryKey({
-            path: { phase_id: variables.path.phase_id },
-          }),
+    mutationFn: async (body: RunCodeRequest) => {
+      const { data } = await submitCodeApiCodingProblemsProblemIdSubmitPost({
+        path: { problem_id: problemId },
+        body,
+        throwOnError: true,
       })
-      onSuccess?.(...args)
+      return data
     },
-    ...restConfig,
-    mutationFn:
-      submitCodeApiCodingProblemsPhaseIdSubmitPostMutation().mutationFn,
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({
+          queryKey:
+            findProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetQueryKey(
+              { path: { problem_id: problemId } }
+            ),
+        }),
+        // Refreshes the solved status shown in the problem table
+        queryClient.invalidateQueries({
+          queryKey: getCodingProblemsQueryOptions().queryKey,
+        }),
+      ]),
   })
 }

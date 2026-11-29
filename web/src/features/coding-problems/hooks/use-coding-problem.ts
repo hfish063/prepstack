@@ -1,14 +1,14 @@
-import { getCodingProblemApiCodingProblemsPhaseIdGetOptions } from "@/lib/api/generated/@tanstack/react-query.gen"
+import { findCodingProblemApiCodingProblemsProblemIdGetOptions } from "@/lib/api/generated/@tanstack/react-query.gen"
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query"
 
-export function getCodingProblemQueryOptions(phaseId: number) {
+export function getCodingProblemQueryOptions(problemId: number) {
   return queryOptions(
-    getCodingProblemApiCodingProblemsPhaseIdGetOptions({
-      path: { phase_id: phaseId },
+    findCodingProblemApiCodingProblemsProblemIdGetOptions({
+      path: { problem_id: problemId },
     })
   )
 }
 
-export function useCodingProblem(phaseId: number) {
-  return useSuspenseQuery(getCodingProblemQueryOptions(phaseId))
+export function useCodingProblem(problemId: number) {
+  return useSuspenseQuery(getCodingProblemQueryOptions(problemId))
 }

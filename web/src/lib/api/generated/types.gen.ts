@@ -60,6 +60,33 @@ export type CodingProblemRead = {
 };
 
 /**
+ * CodingProblemSummaryRead
+ */
+export type CodingProblemSummaryRead = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Title
+     */
+    title: string;
+    difficulty: Difficulty;
+    /**
+     * Solved
+     */
+    solved: boolean;
+    /**
+     * Createdat
+     */
+    createdAt: string;
+    /**
+     * Updatedat
+     */
+    updatedAt: string;
+};
+
+/**
  * CustomQuestionAdd
  */
 export type CustomQuestionAdd = {
@@ -181,6 +208,10 @@ export type InterviewPhaseRead = {
      * Interviewid
      */
     interviewId: number;
+    /**
+     * Codingproblemid
+     */
+    codingProblemId: number | null;
     phaseType: PhaseType;
     /**
      * Orderindex
@@ -501,7 +532,7 @@ export type ProblemSubmissionHistoryRead = {
     /**
      * Phaseid
      */
-    phaseId: number;
+    phaseId: number | null;
     /**
      * Sourcecode
      */
@@ -1144,6 +1175,98 @@ export type AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponses = {
 
 export type AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponse = AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponses[keyof AdvancePhaseApiPhasesPhaseIdAdvanceTargetPhaseIndexPostResponses];
 
+export type SubmitPhaseCodeApiPhasesPhaseIdSubmitPostData = {
+    body: RunCodeRequest;
+    path: {
+        /**
+         * Phase Id
+         */
+        phase_id: number;
+    };
+    query?: never;
+    url: '/api/phases/{phase_id}/submit';
+};
+
+export type SubmitPhaseCodeApiPhasesPhaseIdSubmitPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SubmitPhaseCodeApiPhasesPhaseIdSubmitPostError = SubmitPhaseCodeApiPhasesPhaseIdSubmitPostErrors[keyof SubmitPhaseCodeApiPhasesPhaseIdSubmitPostErrors];
+
+export type SubmitPhaseCodeApiPhasesPhaseIdSubmitPostResponses = {
+    /**
+     * Successful Response
+     */
+    200: ProblemSubmissionSummaryRead;
+};
+
+export type SubmitPhaseCodeApiPhasesPhaseIdSubmitPostResponse = SubmitPhaseCodeApiPhasesPhaseIdSubmitPostResponses[keyof SubmitPhaseCodeApiPhasesPhaseIdSubmitPostResponses];
+
+export type DeleteSubmissionsForPhaseApiPhasesPhaseIdSubmissionsDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Phase Id
+         */
+        phase_id: number;
+    };
+    query?: never;
+    url: '/api/phases/{phase_id}/submissions';
+};
+
+export type DeleteSubmissionsForPhaseApiPhasesPhaseIdSubmissionsDeleteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteSubmissionsForPhaseApiPhasesPhaseIdSubmissionsDeleteError = DeleteSubmissionsForPhaseApiPhasesPhaseIdSubmissionsDeleteErrors[keyof DeleteSubmissionsForPhaseApiPhasesPhaseIdSubmissionsDeleteErrors];
+
+export type DeleteSubmissionsForPhaseApiPhasesPhaseIdSubmissionsDeleteResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteSubmissionsForPhaseApiPhasesPhaseIdSubmissionsDeleteResponse = DeleteSubmissionsForPhaseApiPhasesPhaseIdSubmissionsDeleteResponses[keyof DeleteSubmissionsForPhaseApiPhasesPhaseIdSubmissionsDeleteResponses];
+
+export type FindSubmissionsForPhaseApiPhasesPhaseIdSubmissionsGetData = {
+    body?: never;
+    path: {
+        /**
+         * Phase Id
+         */
+        phase_id: number;
+    };
+    query?: never;
+    url: '/api/phases/{phase_id}/submissions';
+};
+
+export type FindSubmissionsForPhaseApiPhasesPhaseIdSubmissionsGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type FindSubmissionsForPhaseApiPhasesPhaseIdSubmissionsGetError = FindSubmissionsForPhaseApiPhasesPhaseIdSubmissionsGetErrors[keyof FindSubmissionsForPhaseApiPhasesPhaseIdSubmissionsGetErrors];
+
+export type FindSubmissionsForPhaseApiPhasesPhaseIdSubmissionsGetResponses = {
+    /**
+     * Response Find Submissions For Phase Api Phases  Phase Id  Submissions Get
+     *
+     * Successful Response
+     */
+    200: Array<ProblemSubmissionHistoryRead>;
+};
+
+export type FindSubmissionsForPhaseApiPhasesPhaseIdSubmissionsGetResponse = FindSubmissionsForPhaseApiPhasesPhaseIdSubmissionsGetResponses[keyof FindSubmissionsForPhaseApiPhasesPhaseIdSubmissionsGetResponses];
+
 export type GetInterviewNotesApiInterviewsInterviewIdNotesGetData = {
     body?: never;
     path: {
@@ -1262,105 +1385,61 @@ export type DeleteInterviewNotesApiInterviewsInterviewIdNotesDeleteDeleteRespons
     200: unknown;
 };
 
-export type RunCodeApiCodingProblemsPhaseIdRunPostData = {
-    body: RunCodeRequest;
-    path: {
-        /**
-         * Phase Id
-         */
-        phase_id: number;
-    };
+export type FindAllCodingProblemsApiCodingProblemsGetData = {
+    body?: never;
+    path?: never;
     query?: never;
-    url: '/api/coding-problems/{phase_id}/run';
+    url: '/api/coding-problems';
 };
 
-export type RunCodeApiCodingProblemsPhaseIdRunPostErrors = {
+export type FindAllCodingProblemsApiCodingProblemsGetResponses = {
     /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type RunCodeApiCodingProblemsPhaseIdRunPostError = RunCodeApiCodingProblemsPhaseIdRunPostErrors[keyof RunCodeApiCodingProblemsPhaseIdRunPostErrors];
-
-export type RunCodeApiCodingProblemsPhaseIdRunPostResponses = {
-    /**
-     * Response Run Code Api Coding Problems  Phase Id  Run Post
+     * Response Find All Coding Problems Api Coding Problems Get
      *
      * Successful Response
      */
-    200: Array<SubmissionResultRead>;
+    200: Array<CodingProblemSummaryRead>;
 };
 
-export type RunCodeApiCodingProblemsPhaseIdRunPostResponse = RunCodeApiCodingProblemsPhaseIdRunPostResponses[keyof RunCodeApiCodingProblemsPhaseIdRunPostResponses];
+export type FindAllCodingProblemsApiCodingProblemsGetResponse = FindAllCodingProblemsApiCodingProblemsGetResponses[keyof FindAllCodingProblemsApiCodingProblemsGetResponses];
 
-export type SubmitCodeApiCodingProblemsPhaseIdSubmitPostData = {
-    body: RunCodeRequest;
-    path: {
-        /**
-         * Phase Id
-         */
-        phase_id: number;
-    };
-    query?: never;
-    url: '/api/coding-problems/{phase_id}/submit';
-};
-
-export type SubmitCodeApiCodingProblemsPhaseIdSubmitPostErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type SubmitCodeApiCodingProblemsPhaseIdSubmitPostError = SubmitCodeApiCodingProblemsPhaseIdSubmitPostErrors[keyof SubmitCodeApiCodingProblemsPhaseIdSubmitPostErrors];
-
-export type SubmitCodeApiCodingProblemsPhaseIdSubmitPostResponses = {
-    /**
-     * Successful Response
-     */
-    200: ProblemSubmissionSummaryRead;
-};
-
-export type SubmitCodeApiCodingProblemsPhaseIdSubmitPostResponse = SubmitCodeApiCodingProblemsPhaseIdSubmitPostResponses[keyof SubmitCodeApiCodingProblemsPhaseIdSubmitPostResponses];
-
-export type GetCodingProblemApiCodingProblemsPhaseIdGetData = {
+export type FindCodingProblemApiCodingProblemsProblemIdGetData = {
     body?: never;
     path: {
         /**
-         * Phase Id
+         * Problem Id
          */
-        phase_id: number;
+        problem_id: number;
     };
     query?: never;
-    url: '/api/coding-problems/{phase_id}';
+    url: '/api/coding-problems/{problem_id}';
 };
 
-export type GetCodingProblemApiCodingProblemsPhaseIdGetErrors = {
+export type FindCodingProblemApiCodingProblemsProblemIdGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetCodingProblemApiCodingProblemsPhaseIdGetError = GetCodingProblemApiCodingProblemsPhaseIdGetErrors[keyof GetCodingProblemApiCodingProblemsPhaseIdGetErrors];
+export type FindCodingProblemApiCodingProblemsProblemIdGetError = FindCodingProblemApiCodingProblemsProblemIdGetErrors[keyof FindCodingProblemApiCodingProblemsProblemIdGetErrors];
 
-export type GetCodingProblemApiCodingProblemsPhaseIdGetResponses = {
+export type FindCodingProblemApiCodingProblemsProblemIdGetResponses = {
     /**
      * Successful Response
      */
     200: CodingProblemRead;
 };
 
-export type GetCodingProblemApiCodingProblemsPhaseIdGetResponse = GetCodingProblemApiCodingProblemsPhaseIdGetResponses[keyof GetCodingProblemApiCodingProblemsPhaseIdGetResponses];
+export type FindCodingProblemApiCodingProblemsProblemIdGetResponse = FindCodingProblemApiCodingProblemsProblemIdGetResponses[keyof FindCodingProblemApiCodingProblemsProblemIdGetResponses];
 
-export type GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetData = {
+export type FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetData = {
     body?: never;
     path: {
         /**
-         * Phase Id
+         * Problem Id
          */
-        phase_id: number;
+        problem_id: number;
     };
     query: {
         /**
@@ -1368,88 +1447,150 @@ export type GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetD
          */
         language_id: number;
     };
-    url: '/api/coding-problems/{phase_id}/template';
+    url: '/api/coding-problems/{problem_id}/template';
 };
 
-export type GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetErrors = {
+export type FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetError = GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetErrors[keyof GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetErrors];
+export type FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetError = FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetErrors[keyof FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetErrors];
 
-export type GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetResponses = {
+export type FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetResponses = {
     /**
      * Successful Response
      */
     200: ProblemLanguageTemplateRead;
 };
 
-export type GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetResponse = GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetResponses[keyof GetCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetResponses];
+export type FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetResponse = FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetResponses[keyof FindCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetResponses];
 
-export type GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetData = {
-    body?: never;
+export type RunCodeApiCodingProblemsProblemIdRunPostData = {
+    body: RunCodeRequest;
     path: {
         /**
-         * Phase Id
+         * Problem Id
          */
-        phase_id: number;
+        problem_id: number;
     };
     query?: never;
-    url: '/api/coding-problems/{phase_id}/submissions';
+    url: '/api/coding-problems/{problem_id}/run';
 };
 
-export type GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetErrors = {
+export type RunCodeApiCodingProblemsProblemIdRunPostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetError = GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetErrors[keyof GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetErrors];
+export type RunCodeApiCodingProblemsProblemIdRunPostError = RunCodeApiCodingProblemsProblemIdRunPostErrors[keyof RunCodeApiCodingProblemsProblemIdRunPostErrors];
 
-export type GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetResponses = {
+export type RunCodeApiCodingProblemsProblemIdRunPostResponses = {
     /**
-     * Response Get Problem Submissions Api Coding Problems  Phase Id  Submissions Get
+     * Response Run Code Api Coding Problems  Problem Id  Run Post
      *
      * Successful Response
      */
-    200: Array<ProblemSubmissionHistoryRead>;
+    200: Array<SubmissionResultRead>;
 };
 
-export type GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetResponse = GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetResponses[keyof GetProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsGetResponses];
+export type RunCodeApiCodingProblemsProblemIdRunPostResponse = RunCodeApiCodingProblemsProblemIdRunPostResponses[keyof RunCodeApiCodingProblemsProblemIdRunPostResponses];
 
-export type DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteData = {
-    body?: never;
+export type SubmitCodeApiCodingProblemsProblemIdSubmitPostData = {
+    body: RunCodeRequest;
     path: {
         /**
-         * Phase Id
+         * Problem Id
          */
-        phase_id: number;
+        problem_id: number;
     };
     query?: never;
-    url: '/api/coding-problems/{phase_id}/submissions/delete/all';
+    url: '/api/coding-problems/{problem_id}/submit';
 };
 
-export type DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteErrors = {
+export type SubmitCodeApiCodingProblemsProblemIdSubmitPostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteError = DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteErrors[keyof DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteErrors];
+export type SubmitCodeApiCodingProblemsProblemIdSubmitPostError = SubmitCodeApiCodingProblemsProblemIdSubmitPostErrors[keyof SubmitCodeApiCodingProblemsProblemIdSubmitPostErrors];
 
-export type DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteResponses = {
+export type SubmitCodeApiCodingProblemsProblemIdSubmitPostResponses = {
+    /**
+     * Successful Response
+     */
+    200: ProblemSubmissionSummaryRead;
+};
+
+export type SubmitCodeApiCodingProblemsProblemIdSubmitPostResponse = SubmitCodeApiCodingProblemsProblemIdSubmitPostResponses[keyof SubmitCodeApiCodingProblemsProblemIdSubmitPostResponses];
+
+export type DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Problem Id
+         */
+        problem_id: number;
+    };
+    query?: never;
+    url: '/api/coding-problems/{problem_id}/submissions';
+};
+
+export type DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteError = DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteErrors[keyof DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteErrors];
+
+export type DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteResponses = {
     /**
      * Successful Response
      */
     204: void;
 };
 
-export type DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteResponse = DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteResponses[keyof DeleteProblemSubmissionsApiCodingProblemsPhaseIdSubmissionsDeleteAllDeleteResponses];
+export type DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteResponse = DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteResponses[keyof DeleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteResponses];
+
+export type FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetData = {
+    body?: never;
+    path: {
+        /**
+         * Problem Id
+         */
+        problem_id: number;
+    };
+    query?: never;
+    url: '/api/coding-problems/{problem_id}/submissions';
+};
+
+export type FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetError = FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetErrors[keyof FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetErrors];
+
+export type FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetResponses = {
+    /**
+     * Response Find Problem Submissions Api Coding Problems  Problem Id  Submissions Get
+     *
+     * Successful Response
+     */
+    200: Array<ProblemSubmissionHistoryRead>;
+};
+
+export type FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetResponse = FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetResponses[keyof FindProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetResponses];
 
 export type GetQuestionsForPhaseApiQuestionsPhaseIdAllGetData = {
     body?: never;

@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from typing import Optional
 
-from sqlalchemy import Column, DateTime, func
+from sqlalchemy import Column, DateTime, Index, func
 from sqlmodel import Field, Relationship, SQLModel
 
 from app.programming_languages.models import ProgrammingLanguage
@@ -9,14 +9,19 @@ from app.programming_languages.models import ProgrammingLanguage
 
 class ProblemSubmission(SQLModel, table=True):
     __tablename__ = "problem_submissions"
+    __table_args__ = (
+        Index("ix_problem_submissions_user_problem", "user_id", "problem_id"),
+    )
+
     id: Optional[int] = Field(default=None, primary_key=True)
     user_id: str
     problem_id: int = Field(foreign_key="coding_problems.id")
     language_id: int = Field(foreign_key="programming_languages.id")
-    phase_id: int = Field(
+    # Null for playground submissions made outside of an interview
+    phase_id: Optional[int] = Field(
+        default=None,
         foreign_key="interview_phases.id",
         ondelete="CASCADE",
-        nullable=False,
         index=True,
     )
     source_code: str

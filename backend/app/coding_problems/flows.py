@@ -7,9 +7,13 @@ from app.coding_problems.models import CodingProblem
 from app.coding_problems.exceptions import (
     NoTestCasesConfiguredError,
 )
-from app.coding_problems.schemas import CodingProblemRead, RunCodeRequest
-from app.interviews.phases.models import InterviewPhase
-from app.language_templates.service import get_language_template_for_problem
+from app.coding_problems.schemas import (
+    CodingProblemRead,
+    CodingProblemSummaryRead,
+    RunCodeRequest,
+)
+from app.coding_problems import service as coding_problem_service
+from app.language_templates import service as language_template_service
 from app.programming_languages.service import (
     get_available_languages_for_problem,
     get_programming_language,
@@ -30,7 +34,6 @@ from app.submissions.schemas import (
     ProblemSubmissionSummaryRead,
     SubmissionResultRead,
 )
-from app.interviews.phases.service import get_phase_for_user
 
 CANDIDATE_CODE_STUB = "##CANDIDATE_CODE##"
 
@@ -46,22 +49,32 @@ def get_coding_problem_details(
     )
 
 
+def list_coding_problems(db: Session, user_id: str) -> list[CodingProblemSummaryRead]:
+    problems = coding_problem_service.get_all(db)
+    solved_ids = submissions_service.get_solved_problem_ids(db, user_id)
+
+    return [
+        CodingProblemSummaryRead(
+            **problem.model_dump(), solved=problem.id in solved_ids
+        )
+        for problem in problems
+    ]
+
+
 def run_against_examples(
     deps: Judge0ExecutionDeps,
-    user_id: str,
-    phase_id: int,
+    problem_id: int,
     request: RunCodeRequest,
 ) -> list[SubmissionResultRead]:
     """Runs candidate code against the non-hidden (example) test cases
 
     Ephemeral process, results are not persisted to the database at any stage.
     """
-    phase = get_phase_for_user(deps.db, phase_id, user_id)
-
     language_id = request.language_id
-    problem_id = phase.coding_problem_id
 
-    template = get_language_template_for_problem(deps.db, problem_id, language_id)
+    template = language_template_service.get_for_problem(
+        deps.db, problem_id, language_id
+    )
 
     examples = get_example_cases_for_problem(deps.db, problem_id)
     if not examples:
@@ -78,15 +91,19 @@ def run_against_examples(
 def submit_candidate_code(
     deps: Judge0ExecutionDeps,
     user_id: str,
-    phase: InterviewPhase,
+    problem_id: int,
     request: RunCodeRequest,
+    phase_id: int | None = None,
 ) -> ProblemSubmissionSummaryRead:
-    """Runs candidate code against all test cases for the problem."""
-    template = get_language_template_for_problem(
-        deps.db, phase.coding_problem_id, request.language_id
+    """Runs candidate code against all test cases for the problem.
+
+    Submissions without a phase belong to the playground, outside of any interview.
+    """
+    template = language_template_service.get_for_problem(
+        deps.db, problem_id, request.language_id
     )
 
-    test_cases = get_test_cases_for_problem(deps.db, phase.coding_problem_id)
+    test_cases = get_test_cases_for_problem(deps.db, problem_id)
 
     if not test_cases:
         raise NoTestCasesConfiguredError("This problem has no test cases configured.")
@@ -98,13 +115,13 @@ def submit_candidate_code(
 
     passed_cases = sum(1 for result in results if result.passed == True)
 
-    submission = submissions_service.create_submission(
+    submission = submissions_service.save(
         deps.db,
         user_id=user_id,
         submission_create=ProblemSubmissionCreate(
-            problem_id=phase.coding_problem_id,
+            problem_id=problem_id,
             language_id=request.language_id,
-            phase_id=phase.id,
+            phase_id=phase_id,
             source_code=request.source_code,
             passed_test_cases=passed_cases,
             total_test_cases=len(test_cases),

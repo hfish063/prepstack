@@ -15,7 +15,7 @@ function RouteComponent() {
 
   const technicalPhase = findPhaseByType(phases, "technical")
 
-  if (!technicalPhase) return
+  if (!technicalPhase?.codingProblemId) return
 
-  return <ProblemPanel phaseId={technicalPhase.id} />
+  return <ProblemPanel problemId={technicalPhase.codingProblemId} />
 }
