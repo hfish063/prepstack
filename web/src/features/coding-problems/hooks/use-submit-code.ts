@@ -1,6 +1,9 @@
 import { submitCodeApiCodingProblemsProblemIdSubmitPost } from "@/lib/api/generated"
 import type { RunCodeRequest } from "@/lib/api/generated"
-import { findProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetQueryKey } from "@/lib/api/generated/@tanstack/react-query.gen"
+import {
+  findProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetQueryKey,
+  getActivityApiDashboardActivityGetQueryKey,
+} from "@/lib/api/generated/@tanstack/react-query.gen"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { getCodingProblemsQueryOptions } from "./use-coding-problems"
 
@@ -32,6 +35,10 @@ export function useSubmitCode(problemId: number) {
         // Refreshes the solved status shown in the problem table
         queryClient.invalidateQueries({
           queryKey: getCodingProblemsQueryOptions().queryKey,
+        }),
+        // Refreshes the activity graph data on dashboard page
+        queryClient.invalidateQueries({
+          queryKey: getActivityApiDashboardActivityGetQueryKey(),
         }),
       ]),
   })

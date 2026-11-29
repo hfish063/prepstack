@@ -2,11 +2,13 @@ import { submitPhaseCodeApiPhasesPhaseIdSubmitPost } from "@/lib/api/generated"
 import type { RunCodeRequest } from "@/lib/api/generated"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { getSubmissionsQueryOptions } from "./use-submissions"
+import { getActivityApiDashboardActivityGetQueryKey } from "@/lib/api/generated/@tanstack/react-query.gen"
 
 /**
- * Submits code for the coding problem assigned to an interview phase.
+ * Submits code for a technical interview phase,
+ * separate from the external code playground submissions.
  *
- * @param phaseId the technical phase the submission belongs to
+ * @param phaseId the interview's technical phase the submission belongs to
  */
 export function useSubmitPhaseCode(phaseId: number) {
   const queryClient = useQueryClient()
@@ -20,9 +22,16 @@ export function useSubmitPhaseCode(phaseId: number) {
       })
       return data
     },
-    onSuccess: () =>
-      queryClient.invalidateQueries({
-        queryKey: getSubmissionsQueryOptions(phaseId).queryKey,
-      }),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getSubmissionsQueryOptions(phaseId).queryKey,
+        }),
+        // Refresh the activity graph data on dashboard page
+        queryClient.invalidateQueries({
+          queryKey: getActivityApiDashboardActivityGetQueryKey(),
+        }),
+      ])
+    },
   })
 }

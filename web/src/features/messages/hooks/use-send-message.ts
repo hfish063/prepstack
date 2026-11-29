@@ -1,5 +1,6 @@
 import {
   createMessageForQuestionApiQuestionsQuestionIdMessagesPostMutation,
+  getActivityApiDashboardActivityGetQueryKey,
   getMessagesForQuestionApiQuestionsQuestionIdMessagesGetQueryKey,
 } from "@/lib/api/generated/@tanstack/react-query.gen"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
@@ -24,12 +25,18 @@ export function useSendMessage({ mutationConfig }: UseSendMessageOptions = {}) {
     onSuccess: async (...args) => {
       const [, { path }] = args
 
-      await queryClient.invalidateQueries({
-        queryKey:
-          getMessagesForQuestionApiQuestionsQuestionIdMessagesGetQueryKey({
-            path,
-          }),
-      })
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey:
+            getMessagesForQuestionApiQuestionsQuestionIdMessagesGetQueryKey({
+              path,
+            }),
+        }),
+        // Refresh the activity graph data on dashboard page
+        queryClient.invalidateQueries({
+          queryKey: getActivityApiDashboardActivityGetQueryKey(),
+        }),
+      ])
       onSuccess?.(...args)
     },
     ...restConfig,
