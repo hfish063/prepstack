@@ -47,7 +47,7 @@ export default function InterviewPhaseIndicators({
     setConfirmTarget(targetPhase)
   }
 
-  async function handleConfirmAdvance() {
+  function handleConfirmAdvance() {
     if (!currentPhase || !confirmTarget) {
       return
     }

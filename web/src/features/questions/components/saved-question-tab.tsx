@@ -39,6 +39,12 @@ export default function SavedQuestionTab({
 }: SavedQuestionTabProps) {
   const { data: savedQuestions } = useSavedQuestions()
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set())
+  const [query, setQuery] = useState("")
+
+  const normalizedQuery = query.trim().toLowerCase()
+  const filteredQuestions = savedQuestions.filter((savedQuestion) =>
+    savedQuestion.content.toLowerCase().includes(normalizedQuery)
+  )
 
   const selectedQuestions = savedQuestions.filter((savedQuestion) =>
     selectedIds.has(savedQuestion.id)
@@ -75,14 +81,19 @@ export default function SavedQuestionTab({
   return (
     <div className="flex flex-col gap-4">
       <InputGroup>
-        <InputGroupInput placeholder="Search questions..." />
+        <InputGroupInput
+          placeholder="Search questions..."
+          aria-label="Search saved questions"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
         <InputGroupAddon>
           <Search />
         </InputGroupAddon>
       </InputGroup>
       <ScrollArea className="h-72">
         <ItemGroup aria-label="Saved questions">
-          {savedQuestions.map((savedQuestion) => (
+          {filteredQuestions.map((savedQuestion) => (
             <SavedQuestionItem
               key={savedQuestion.id}
               savedQuestion={savedQuestion}

@@ -18,16 +18,19 @@ type UseSendMessageOptions = {
 export function useSendMessage({ mutationConfig }: UseSendMessageOptions = {}) {
   const queryClient = useQueryClient()
 
-  const { ...restConfig } = mutationConfig ?? {}
+  const { onSuccess, ...restConfig } = mutationConfig ?? {}
 
   return useMutation({
-    onSuccess: (_, { path }) => {
-      queryClient.invalidateQueries({
+    onSuccess: async (...args) => {
+      const [, { path }] = args
+
+      await queryClient.invalidateQueries({
         queryKey:
           getMessagesForQuestionApiQuestionsQuestionIdMessagesGetQueryKey({
             path,
           }),
       })
+      onSuccess?.(...args)
     },
     ...restConfig,
     mutationFn:

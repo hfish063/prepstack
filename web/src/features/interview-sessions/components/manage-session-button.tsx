@@ -49,7 +49,7 @@ export default function ManageInterviewSessionButton({
 
   const [confirmOpen, setConfirmOpen] = useState(false)
 
-  async function handleDelete() {
+  function handleDelete() {
     setConfirmOpen(false)
 
     deleteInterview.mutate({ path: { interview_id: interview.id } })

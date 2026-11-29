@@ -135,7 +135,7 @@ type ExampleTabsLineProps = {
 
 function ExampleTabsLine({ results }: ExampleTabsLineProps) {
   return (
-    <Tabs className="p-4">
+    <Tabs className="p-4" defaultValue={results[0]?.example.id}>
       <TabsList>
         {results.map((result, index) => (
           <TabsTrigger key={result.example.id} value={result.example.id}>

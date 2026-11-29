@@ -34,15 +34,17 @@ export default function TabNavBar({ basePath, tabs }: TabNavBarProps) {
               key={tab.segment}
               to={href}
               aria-current={isActive ? "page" : undefined}
+              aria-label={tab.label}
               className={cn(
-                "inline-flex items-center gap-2 border-b-2 px-4 py-4 font-semibold transition-colors",
+                "inline-flex items-center gap-2 border-b-2 px-3 py-4 font-semibold transition-colors sm:px-4",
                 isActive
                   ? "border-primary text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
               )}
             >
               <tab.icon className="size-4" />
-              {tab.label}
+              {/* Icon-only on the smallest screens */}
+              <span className="hidden sm:inline">{tab.label}</span>
             </Link>
           )
         })}

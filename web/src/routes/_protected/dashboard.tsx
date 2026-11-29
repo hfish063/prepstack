@@ -27,6 +27,7 @@ export const Route = createFileRoute("/_protected/dashboard")({
       context.queryClient.query(
         getInterviewsQueryOptions({ status: "in_progress", limit: 1 })
       ),
+      context.queryClient.query(getInterviewsQueryOptions({ limit: 5 })),
     ]),
   component: DashboardPage,
 })

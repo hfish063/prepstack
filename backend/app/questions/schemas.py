@@ -26,4 +26,4 @@ class CustomQuestionAdd(CamelModel):
 
 
 class CustomQuestionBatchAdd(CamelModel):
-    texts: list[QuestionText] = Field(min_length=1, max_length=20)
+    texts: list[QuestionText] = Field(min_length=1)

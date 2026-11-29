@@ -12,20 +12,18 @@ type UseAddQuestionOptions = {
   mutationConfig?: AddQuestionMutationConfig
 }
 
-export function useAddQuestion({
-  mutationConfig,
-}: UseAddQuestionOptions = {}) {
+export function useAddQuestion({ mutationConfig }: UseAddQuestionOptions = {}) {
   const queryClient = useQueryClient()
 
   const { onSuccess, ...restConfig } = mutationConfig ?? {}
 
   return useMutation({
-    onSuccess: (data, variables, ...rest) => {
-      queryClient.invalidateQueries({
+    onSuccess: async (data, variables, ...rest) => {
+      await queryClient.invalidateQueries({
         queryKey: getQuestionsQueryOptions(variables.path.phase_id).queryKey,
       })
       if (variables.body.saveToQuestionBank) {
-        queryClient.invalidateQueries({
+        await queryClient.invalidateQueries({
           queryKey: getSavedQuestionsQueryOptions().queryKey,
         })
       }

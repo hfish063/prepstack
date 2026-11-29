@@ -88,7 +88,8 @@ function BehavioralQuestions({ phase }: BehavioralQuestionsProps) {
           </Card>
         }
       >
-        <ChatPanel questionId={activeQuestion.id} />
+        {/* Keyed so drafts and pending sends don't carry over between questions */}
+        <ChatPanel key={activeQuestion.id} questionId={activeQuestion.id} />
       </Suspense>
     </QuestionView>
   )

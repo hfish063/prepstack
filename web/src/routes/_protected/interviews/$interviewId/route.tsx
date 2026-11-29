@@ -52,18 +52,17 @@ function InterviewSessionLayout() {
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-4">
-      <div className="flex flex-row justify-between gap-2">
-        <div>
-          <h1 className="text-lg font-medium">{interview.role}</h1>
+      {/* Stacks on small screens, single row from md up */}
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="min-w-0">
+          <h1 className="truncate text-lg font-medium">{interview.role}</h1>
           <p className="text-sm text-muted-foreground capitalize">
             {interview.experienceLevel}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <InterviewPhaseIndicators phases={phases} />
-          </div>
-          <div className="flex flex-row gap-2">
+        <div className="flex flex-wrap items-center gap-2 md:gap-4">
+          <InterviewPhaseIndicators phases={phases} />
+          <div className="ml-auto flex flex-row gap-2 md:ml-0">
             <CompleteInterviewButton interview={interview} />
             <ManageInterviewSessionButton interview={interview} />
           </div>
