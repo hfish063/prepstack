@@ -1,3 +1,4 @@
+import { parseTopics } from "@/features/interviews/utils/utils"
 import { useState } from "react"
 import {
   Dialog,
@@ -31,6 +32,9 @@ import {
 // Mirrors PhaseQuestionConfig bounds on the backend
 const QUESTION_COUNT = { min: 1, max: 20, default: 5 }
 
+// Mirrors InterviewSessionCreate bounds on the backend
+const MAX_LENGTH = { role: 100, topics: 300, description: 2000 }
+
 const EXPERIENCE_LEVEL_OPTIONS: { value: ExperienceLevel; label: string }[] = [
   { value: "beginner", label: "Beginner" },
   { value: "intermediate", label: "Intermediate" },
@@ -63,7 +67,7 @@ export default function CreateInterviewDialog() {
       },
       {
         onSuccess: (recommended) =>
-          setTopics((prev) => [prev, recommended.join(", ")].join(", ")),
+          setTopics((prev) => mergeTopics(prev, recommended)),
       }
     )
   }
@@ -137,6 +141,7 @@ export default function CreateInterviewDialog() {
                 placeholder="(e.g. Frontend Developer, Backend Developer)"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
+                maxLength={MAX_LENGTH.role}
                 required
                 disabled={loading}
               />
@@ -176,6 +181,7 @@ export default function CreateInterviewDialog() {
                   placeholder="(Comma-separated, e.g. React, Next.js, FastAPI)"
                   value={topics}
                   onChange={(e) => setTopics(e.target.value)}
+                  maxLength={MAX_LENGTH.topics}
                   disabled={loading || recommending}
                 />
                 <Tooltip>
@@ -211,6 +217,7 @@ export default function CreateInterviewDialog() {
               <Input
                 name="description"
                 placeholder="(Optional, any notes for this session)"
+                maxLength={MAX_LENGTH.description}
                 disabled={loading}
               />
             </Field>
@@ -259,4 +266,22 @@ export default function CreateInterviewDialog() {
       </DialogContent>
     </Dialog>
   )
+}
+
+/**
+ * Appends recommended topics to the current ones, skipping duplicates and
+ * any topic that would push the list past the backend length limit.
+ */
+function mergeTopics(current: string, recommended: string[]) {
+  const merged = parseTopics(current)
+
+  for (const topic of recommended) {
+    const next = [...merged, topic].join(", ")
+
+    if (!merged.includes(topic) && next.length <= MAX_LENGTH.topics) {
+      merged.push(topic)
+    }
+  }
+
+  return merged.join(", ")
 }

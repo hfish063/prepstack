@@ -12,20 +12,20 @@ type DeleteInterviewMutationConfig = Omit<
   "mutationFn"
 >
 
-type UseCreateInterviewOptions = {
+type UseDeleteInterviewOptions = {
   mutationConfig?: DeleteInterviewMutationConfig
 }
 
 export function useDeleteInterview({
   mutationConfig,
-}: UseCreateInterviewOptions = {}) {
+}: UseDeleteInterviewOptions = {}) {
   const queryClient = useQueryClient()
 
   const { onSuccess, ...restConfig } = mutationConfig ?? {}
 
   return useMutation({
-    onSuccess: (...args) => {
-      queryClient.invalidateQueries({
+    onSuccess: async (...args) => {
+      await queryClient.invalidateQueries({
         queryKey: findAllInterviewSessionsApiInterviewsAllGetQueryKey(),
       })
       onSuccess?.(...args)

@@ -1,24 +1,19 @@
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemFooter,
-  ItemMedia,
-  ItemTitle,
-} from "@/components/ui/item"
 import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import ManageInterviewButton from "./manage-button"
-import { CircleCheck, CircleDot } from "lucide-react"
-import type { InterviewSessionRead, InterviewStatus } from "@/lib/api/generated"
+import InterviewStatusBadge from "./status-badge"
+import type { InterviewSessionRead } from "@/lib/api/generated"
 import { Link } from "@tanstack/react-router"
 import { parseTopics } from "@/features/interviews/utils/utils"
+
+const MAX_VISIBLE_TOPICS = 3
 
 type InterviewCardProps = {
   interview: InterviewSessionRead
@@ -26,62 +21,47 @@ type InterviewCardProps = {
 
 export default function InterviewCard({ interview }: InterviewCardProps) {
   const topics = parseTopics(interview.topics)
+  const visibleTopics = topics.slice(0, MAX_VISIBLE_TOPICS)
+  const hiddenTopicCount = topics.length - visibleTopics.length
 
   return (
-    <Card className="relative transition-colors hover:bg-muted">
-      <CardContent>
-        <Item className="p-0">
-          <ItemMedia variant="icon" className="relative z-10">
-            <InterviewStatusIndicator status={interview.status} />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>
-              <Link
-                to="/interviews/$interviewId"
-                params={{ interviewId: interview.id }}
-                className="after:absolute after:inset-0"
-              >
-                {interview.role}
-              </Link>
-            </ItemTitle>
-            <ItemDescription>
-              <span className="capitalize">{interview.experienceLevel}</span> ·{" "}
+    <Card
+      size="sm"
+      className="relative h-full transition-colors hover:bg-muted/50"
+    >
+      <CardHeader>
+        <CardTitle className="min-w-0 truncate">
+          <Link
+            to="/interviews/$interviewId"
+            params={{ interviewId: interview.id }}
+            className="after:absolute after:inset-0"
+          >
+            {interview.role}
+          </Link>
+        </CardTitle>
+        <CardDescription className="flex min-w-0 items-center gap-2">
+          <span className="truncate">
+            <span className="capitalize">{interview.experienceLevel}</span> ·{" "}
+            <time dateTime={interview.createdAt}>
               {new Date(interview.createdAt).toLocaleDateString("en-US")}
-            </ItemDescription>
-          </ItemContent>
-          <ItemActions className="relative z-10">
-            <ManageInterviewButton interview={interview} />
-          </ItemActions>
-          <ItemFooter className="h-5 justify-start overflow-hidden">
-            {topics.map((topic) => (
-              <Badge key={topic} variant="secondary">
-                {topic}
-              </Badge>
-            ))}
-          </ItemFooter>
-        </Item>
+            </time>
+          </span>
+          <InterviewStatusBadge interviewStatus={interview.status} />
+        </CardDescription>
+        <CardAction className="relative z-10">
+          <ManageInterviewButton interview={interview} />
+        </CardAction>
+      </CardHeader>
+      <CardContent className="h-5 flex-row items-center gap-1.5 overflow-hidden">
+        {visibleTopics.map((topic) => (
+          <Badge key={topic} variant="secondary" className="min-w-0 shrink">
+            <span className="truncate">{topic}</span>
+          </Badge>
+        ))}
+        {hiddenTopicCount > 0 && (
+          <Badge variant="outline">+{hiddenTopicCount}</Badge>
+        )}
       </CardContent>
     </Card>
-  )
-}
-
-type InterviewStatusIndicatorProps = {
-  status: InterviewStatus
-}
-
-function InterviewStatusIndicator({ status }: InterviewStatusIndicatorProps) {
-  let icon = <CircleDot />
-
-  if (status === "completed") {
-    icon = <CircleCheck />
-  }
-
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={<span className="inline-flex items-center">{icon}</span>}
-      />
-      <TooltipContent>{status}</TooltipContent>
-    </Tooltip>
   )
 }

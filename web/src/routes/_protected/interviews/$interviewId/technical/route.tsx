@@ -26,6 +26,7 @@ import {
 import TechnicalPhaseNavBar from "../../../../../components/layout/technical-nav-bar"
 import { Separator } from "@/components/ui/separator"
 import EvaluationPrompt from "@/features/evaluations/components/evaluation-prompt"
+import { useIsMobile } from "@/hooks/use-mobile"
 
 export const Route = createFileRoute(
   "/_protected/interviews/$interviewId/technical"
@@ -72,7 +73,13 @@ function RouteComponent() {
     return <EvaluationPrompt interviewId={interviewId} />
   }
 
-  if (technicalPhase.codingProblemId === null) return
+  if (technicalPhase.codingProblemId === null) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        No coding problem is assigned to this phase.
+      </p>
+    )
+  }
 
   return (
     <TechnicalPhaseLayout
@@ -96,38 +103,45 @@ function TechnicalPhaseLayout({
 }: TechnicalPhaseLayoutProps) {
   const navigate = useNavigate()
   const submitCode = useSubmitPhaseCode(phaseId)
+  const isMobile = useIsMobile()
+
+  const orientation = isMobile ? "vertical" : "horizontal"
 
   return (
-    <ResizablePanelGroup orientation="horizontal">
-      <ResizablePanel defaultSize={"50%"}>
-        <div className="h-full p-4">
-          <Card className="h-full gap-0 p-0">
-            <CardHeader className="px-6 py-2">
-              <TechnicalPhaseNavBar interviewId={interviewId} />
-            </CardHeader>
-            <Separator />
-            <CardContent className="h-full min-h-0 flex-1 p-0">
-              <Outlet />
-            </CardContent>
-          </Card>
-        </div>
-      </ResizablePanel>
-      <ResizableHandle withHandle />
-      <ResizablePanel defaultSize={"50%"}>
-        <div className="h-full p-4">
-          <EditorPanel
-            problemId={problemId}
-            draftKey={String(phaseId)}
-            submitCode={submitCode}
-            onSubmitted={() =>
-              navigate({
-                to: "/interviews/$interviewId/technical/submissions",
-                params: { interviewId },
-              })
-            }
-          />
-        </div>
-      </ResizablePanel>
-    </ResizablePanelGroup>
+    // Small screens stack the panels, with a minimum height so the page scrolls instead of squeezing them
+    <div className="h-full min-h-[48rem] md:min-h-0">
+      {/* Keyed so panel sizes reset when the orientation changes */}
+      <ResizablePanelGroup key={orientation} orientation={orientation}>
+        <ResizablePanel defaultSize={"50%"}>
+          <div className="h-full pb-2 md:p-4">
+            <Card className="h-full gap-0 p-0">
+              <CardHeader className="px-2 py-2 md:px-6">
+                <TechnicalPhaseNavBar interviewId={interviewId} />
+              </CardHeader>
+              <Separator />
+              <CardContent className="h-full min-h-0 flex-1 p-0">
+                <Outlet />
+              </CardContent>
+            </Card>
+          </div>
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel defaultSize={"50%"}>
+          <div className="h-full pt-2 md:p-4">
+            <EditorPanel
+              problemId={problemId}
+              draftKey={String(phaseId)}
+              submitCode={submitCode}
+              onSubmitted={() =>
+                navigate({
+                  to: "/interviews/$interviewId/technical/submissions",
+                  params: { interviewId },
+                })
+              }
+            />
+          </div>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
   )
 }

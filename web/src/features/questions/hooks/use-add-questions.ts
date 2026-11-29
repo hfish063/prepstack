@@ -19,13 +19,14 @@ export function useAddQuestions({
   const { onSuccess, ...restConfig } = mutationConfig ?? {}
 
   return useMutation({
-    onSuccess: (data, variables, ...rest) => {
-      queryClient.invalidateQueries({
+    onSuccess: async (data, variables, ...rest) => {
+      await queryClient.invalidateQueries({
         queryKey: getQuestionsQueryOptions(variables.path.phase_id).queryKey,
       })
       onSuccess?.(data, variables, ...rest)
     },
     ...restConfig,
-    mutationFn: createQuestionsApiQuestionsPhaseIdBatchPostMutation().mutationFn,
+    mutationFn:
+      createQuestionsApiQuestionsPhaseIdBatchPostMutation().mutationFn,
   })
 }

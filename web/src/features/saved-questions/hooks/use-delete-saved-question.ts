@@ -23,8 +23,8 @@ export function useDeleteSavedQuestion({
   const { onSuccess, ...restConfig } = mutationConfig ?? {}
 
   return useMutation({
-    onSuccess: (...args) => {
-      queryClient.invalidateQueries({
+    onSuccess: async (...args) => {
+      await queryClient.invalidateQueries({
         queryKey: findAllSavedQuestionsApiSavedQuestionsAllGetQueryKey(),
       })
       onSuccess?.(...args)

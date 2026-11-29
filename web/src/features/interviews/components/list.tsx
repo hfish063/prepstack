@@ -1,5 +1,11 @@
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemTitle,
+} from "@/components/ui/item"
 import type { InterviewSessionRead } from "@/lib/api/generated"
 import ManageInterviewButton from "./manage-button"
 import { Link } from "@tanstack/react-router"
@@ -8,6 +14,7 @@ import { Rocket } from "lucide-react"
 import { cn } from "cn"
 import { parseTopics } from "@/features/interviews/utils/utils"
 import InterviewStatusBadge from "./status-badge"
+import ExperienceLevelLabel from "@/features/dashboard/components/experience-level-label"
 
 type InterviewListProps = {
   interviews: InterviewSessionRead[]
@@ -15,11 +22,11 @@ type InterviewListProps = {
 
 export default function InterviewList({ interviews }: InterviewListProps) {
   return (
-    <div className="flex flex-col gap-4">
+    <ItemGroup className="gap-3">
       {interviews.map((interview) => (
         <InterviewListItem key={interview.id} interview={interview} />
       ))}
-    </div>
+    </ItemGroup>
   )
 }
 
@@ -31,44 +38,25 @@ function InterviewListItem({ interview }: InterviewListItemProps) {
   const topics = parseTopics(interview.topics)
 
   return (
-    <Card>
-      <CardContent className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div className="flex min-w-0 flex-col gap-2">
-          <div className="truncate text-lg font-semibold">{interview.role}</div>
-          <StartedAt createdAt={interview.createdAt} />
-          <Badge className="capitalize">{interview.experienceLevel}</Badge>
-        </div>
-        {topics.length > 0 && (
-          <div className="flex flex-wrap gap-2 md:justify-center">
-            {topics.map((topic) => (
-              <Badge key={topic} variant={"outline"}>
-                {topic}
-              </Badge>
-            ))}
-          </div>
-        )}
-        <div className="flex flex-row items-center gap-2">
-          <InterviewStatusBadge interviewStatus={interview.status} />
-          <InterviewAction interview={interview} />
-          <ManageInterviewButton interview={interview} />
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-type StartedAtProps = {
-  createdAt: string
-}
-
-function StartedAt({ createdAt }: StartedAtProps) {
-  const date = new Date(createdAt)
-
-  return (
-    <time dateTime={createdAt} className="text-sm text-muted-foreground">
-      Started {date.toLocaleDateString()} •{" "}
-      {date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
-    </time>
+    <Item variant="outline" className="bg-card">
+      <ItemContent className="min-w-0">
+        <ItemTitle className="w-full text-base">
+          <span className="truncate">{interview.role}</span>
+        </ItemTitle>
+        <ItemDescription>
+          <ExperienceLevelLabel experienceLevel={interview.experienceLevel} /> ·{" "}
+          <time dateTime={interview.createdAt}>
+            {new Date(interview.createdAt).toLocaleDateString("en-US")}
+          </time>
+          {topics.length > 0 && <> · {topics.join(", ")}</>}
+        </ItemDescription>
+      </ItemContent>
+      <ItemActions className="w-full sm:w-auto">
+        <InterviewStatusBadge interviewStatus={interview.status} />
+        <InterviewAction interview={interview} />
+        <ManageInterviewButton interview={interview} />
+      </ItemActions>
+    </Item>
   )
 }
 

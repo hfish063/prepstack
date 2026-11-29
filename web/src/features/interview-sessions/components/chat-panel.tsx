@@ -31,6 +31,9 @@ import { useMessages } from "@/features/messages/hooks/use-messages"
 import { toast } from "@/components/ui/toast"
 import type { MessageKind, MessageRole } from "@/lib/api/generated"
 
+// Mirrors MessageCreate bounds on the backend
+const MAX_MESSAGE_CHARACTERS = 5000
+
 type ChatPanelProps = {
   questionId: number
 }
@@ -47,23 +50,35 @@ export default function ChatPanel({ questionId }: ChatPanelProps) {
         }),
     },
   })
-  const requestHint = useRequestHint()
+  const requestHint = useRequestHint({
+    mutationConfig: {
+      onError: () =>
+        toast.add({
+          type: "error",
+          description: "Something went wrong getting a hint. Please try again.",
+        }),
+    },
+  })
   const [input, setInput] = useState("")
   const sending = sendMessage.isPending || requestHint.isPending
 
   const formRef = useRef<HTMLFormElement>(null)
 
-  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
 
     const content = input.trim()
     if (!content || sending) return
 
     setInput("")
-    sendMessage.mutate({ path: { question_id: questionId }, body: { content } })
+    sendMessage.mutate(
+      { path: { question_id: questionId }, body: { content } },
+      // Restore the draft so a failed send doesn't lose the candidate's answer
+      { onError: () => setInput(content) }
+    )
   }
 
-  async function handleHintRequest() {
+  function handleHintRequest() {
     if (sending) return
 
     requestHint.mutate({ path: { question_id: questionId } })
@@ -116,6 +131,7 @@ export default function ChatPanel({ questionId }: ChatPanelProps) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type your response..."
+            maxLength={MAX_MESSAGE_CHARACTERS}
             aria-label="Message"
             className="min-h-14"
             onKeyDown={(event) => {

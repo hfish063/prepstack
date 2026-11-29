@@ -22,8 +22,8 @@ export function useCreateInterview({
   const { onSuccess, ...restConfig } = mutationConfig ?? {}
 
   return useMutation({
-    onSuccess: (...args) => {
-      queryClient.invalidateQueries({
+    onSuccess: async (...args) => {
+      await queryClient.invalidateQueries({
         queryKey: findAllInterviewSessionsApiInterviewsAllGetQueryKey(),
       })
       onSuccess?.(...args)

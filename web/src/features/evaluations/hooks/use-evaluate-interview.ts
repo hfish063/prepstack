@@ -25,14 +25,14 @@ export function useEvaluateInterview({
   const { onSuccess, ...restConfig } = mutationConfig ?? {}
 
   return useMutation({
-    onSuccess: (...args) => {
+    onSuccess: async (...args) => {
       const [summary, variables] = args
 
       queryClient.setQueryData(
         getInterviewSummaryOptions(variables.path.interview_id).queryKey,
         summary
       )
-      queryClient.invalidateQueries({
+      await queryClient.invalidateQueries({
         queryKey: findAllInterviewSessionsApiInterviewsAllGetQueryKey(),
       })
       onSuccess?.(...args)

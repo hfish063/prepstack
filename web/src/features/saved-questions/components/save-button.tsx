@@ -60,6 +60,7 @@ export default function SaveQuestionButton({
             size="icon-sm"
             disabled={isSaved || isSaving}
             onClick={handleSaveQuestion}
+            aria-label={isSaved ? "Question saved" : "Save question"}
           >
             {isSaving ? (
               <Spinner />
@@ -71,7 +72,7 @@ export default function SaveQuestionButton({
           </Button>
         }
       />
-      <TooltipContent>{!isSaved && "Save"}</TooltipContent>
+      <TooltipContent>{isSaved ? "Saved" : "Save"}</TooltipContent>
     </Tooltip>
   )
 }

@@ -46,15 +46,9 @@ function RecentInterviewsTable({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="text-xs font-semibold text-muted-foreground">
-            Role
-          </TableHead>
-          <TableHead className="text-xs font-semibold text-muted-foreground">
-            Experience Level
-          </TableHead>
-          <TableHead className="text-xs font-semibold text-muted-foreground">
-            Status
-          </TableHead>
+          <TableHead>Role</TableHead>
+          <TableHead>Experience Level</TableHead>
+          <TableHead>Status</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

@@ -24,14 +24,14 @@ export function useAnalyzeQuestion({
   const { onSuccess, ...restConfig } = mutationConfig ?? {}
 
   return useMutation({
-    onSuccess: (analysis, variables, ...rest) => {
+    onSuccess: async (analysis, variables, ...rest) => {
       queryClient.setQueryData(
         findSavedQuestionAnalysisApiSavedQuestionsSavedQuestionIdAnalysisGetQueryKey(
           { path: variables.path }
         ),
         analysis
       )
-      queryClient.invalidateQueries({
+      await queryClient.invalidateQueries({
         queryKey: findAllSavedQuestionsApiSavedQuestionsAllGetQueryKey(),
       })
       onSuccess?.(analysis, variables, ...rest)
