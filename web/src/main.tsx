@@ -78,6 +78,8 @@ createRoot(document.getElementById("root")!).render(
         publishableKey={CLERK_PUBLISHABLE_KEY}
         signInUrl="/auth/sign-in"
         signUpUrl="/auth/sign-up"
+        signInFallbackRedirectUrl="/dashboard"
+        signUpFallbackRedirectUrl="/dashboard"
         afterSignOutUrl="/"
       >
         <QueryClientProvider client={queryClient}>
