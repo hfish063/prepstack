@@ -32,6 +32,11 @@ const router = createRouter({
     <NotFound message={getNotFoundMessage(data)} />
   ),
   defaultErrorComponent: ({ error }) => <DefaultError error={error} />,
+  defaultPendingComponent: () => (
+    <div className="flex h-full items-center justify-center">
+      <Spinner />
+    </div>
+  ),
 })
 
 declare module "@tanstack/react-router" {
