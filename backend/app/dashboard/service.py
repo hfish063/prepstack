@@ -14,8 +14,8 @@ def get(db: Session, user_id: str) -> DashboardSummaryRead:
     completed_interviews_count = _count_completed_interviews(db, user_id)
     messages_sent = _count_messages_sent(db, user_id)
     hints_used = _count_hints(db, user_id)
-    submissions_accepted = _count_accepted_submissions(db, user_id)
-    total_submissions = _count_submissions(db, user_id)
+    submissions_accepted = _count_accepted_interview_submissions(db, user_id)
+    total_submissions = _count_interview_submissions(db, user_id)
 
     return DashboardSummaryRead(
         interviews_created=interviews_count,
@@ -66,17 +66,21 @@ def _count_hints(db: Session, user_id: str) -> int:
     ).one()
 
 
-def _count_accepted_submissions(db: Session, user_id: str) -> int:
+def _count_accepted_interview_submissions(db: Session, user_id: str) -> int:
     return db.exec(
         select(func.count())
         .select_from(ProblemSubmission)
-        .where(ProblemSubmission.accepted, ProblemSubmission.user_id == user_id)
+        .where(
+            ProblemSubmission.accepted,
+            ProblemSubmission.user_id == user_id,
+            ProblemSubmission.phase_id != None,
+        )
     ).one()
 
 
-def _count_submissions(db: Session, user_id: str) -> int:
+def _count_interview_submissions(db: Session, user_id: str) -> int:
     return db.exec(
         select(func.count())
         .select_from(ProblemSubmission)
-        .where(ProblemSubmission.user_id == user_id)
+        .where(ProblemSubmission.user_id == user_id, ProblemSubmission.phase_id != None)
     ).one()

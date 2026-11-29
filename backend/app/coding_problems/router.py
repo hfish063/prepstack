@@ -7,6 +7,7 @@ from starlette import status
 from app.auth.clerk import get_current_user_id
 from app.coding_problems.flows import (
     get_coding_problem_details,
+    list_coding_problems,
     run_against_examples,
     submit_candidate_code,
 )
@@ -47,8 +48,10 @@ CurrentCodingProblem = Annotated[CodingProblem, Depends(get_current_coding_probl
 
 
 @router.get("", response_model=list[CodingProblemSummaryRead])
-def find_all_coding_problems(db: Session = Depends(get_db)):
-    return coding_problem_service.get_all(db)
+def find_all_coding_problems(
+    db: Session = Depends(get_db), user_id=Depends(get_current_user_id)
+):
+    return list_coding_problems(db, user_id)
 
 
 @router.get("/{problem_id}", response_model=CodingProblemRead)

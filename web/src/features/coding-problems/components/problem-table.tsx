@@ -7,8 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { Circle } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Circle, CircleCheck } from "lucide-react"
 import DifficultyLabel from "./difficulty"
 import type { CodingProblemSummaryRead } from "@/lib/api/generated"
 import { useNavigate } from "@tanstack/react-router"
@@ -49,13 +48,17 @@ export default function CodingProblemTable({
               }
             >
               <TableCell>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  className="text-muted-foreground"
-                >
-                  <Circle />
-                </Button>
+                {problem.solved ? (
+                  <CircleCheck
+                    className="size-4 text-success"
+                    aria-label="Solved"
+                  />
+                ) : (
+                  <Circle
+                    className="size-4 text-muted-foreground"
+                    aria-label="Not solved"
+                  />
+                )}
               </TableCell>
               <TableCell>{problem.title}</TableCell>
               <TableCell>

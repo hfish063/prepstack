@@ -2,6 +2,7 @@ import { submitCodeApiCodingProblemsProblemIdSubmitPost } from "@/lib/api/genera
 import type { RunCodeRequest } from "@/lib/api/generated"
 import { findProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetQueryKey } from "@/lib/api/generated/@tanstack/react-query.gen"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { getCodingProblemsQueryOptions } from "./use-coding-problems"
 
 /**
  * Submits playground code for a problem, outside of any interview.
@@ -21,11 +22,17 @@ export function useSubmitCode(problemId: number) {
       return data
     },
     onSuccess: () =>
-      queryClient.invalidateQueries({
-        queryKey:
-          findProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetQueryKey(
-            { path: { problem_id: problemId } }
-          ),
-      }),
+      Promise.all([
+        queryClient.invalidateQueries({
+          queryKey:
+            findProblemSubmissionsApiCodingProblemsProblemIdSubmissionsGetQueryKey(
+              { path: { problem_id: problemId } }
+            ),
+        }),
+        // Refreshes the solved status shown in the problem table
+        queryClient.invalidateQueries({
+          queryKey: getCodingProblemsQueryOptions().queryKey,
+        }),
+      ]),
   })
 }

@@ -23,6 +23,7 @@ class CodingProblemSummaryRead(CamelModel):
     id: int
     title: str
     difficulty: Difficulty
+    solved: bool
     created_at: datetime
     updated_at: datetime
 

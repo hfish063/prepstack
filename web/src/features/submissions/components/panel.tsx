@@ -80,9 +80,7 @@ export default function SubmissionsPanel({
                   <TableCell>
                     <div className="flex flex-col gap-2">
                       {submission.accepted ? (
-                        <p className="font-semibold text-success">
-                          Accepted
-                        </p>
+                        <p className="font-semibold text-success">Accepted</p>
                       ) : (
                         <p className="font-semibold text-destructive">Failed</p>
                       )}

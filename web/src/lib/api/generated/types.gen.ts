@@ -73,6 +73,10 @@ export type CodingProblemSummaryRead = {
     title: string;
     difficulty: Difficulty;
     /**
+     * Solved
+     */
+    solved: boolean;
+    /**
      * Createdat
      */
     createdAt: string;

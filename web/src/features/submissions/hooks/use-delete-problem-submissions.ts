@@ -1,4 +1,7 @@
-import { deleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteMutation } from "@/lib/api/generated/@tanstack/react-query.gen"
+import {
+  deleteProblemSubmissionsApiCodingProblemsProblemIdSubmissionsDeleteMutation,
+  findAllCodingProblemsApiCodingProblemsGetQueryKey,
+} from "@/lib/api/generated/@tanstack/react-query.gen"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { getProblemSubmissionsQueryOptions } from "./use-problem-submissions"
 
@@ -23,10 +26,16 @@ export function useDeleteProblemSubmissions({
   return useMutation({
     onSuccess: async (...args) => {
       const [, variables] = args
-      await queryClient.invalidateQueries({
-        queryKey: getProblemSubmissionsQueryOptions(variables.path.problem_id)
-          .queryKey,
-      })
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getProblemSubmissionsQueryOptions(variables.path.problem_id)
+            .queryKey,
+        }),
+        // Clearing history can remove the problem's only accepted submission
+        queryClient.invalidateQueries({
+          queryKey: findAllCodingProblemsApiCodingProblemsGetQueryKey(),
+        }),
+      ])
       onSuccess?.(...args)
     },
     ...restConfig,

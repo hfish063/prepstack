@@ -74,7 +74,7 @@ function RouteComponent() {
         Practice structured coding problems outside of mock interview sessions.
       </p>
       <div className="flex flex-row items-center justify-end gap-4">
-        <form role="search" onSubmit={handleSearch}>
+        <form role="search" onSubmit={handleSearch} className="w-full sm:w-fit">
           <InputGroup>
             <InputGroupInput
               key={query}

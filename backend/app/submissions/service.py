@@ -34,6 +34,21 @@ def get_all_for_problem(
     ).all()
 
 
+def get_solved_problem_ids(db: Session, user_id: str) -> set[int]:
+    """Retrieve ids of problems the user has an accepted playground submission for."""
+    return set(
+        db.exec(
+            select(ProblemSubmission.problem_id)
+            .where(
+                ProblemSubmission.user_id == user_id,
+                ProblemSubmission.phase_id == None,
+                ProblemSubmission.accepted == True,
+            )
+            .distinct()
+        ).all()
+    )
+
+
 def get_stats_for_phase(db: Session, phase_id: int) -> SubmissionStatsRead:
     submissions = get_all_for_phase(db, phase_id)
 

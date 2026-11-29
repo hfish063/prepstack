@@ -7,7 +7,12 @@ from app.coding_problems.models import CodingProblem
 from app.coding_problems.exceptions import (
     NoTestCasesConfiguredError,
 )
-from app.coding_problems.schemas import CodingProblemRead, RunCodeRequest
+from app.coding_problems.schemas import (
+    CodingProblemRead,
+    CodingProblemSummaryRead,
+    RunCodeRequest,
+)
+from app.coding_problems import service as coding_problem_service
 from app.language_templates import service as language_template_service
 from app.programming_languages.service import (
     get_available_languages_for_problem,
@@ -42,6 +47,18 @@ def get_coding_problem_details(
     return CodingProblemRead(
         **problem.model_dump(), examples=examples, languages=languages
     )
+
+
+def list_coding_problems(db: Session, user_id: str) -> list[CodingProblemSummaryRead]:
+    problems = coding_problem_service.get_all(db)
+    solved_ids = submissions_service.get_solved_problem_ids(db, user_id)
+
+    return [
+        CodingProblemSummaryRead(
+            **problem.model_dump(), solved=problem.id in solved_ids
+        )
+        for problem in problems
+    ]
 
 
 def run_against_examples(
