@@ -16,8 +16,8 @@ export default function ExperienceLevelLabel({
   }
 
   return (
-    <p className={`font-semibold ${textColor}`}>
+    <span className={`font-semibold ${textColor}`}>
       {experienceLevel[0].toUpperCase() + experienceLevel.slice(1)}
-    </p>
+    </span>
   )
 }

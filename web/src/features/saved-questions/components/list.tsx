@@ -1,4 +1,5 @@
 import type { SavedQuestionRead } from "@/lib/api/generated"
+import { ItemGroup } from "@/components/ui/item"
 import SavedQuestionCard from "./card"
 
 type SavedQuestionListProps = {
@@ -9,13 +10,13 @@ export default function SavedQuestionList({
   savedQuestions,
 }: SavedQuestionListProps) {
   return (
-    <div className="flex flex-col gap-4">
+    <ItemGroup className="gap-3">
       {savedQuestions.map((savedQuestion) => (
         <SavedQuestionCard
           key={savedQuestion.id}
           savedQuestion={savedQuestion}
         />
       ))}
-    </div>
+    </ItemGroup>
   )
 }

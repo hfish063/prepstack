@@ -1,5 +1,10 @@
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemTitle,
+} from "@/components/ui/item"
 import type { SavedQuestionRead } from "@/lib/api/generated"
 import AnalyzeSavedQuestionButton from "./analyze-button"
 import ManageSavedQuestionButton from "./manage-button"
@@ -12,24 +17,27 @@ export default function SavedQuestionCard({
   savedQuestion,
 }: SavedQuestionCardProps) {
   return (
-    <Card>
-      <CardContent className="flex flex-row items-center justify-between gap-4">
-        <div className="flex flex-col gap-2">
-          {savedQuestion.content}
-          <Badge>{savedQuestion.phaseType}</Badge>
-          <p className="text-muted-foreground">
-            {new Date(savedQuestion.createdAt).toLocaleDateString()} •{" "}
-            {new Date(savedQuestion.createdAt).toLocaleTimeString()}
-          </p>
-        </div>
-        <div className="flex flex-row gap-2">
-          <AnalyzeSavedQuestionButton
-            savedQuestionId={savedQuestion.id}
-            isAnalyzed={savedQuestion.analysis != null}
-          />
-          <ManageSavedQuestionButton savedQuestion={savedQuestion} />
-        </div>
-      </CardContent>
-    </Card>
+    <Item variant="outline" className="bg-card">
+      <ItemContent className="min-w-0">
+        <ItemTitle className="line-clamp-none w-full">
+          <span className="line-clamp-3 break-words">
+            {savedQuestion.content}
+          </span>
+        </ItemTitle>
+        <ItemDescription className="line-clamp-1">
+          <span className="capitalize">{savedQuestion.phaseType}</span> ·{" "}
+          <time dateTime={savedQuestion.createdAt}>
+            {new Date(savedQuestion.createdAt).toLocaleDateString("en-US")}
+          </time>
+        </ItemDescription>
+      </ItemContent>
+      <ItemActions className="w-full justify-end sm:w-auto">
+        <AnalyzeSavedQuestionButton
+          savedQuestionId={savedQuestion.id}
+          isAnalyzed={savedQuestion.analysis != null}
+        />
+        <ManageSavedQuestionButton savedQuestion={savedQuestion} />
+      </ItemActions>
+    </Item>
   )
 }
