@@ -3,6 +3,7 @@ from abc import ABC, abstractmethod
 from sqlmodel import Session
 
 from app.enums import PhaseType
+from app.exceptions import ResourceNotFoundError
 from app.interviews.evaluations.schemas import (
     CodingEvaluationCreate,
     InterviewPhaseEvaluationCreate,
@@ -40,8 +41,11 @@ class ConversationEvaluator(PhaseEvaluator):
 
 class CodingEvaluator(PhaseEvaluator):
     def evaluate(self, db) -> InterviewPhaseEvaluationCreate:
-        problem = coding_service.get_for_phase(db, self.phase)
-        submissions = submission_service.get_all_for_phase(db, self.phase)
+        problem = coding_service.get(db, self.phase.coding_problem_id)
+        if not problem:
+            raise ResourceNotFoundError("No coding problems exist for this phase.")
+
+        submissions = submission_service.get_all_for_phase(db, self.phase.id)
 
         if not submissions:
             return InterviewPhaseEvaluationCreate(

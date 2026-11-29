@@ -6,11 +6,11 @@ import type { ProblemExampleRead } from "@/lib/api/generated"
 import { useCodingProblem } from "../hooks/use-coding-problem"
 
 type ProblemPanelProps = {
-  phaseId: number
+  problemId: number
 }
 
-export default function ProblemPanel({ phaseId }: ProblemPanelProps) {
-  const { data: codingProblem } = useCodingProblem(phaseId)
+export default function ProblemPanel({ problemId }: ProblemPanelProps) {
+  const { data: codingProblem } = useCodingProblem(problemId)
 
   return (
     <ScrollArea className="h-full">

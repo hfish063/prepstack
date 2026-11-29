@@ -31,7 +31,7 @@ export default function CodingProblemTable() {
             <Link
               key={problem.id}
               to="/playground/problem/$problemId"
-              params={{ problemId: String(problem.id) }}
+              params={{ problemId: problem.id }}
               className="contents"
             >
               <TableRow>

@@ -9,17 +9,19 @@ import {
 } from "lucide-react"
 import { useState } from "react"
 
+import type { UseMutationResult } from "@tanstack/react-query"
+
 import EditorConsole from "./editor-console"
 import type {
   ProblemExampleRead,
   ProblemSubmissionSummaryRead,
+  RunCodeRequest,
   SubmissionResultRead,
 } from "@/lib/api/generated"
 import { useCodingProblem } from "../hooks/use-coding-problem"
 import { useEditorDraft } from "../hooks/use-editor-draft"
 import { useLanguageTemplate } from "../hooks/use-language-template"
 import { useRunCode } from "../hooks/use-run-code"
-import { useSubmitCode } from "../hooks/use-submit-code"
 import { getPreferredLanguage } from "../utils/utils"
 import { useTheme } from "@/components/theme-provider"
 import { toast } from "@/components/ui/toast"
@@ -54,27 +56,38 @@ export type ExecutionResult =
     }
   | { type: "submission"; data: ProblemSubmissionSummaryRead }
 
+export type SubmitCodeMutation = UseMutationResult<
+  ProblemSubmissionSummaryRead,
+  Error,
+  RunCodeRequest
+>
+
 type EditorPanelProps = {
-  phaseId: number
-  onSubmitted: () => void
+  problemId: number
+  /** Scopes the saved draft so the same problem keeps separate drafts per context */
+  draftKey: string
+  /** Supplied by the caller, as submissions are scoped to either the playground or an interview */
+  submitCode: SubmitCodeMutation
+  onSubmitted?: () => void
 }
 
 export default function EditorPanel({
-  phaseId,
+  problemId,
+  draftKey,
+  submitCode,
   onSubmitted,
 }: EditorPanelProps) {
-  const { data: codingProblem } = useCodingProblem(phaseId)
+  const { data: codingProblem } = useCodingProblem(problemId)
   const language = getPreferredLanguage(codingProblem.languages)
   const {
     data: { starterCode },
-  } = useLanguageTemplate(phaseId, language.id)
+  } = useLanguageTemplate(problemId, language.id)
 
   const runCode = useRunCode()
-  const submitCode = useSubmitCode()
   const isRunning = runCode.isPending
   const isSubmissionLoading = submitCode.isPending
 
-  const storageKey = `editor-${phaseId}-${language.id}`
+  const storageKey = `editor-${draftKey}-${language.id}`
   const { handleEditorMount, handleEditorChange, resetDraft, getCode } =
     useEditorDraft(storageKey, starterCode)
 
@@ -92,9 +105,9 @@ export default function EditorPanel({
     setIsConsoleOpen(!isConsoleOpen)
   }
 
-  const buildExecutionRequest = () => ({
-    path: { phase_id: phaseId },
-    body: { sourceCode: getCode(), languageId: language.id },
+  const buildExecutionRequest = (): RunCodeRequest => ({
+    sourceCode: getCode(),
+    languageId: language.id,
   })
 
   const handleExecutionError = (message: string) => (e: unknown) => {
@@ -107,24 +120,27 @@ export default function EditorPanel({
   }
 
   const handleRunCode = () => {
-    runCode.mutate(buildExecutionRequest(), {
-      onSuccess: (results) => {
-        setExecutionResults({
-          type: "run",
-          data: results,
-          examples: codingProblem.examples,
-        })
-      },
-      onError: handleExecutionError("Error running code."),
-      onSettled: () => setIsConsoleOpen(true),
-    })
+    runCode.mutate(
+      { path: { problem_id: problemId }, body: buildExecutionRequest() },
+      {
+        onSuccess: (results) => {
+          setExecutionResults({
+            type: "run",
+            data: results,
+            examples: codingProblem.examples,
+          })
+        },
+        onError: handleExecutionError("Error running code."),
+        onSettled: () => setIsConsoleOpen(true),
+      }
+    )
   }
 
   const handleSubmitCode = () => {
     submitCode.mutate(buildExecutionRequest(), {
       onSuccess: (submission) => {
         setExecutionResults({ type: "submission", data: submission })
-        onSubmitted()
+        onSubmitted?.()
       },
       onError: handleExecutionError("Error submitting code."),
       onSettled: () => setIsConsoleOpen(true),

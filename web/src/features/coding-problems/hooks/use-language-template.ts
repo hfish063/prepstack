@@ -1,18 +1,22 @@
-import { getCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetOptions } from "@/lib/api/generated/@tanstack/react-query.gen"
+import { getCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetOptions } from "@/lib/api/generated/@tanstack/react-query.gen"
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query"
 
 export function getLanguageTemplateQueryOptions(
-  phaseId: number,
+  problemId: number,
   languageId: number
 ) {
   return queryOptions(
-    getCodingProblemLanguageTemplateApiCodingProblemsPhaseIdTemplateGetOptions({
-      path: { phase_id: phaseId },
-      query: { language_id: languageId },
-    })
+    getCodingProblemLanguageTemplateApiCodingProblemsProblemIdTemplateGetOptions(
+      {
+        path: { problem_id: problemId },
+        query: { language_id: languageId },
+      }
+    )
   )
 }
 
-export function useLanguageTemplate(phaseId: number, languageId: number) {
-  return useSuspenseQuery(getLanguageTemplateQueryOptions(phaseId, languageId))
+export function useLanguageTemplate(problemId: number, languageId: number) {
+  return useSuspenseQuery(
+    getLanguageTemplateQueryOptions(problemId, languageId)
+  )
 }

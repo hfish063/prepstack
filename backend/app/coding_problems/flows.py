@@ -8,7 +8,6 @@ from app.coding_problems.exceptions import (
     NoTestCasesConfiguredError,
 )
 from app.coding_problems.schemas import CodingProblemRead, RunCodeRequest
-from app.interviews.phases.models import InterviewPhase
 from app.language_templates import service as language_template_service
 from app.programming_languages.service import (
     get_available_languages_for_problem,
@@ -30,7 +29,6 @@ from app.submissions.schemas import (
     ProblemSubmissionSummaryRead,
     SubmissionResultRead,
 )
-from app.interviews.phases.service import get_phase_for_user
 
 CANDIDATE_CODE_STUB = "##CANDIDATE_CODE##"
 
@@ -48,18 +46,14 @@ def get_coding_problem_details(
 
 def run_against_examples(
     deps: Judge0ExecutionDeps,
-    user_id: str,
-    phase_id: int,
+    problem_id: int,
     request: RunCodeRequest,
 ) -> list[SubmissionResultRead]:
     """Runs candidate code against the non-hidden (example) test cases
 
     Ephemeral process, results are not persisted to the database at any stage.
     """
-    phase = get_phase_for_user(deps.db, phase_id, user_id)
-
     language_id = request.language_id
-    problem_id = phase.coding_problem_id
 
     template = language_template_service.get_for_problem(
         deps.db, problem_id, language_id
@@ -80,15 +74,19 @@ def run_against_examples(
 def submit_candidate_code(
     deps: Judge0ExecutionDeps,
     user_id: str,
-    phase: InterviewPhase,
+    problem_id: int,
     request: RunCodeRequest,
+    phase_id: int | None = None,
 ) -> ProblemSubmissionSummaryRead:
-    """Runs candidate code against all test cases for the problem."""
+    """Runs candidate code against all test cases for the problem.
+
+    Submissions without a phase belong to the playground, outside of any interview.
+    """
     template = language_template_service.get_for_problem(
-        deps.db, phase.coding_problem_id, request.language_id
+        deps.db, problem_id, request.language_id
     )
 
-    test_cases = get_test_cases_for_problem(deps.db, phase.coding_problem_id)
+    test_cases = get_test_cases_for_problem(deps.db, problem_id)
 
     if not test_cases:
         raise NoTestCasesConfiguredError("This problem has no test cases configured.")
@@ -104,9 +102,9 @@ def submit_candidate_code(
         deps.db,
         user_id=user_id,
         submission_create=ProblemSubmissionCreate(
-            problem_id=phase.coding_problem_id,
+            problem_id=problem_id,
             language_id=request.language_id,
-            phase_id=phase.id,
+            phase_id=phase_id,
             source_code=request.source_code,
             passed_test_cases=passed_cases,
             total_test_cases=len(test_cases),
