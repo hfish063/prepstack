@@ -1,13 +1,18 @@
 import { Spinner } from "@/components/ui/spinner"
-import CreateSavedQuestionDialog from "@/features/saved-questions/components/create-dialog"
-import SavedQuestionList from "@/features/saved-questions/components/list"
+import SavedQuestionView from "@/features/saved-questions/components/view"
 import { getSavedQuestionsQueryOptions } from "@/features/saved-questions/hooks/use-saved-questions"
 import { createFileRoute } from "@tanstack/react-router"
 import { Suspense } from "react"
+import z from "zod"
+
+const searchSchema = z.object({
+  query: z.string().min(1).optional().catch(undefined),
+})
 
 export const Route = createFileRoute("/_protected/question-bank/")({
   loader: ({ context }) =>
     context.queryClient.query(getSavedQuestionsQueryOptions()),
+  validateSearch: searchSchema,
   component: RouteComponent,
 })
 
@@ -18,11 +23,9 @@ function RouteComponent() {
       <p className="text-muted-foreground">
         Load your previously saved AI-generated questions
       </p>
-      <div className="flex justify-end">
-        <CreateSavedQuestionDialog />
-      </div>
+
       <Suspense fallback={<Spinner />}>
-        <SavedQuestionList />
+        <SavedQuestionView />
       </Suspense>
     </div>
   )
