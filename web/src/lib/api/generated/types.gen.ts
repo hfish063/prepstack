@@ -119,6 +119,11 @@ export type DashboardSummaryRead = {
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
 /**
+ * ExperienceLevel
+ */
+export type ExperienceLevel = 'beginner' | 'intermediate' | 'advanced';
+
+/**
  * FeedbackType
  */
 export type FeedbackType = 'strength' | 'improvement';
@@ -226,10 +231,7 @@ export type InterviewSessionCreate = {
      * Role
      */
     role: string;
-    /**
-     * Experiencelevel
-     */
-    experienceLevel: string;
+    experienceLevel: ExperienceLevel;
     /**
      * Topics
      */
@@ -291,10 +293,7 @@ export type InterviewSessionRead = {
      * Role
      */
     role: string;
-    /**
-     * Experiencelevel
-     */
-    experienceLevel: string;
+    experienceLevel: ExperienceLevel;
     /**
      * Topics
      */

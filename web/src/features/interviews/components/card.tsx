@@ -45,7 +45,7 @@ export default function InterviewCard({ interview }: InterviewCardProps) {
               </Link>
             </ItemTitle>
             <ItemDescription>
-              {interview.experienceLevel} ·{" "}
+              <span className="capitalize">{interview.experienceLevel}</span> ·{" "}
               {new Date(interview.createdAt).toLocaleDateString("en-US")}
             </ItemDescription>
           </ItemContent>

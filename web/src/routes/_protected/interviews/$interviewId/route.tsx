@@ -55,7 +55,7 @@ function InterviewSessionLayout() {
       <div className="flex flex-row justify-between gap-2">
         <div>
           <h1 className="text-lg font-medium">{interview.role}</h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground capitalize">
             {interview.experienceLevel}
           </p>
         </div>

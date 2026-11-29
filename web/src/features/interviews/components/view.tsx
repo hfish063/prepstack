@@ -1,9 +1,14 @@
 import InterviewGrid from "./grid"
-import { LayoutGrid, List } from "lucide-react"
+import { LayoutGrid, List, Search } from "lucide-react"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { InterviewSessionRead, InterviewStatus } from "@/lib/api/generated"
 import { getRouteApi } from "@tanstack/react-router"
 import InterviewList from "./list"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 
 const routeApi = getRouteApi("/_protected/interviews/")
 
@@ -16,13 +21,27 @@ const STATUS_TABS: { value: InterviewStatus | "all"; label: string }[] = [
 type InterviewsViewProps = { interviews: InterviewSessionRead[] }
 
 export default function InterviewsView({ interviews }: InterviewsViewProps) {
-  const { view = "list", status = "all" } = routeApi.useSearch()
+  const { query = "", view = "list", status = "all" } = routeApi.useSearch()
   const navigate = routeApi.useNavigate()
 
-  const filteredInterviews =
-    status === "all"
-      ? interviews
-      : interviews.filter((interview) => interview.status === status)
+  const normalizedQuery = query.trim().toLowerCase()
+
+  const filteredInterviews = interviews.filter(
+    (interview) =>
+      (status === "all" || interview.status === status) &&
+      interview.role.toLowerCase().includes(normalizedQuery)
+  )
+
+  function handleSearch(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault()
+
+    const value = (new FormData(e.currentTarget).get("query") as string).trim()
+
+    navigate({
+      to: "/interviews",
+      search: (prev) => ({ ...prev, query: value || undefined }),
+    })
+  }
 
   function toggleView() {
     navigate({
@@ -46,6 +65,19 @@ export default function InterviewsView({ interviews }: InterviewsViewProps) {
       <div className="flex flex-row items-center justify-between gap-4">
         <div className="text-lg font-semibold">Your Interviews</div>
         <div className="flex flex-row gap-4">
+          <form role="search" onSubmit={handleSearch}>
+            <InputGroup>
+              <InputGroupInput
+                key={query}
+                name="query"
+                placeholder="Search interviews..."
+                defaultValue={query}
+              />
+              <InputGroupAddon>
+                <Search />
+              </InputGroupAddon>
+            </InputGroup>
+          </form>
           <Tabs value={status} onValueChange={changeStatus}>
             <TabsList>
               {STATUS_TABS.map((tab) => (

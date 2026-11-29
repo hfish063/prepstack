@@ -9,13 +9,27 @@ import {
 } from "@/components/ui/dialog"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Button } from "@/components/ui/button"
 import { Plus } from "lucide-react"
 import { Spinner } from "@/components/ui/spinner"
 import { useCreateInterview } from "@/features/interviews/hooks/use-create-interview"
+import type { ExperienceLevel } from "@/lib/api/generated"
 
 // Mirrors PhaseQuestionConfig bounds on the backend
 const QUESTION_COUNT = { min: 1, max: 20, default: 5 }
+
+const EXPERIENCE_LEVEL_OPTIONS: { value: ExperienceLevel; label: string }[] = [
+  { value: "beginner", label: "Beginner" },
+  { value: "intermediate", label: "Intermediate" },
+  { value: "advanced", label: "Advanced" },
+]
 
 export default function CreateInterviewDialog() {
   const [open, setOpen] = useState(false)
@@ -36,7 +50,7 @@ export default function CreateInterviewDialog() {
     createInterview.mutate({
       body: {
         role: form.get("role") as string,
-        experienceLevel: form.get("experienceLevel") as string,
+        experienceLevel: form.get("experienceLevel") as ExperienceLevel,
         topics: form.get("topics") as string,
         description: (form.get("description") as string) || undefined,
         questionCounts: {
@@ -83,13 +97,29 @@ export default function CreateInterviewDialog() {
               />
             </Field>
             <Field>
-              <FieldLabel>Experience Level</FieldLabel>
-              <Input
+              <FieldLabel id="experienceLevel-label">
+                Experience Level
+              </FieldLabel>
+              <Select
                 name="experienceLevel"
-                placeholder="(e.g. Beginner, Intermediate, Advanced)"
+                items={EXPERIENCE_LEVEL_OPTIONS}
                 required
                 disabled={loading}
-              />
+              >
+                <SelectTrigger
+                  aria-labelledby="experienceLevel-label"
+                  className="w-full"
+                >
+                  <SelectValue placeholder="Select your experience level" />
+                </SelectTrigger>
+                <SelectContent>
+                  {EXPERIENCE_LEVEL_OPTIONS.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </Field>
             <Field>
               <FieldLabel>Topics</FieldLabel>

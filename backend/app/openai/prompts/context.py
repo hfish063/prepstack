@@ -2,7 +2,7 @@ from typing import Optional
 
 from pydantic import BaseModel, ConfigDict
 
-from app.enums import MessageKind, MessageRole, PhaseType
+from app.enums import ExperienceLevel, MessageKind, MessageRole, PhaseType
 
 
 class PromptContext(BaseModel):
@@ -15,7 +15,7 @@ class InterviewContext(PromptContext):
     """
 
     role: str
-    experience_level: str
+    experience_level: ExperienceLevel
     topics: Optional[str] = None
     description: Optional[str] = None
 

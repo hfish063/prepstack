@@ -40,7 +40,7 @@ function InterviewListItem({ interview }: InterviewListItemProps) {
         <div className="flex min-w-0 flex-col gap-2">
           <div className="truncate text-lg font-semibold">{interview.role}</div>
           <StartedAt createdAt={interview.createdAt} />
-          <Badge>{interview.experienceLevel}</Badge>
+          <Badge className="capitalize">{interview.experienceLevel}</Badge>
         </div>
         {topics.length > 0 && (
           <div className="flex flex-wrap gap-2 md:justify-center">

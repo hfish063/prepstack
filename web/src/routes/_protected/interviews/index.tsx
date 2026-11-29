@@ -10,6 +10,7 @@ import { Bot } from "lucide-react"
 import { z } from "zod"
 
 const searchSchema = z.object({
+  query: z.string().min(1).optional().catch(undefined),
   view: z.enum(["list", "grid"]).optional().catch(undefined),
   status: z.enum(["in_progress", "completed"]).optional().catch(undefined),
 })
