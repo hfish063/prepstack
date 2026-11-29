@@ -5,6 +5,24 @@ export type ClientOptions = {
 };
 
 /**
+ * ActivityRead
+ */
+export type ActivityRead = {
+    /**
+     * Date
+     */
+    date: string;
+    /**
+     * Count
+     */
+    count: number;
+    /**
+     * Level
+     */
+    level: number;
+};
+
+/**
  * CodingEvaluationRead
  */
 export type CodingEvaluationRead = {
@@ -1986,6 +2004,38 @@ export type GetDashboardSummaryApiDashboardGetResponses = {
 };
 
 export type GetDashboardSummaryApiDashboardGetResponse = GetDashboardSummaryApiDashboardGetResponses[keyof GetDashboardSummaryApiDashboardGetResponses];
+
+export type GetActivityApiDashboardActivityGetData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Timezone
+         */
+        timezone?: string;
+    };
+    url: '/api/dashboard/activity';
+};
+
+export type GetActivityApiDashboardActivityGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetActivityApiDashboardActivityGetError = GetActivityApiDashboardActivityGetErrors[keyof GetActivityApiDashboardActivityGetErrors];
+
+export type GetActivityApiDashboardActivityGetResponses = {
+    /**
+     * Response Get Activity Api Dashboard Activity Get
+     *
+     * Successful Response
+     */
+    200: Array<ActivityRead>;
+};
+
+export type GetActivityApiDashboardActivityGetResponse = GetActivityApiDashboardActivityGetResponses[keyof GetActivityApiDashboardActivityGetResponses];
 
 export type HealthCheckApiHealthGetData = {
     body?: never;
