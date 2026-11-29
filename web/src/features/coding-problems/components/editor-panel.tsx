@@ -78,7 +78,7 @@ export default function EditorPanel({
   const { handleEditorMount, handleEditorChange, resetDraft, getCode } =
     useEditorDraft(storageKey, starterCode)
 
-  const { theme } = useTheme()
+  const { resolvedTheme } = useTheme()
 
   // Monaco editor configuration variables
   const [fontSize, setFontSize] = useState(DEFAULT_FONT_SIZE)
@@ -179,7 +179,7 @@ export default function EditorPanel({
           >
             <Editor
               key={storageKey}
-              theme={theme === "dark" ? "vs-dark" : "light"}
+              theme={resolvedTheme === "dark" ? "vs-dark" : "light"}
               loading={<Spinner />}
               language={language.name.toLowerCase()}
               height="100%"
