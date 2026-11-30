@@ -83,7 +83,11 @@ def run_against_examples(
     # Insert the candidate's code into our driver code to ensure it has an execution point
     source_code = _splice_driver_code(template.driver_code, request.source_code)
 
-    results = _execute_code(deps, source_code, language_id, examples)
+    problem = coding_problem_service.get(deps.db, problem_id)
+
+    results = _execute_code(
+        deps, source_code, language_id, examples, problem.order_insensitive
+    )
 
     return results
 
@@ -110,7 +114,15 @@ def submit_candidate_code(
 
     source_code = _splice_driver_code(template.driver_code, request.source_code)
 
-    results = _execute_code(deps, source_code, request.language_id, test_cases)
+    problem = coding_problem_service.get(deps.db, problem_id)
+
+    results = _execute_code(
+        deps,
+        source_code,
+        request.language_id,
+        test_cases,
+        problem.order_insensitive,
+    )
     stderr, compile_err = _get_submission_errors(results)
 
     passed_cases = sum(1 for result in results if result.passed == True)
@@ -150,6 +162,7 @@ def _execute_code(
     source_code: str,
     language_id: int,
     test_cases: list[ProblemTestCase],
+    order_insensitive: bool = False,
 ) -> list[SubmissionResultRead]:
     if not test_cases:
         return []
@@ -179,7 +192,9 @@ def _execute_code(
             except json.JSONDecodeError:
                 pass
 
-        passed = _outputs_match(test_case.expected_output, actual_output)
+        passed = _outputs_match(
+            test_case.expected_output, actual_output, order_insensitive
+        )
 
         results.append(
             SubmissionResultRead(
@@ -194,7 +209,16 @@ def _execute_code(
     return results
 
 
-def _outputs_match(expected: str, actual: Any) -> bool:
+def _normalize(value: Any) -> Any:
+    """Recursively sort lists so element order is ignored at every level."""
+    if isinstance(value, list):
+        return sorted((_normalize(v) for v in value), key=json.dumps)
+    return value
+
+
+def _outputs_match(expected: Any, actual: Any, order_insensitive: bool) -> bool:
+    if order_insensitive:
+        return _normalize(expected) == _normalize(actual)
     return expected == actual
 
 

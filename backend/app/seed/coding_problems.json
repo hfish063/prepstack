@@ -148,7 +148,8 @@
           "starter_code": "from typing import List\n\nclass Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        # Write your solution here\n        pass\n",
           "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.twoSum(data[\"nums\"], data[\"target\"])\n    print(json.dumps(result))\n"
         }
-      ]
+      ],
+      "order_insensitive": true
     },
     {
       "optimal_time_complexity": "O(n)",
@@ -1316,7 +1317,8 @@
           "starter_code": "from typing import List\n\nclass Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        # Write your solution here\n        pass",
           "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.groupAnagrams(data[\"strs\"])\n    result = sorted(sorted(group) for group in result)\n    print(json.dumps(result))\n"
         }
-      ]
+      ],
+      "order_insensitive": true
     },
     {
       "optimal_time_complexity": "O(n)",
@@ -1451,7 +1453,8 @@
           "starter_code": "from typing import List\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        # Write your solution here\n        pass",
           "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.topKFrequent(data[\"nums\"], data[\"k\"])\n    result = sorted(result)\n    print(json.dumps(result))\n"
         }
-      ]
+      ],
+      "order_insensitive": true
     },
     {
       "optimal_time_complexity": "O(n)",
@@ -2016,7 +2019,8 @@
           "starter_code": "from typing import List\n\nclass Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        # Write your solution here\n        pass",
           "driver_code": "import json\nimport sys\n\n##CANDIDATE_CODE##\n\nif __name__ == \"__main__\":\n    data = json.loads(sys.stdin.read())\n    solution = Solution()\n    result = solution.threeSum(data[\"nums\"])\n    result = sorted(sorted(triplet) for triplet in result)\n    print(json.dumps(result))\n"
         }
-      ]
+      ],
+      "order_insensitive": true
     },
     {
       "optimal_time_complexity": "O(amount * coins)",

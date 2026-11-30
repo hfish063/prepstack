@@ -10,6 +10,7 @@ import { Separator } from "@/components/ui/separator"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card } from "@/components/ui/card"
+import { formatInput, formatValue } from "../utils/utils"
 
 type ExampleResult = Pick<
   SubmissionResultRead,
@@ -164,7 +165,7 @@ type ExampleTabContentProps = {
 
 function ExampleTabContent({ testCase, runResult }: ExampleTabContentProps) {
   const borderClass = cn(
-    "h-13 rounded-none border-l-4 p-4",
+    "min-h-13 rounded-none border-l-4 p-4",
     runResult.passed ? "border-l-success" : "border-l-destructive"
   )
   const expectedOutput = testCase.expectedOutput
@@ -179,14 +180,30 @@ function ExampleTabContent({ testCase, runResult }: ExampleTabContentProps) {
         />
       )}
       <div>Input</div>
-      <Card className="rounded-none p-4">{JSON.stringify(testCase.input)}</Card>
+      <Card className="rounded-none p-4">
+        <ValueBlock value={formatInput(testCase.input)} />
+      </Card>
       <div>Expected Output</div>
-      <Card className={borderClass}>{JSON.stringify(expectedOutput)}</Card>
+      <Card className={borderClass}>
+        <ValueBlock value={formatValue(expectedOutput)} />
+      </Card>
       <div>Your Output</div>
       <Card className={borderClass}>
-        {candidateOutput !== undefined ? JSON.stringify(candidateOutput) : ""}
+        <ValueBlock
+          value={
+            candidateOutput !== undefined ? formatValue(candidateOutput) : ""
+          }
+        />
       </Card>
     </div>
+  )
+}
+
+function ValueBlock({ value }: { value: string }) {
+  return (
+    <pre className="overflow-x-auto font-mono text-sm whitespace-pre">
+      {value}
+    </pre>
   )
 }
 
