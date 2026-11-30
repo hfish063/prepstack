@@ -65,7 +65,10 @@ def get_phases_for_interview(
 
 
 def create_interview_phases(
-    db: Session, interview_id: int, question_counts: PhaseQuestionConfig
+    db: Session,
+    interview_id: int,
+    question_counts: PhaseQuestionConfig,
+    coding_problem_id: int | None,
 ) -> list[InterviewPhase]:
     phases = [
         InterviewPhase(
@@ -84,8 +87,7 @@ def create_interview_phases(
         ),
         InterviewPhase(
             interview_id=interview_id,
-            # Assign coding problem id for technical portion of interview
-            coding_problem_id=10,
+            coding_problem_id=coding_problem_id,
             phase_type=PhaseType.TECHNICAL,
             order_index=2,
             status=PhaseStatus.PENDING,
