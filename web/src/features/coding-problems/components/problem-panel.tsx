@@ -5,6 +5,7 @@ import Markdown from "react-markdown"
 import type { ProblemExampleRead } from "@/lib/api/generated"
 import { useCodingProblem } from "../hooks/use-coding-problem"
 import DifficultyLabel from "./difficulty"
+import { formatInput, formatValue } from "../utils/utils"
 
 type ProblemPanelProps = {
   problemId: number
@@ -51,14 +52,14 @@ function ProblemExamplesList({ examples }: ProblemExamplesListProps) {
         <div key={example.id} className="flex flex-col gap-4">
           <div className="text-lg font-semibold">Example {index + 1}</div>
           <Card>
-            <CardContent>
-              <div>
+            <CardContent className="flex flex-col gap-2">
+              <div className="flex items-baseline gap-2">
                 <span className="font-semibold">Input:</span>
-                {JSON.stringify(example.input)}
+                <ValueBlock value={formatInput(example.input)} />
               </div>
-              <div>
+              <div className="flex items-baseline gap-2">
                 <span className="font-semibold">Output:</span>
-                {JSON.stringify(example.expectedOutput)}
+                <ValueBlock value={formatValue(example.expectedOutput)} />
               </div>
             </CardContent>
           </Card>
@@ -70,5 +71,13 @@ function ProblemExamplesList({ examples }: ProblemExamplesListProps) {
         </div>
       ))}
     </div>
+  )
+}
+
+function ValueBlock({ value }: { value: string }) {
+  return (
+    <pre className="min-w-0 overflow-x-auto font-mono text-sm/6 whitespace-pre">
+      {value}
+    </pre>
   )
 }

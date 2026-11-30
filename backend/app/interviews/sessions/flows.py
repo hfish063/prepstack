@@ -1,5 +1,6 @@
 from sqlmodel import Session
 
+from app.coding_problems import service as coding_service
 from app.interviews.sessions import service as interviews_service
 from app.interviews.sessions.models import InterviewSession
 from app.interviews.sessions.schemas import InterviewSessionCreate
@@ -14,7 +15,7 @@ def create_interview_with_phases(
 ) -> InterviewSession:
     """Creates an interview session and corresponding dependencies.
 
-    1. Create interview phases
+    1. Create interview phases, with a random coding problem for the technical phase
     2. Generate question set for each phase
 
     These items are persisted sequentially.
@@ -22,8 +23,12 @@ def create_interview_with_phases(
     If generation fails, cleanup and delete the interview.
     """
     interview = interviews_service.save(db, new_interview_session, user_id)
+    problem = coding_service.get_random_published(db)
     phases = phases_service.create_interview_phases(
-        db, interview.id, new_interview_session.question_counts
+        db,
+        interview.id,
+        new_interview_session.question_counts,
+        coding_problem_id=problem.id if problem else None,
     )
 
     for phase in phases:

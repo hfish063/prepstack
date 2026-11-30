@@ -1,4 +1,4 @@
-from sqlmodel import Session, select
+from sqlmodel import Session, func, select
 
 from app.coding_problems.models import CodingProblem
 
@@ -21,4 +21,13 @@ def get_published(db: Session, problem_id: int) -> CodingProblem | None:
         select(CodingProblem).where(
             CodingProblem.id == problem_id, CodingProblem.is_published == True
         )
+    ).one_or_none()
+
+
+def get_random_published(db: Session) -> CodingProblem | None:
+    return db.exec(
+        select(CodingProblem)
+        .where(CodingProblem.is_published == True)
+        .order_by(func.random())
+        .limit(1)
     ).one_or_none()

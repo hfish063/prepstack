@@ -21,6 +21,10 @@ type RecentInterviewsPanelProps = {
 export default function RecentInterviewsPanel({
   recentInterviews,
 }: RecentInterviewsPanelProps) {
+  if (recentInterviews.length == 0) {
+    return
+  }
+
   return (
     <Card className="gap-0 p-0">
       <CardHeader className="flex flex-row items-center justify-between gap-4 p-6">
