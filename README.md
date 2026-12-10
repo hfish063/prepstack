@@ -1,8 +1,12 @@
 # PrepStack
 
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![FastAPI](https://img.shields.io/badge/fastapi-%23009688.svg?style=for-the-badge&logo=fastapi&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
+
 ## About
 
 Many computer science students face significant hurdles entering the job market because academic coursework rarely replicates the high-pressure, nuanced environment of technical interviews. This application aims to bridge that gap by providing a full-fledged, real-time interview simulation that evaluates both programmatic problem-solving and critical communication skills, moving far beyond the scope of a standard "chatbot".
+
+See [examples](./examples/) for an overview of core features.
 
 ## Architecture
 
@@ -23,6 +27,13 @@ The frontend talks to the backend's `/api` routes; the backend talks to Postgres
 - An [OpenAI](https://platform.openai.com) API key
 
 ## Setup
+
+Clone the repository. All commands below are run from the repository root.
+
+```bash
+git clone https://github.com/hfish063/prepstack.git
+cd prepstack
+```
 
 ### 1. Database
 
@@ -57,15 +68,15 @@ cp .env.example .env
 
 Edit `backend/.env`:
 
-| Variable           | Description                                                                 |
-| ------------------ | --------------------------------------------------------------------------- |
-| `DATABASE_URL`     | Postgres connection string (defaults match the `docker run` command above)  |
-| `JUDGE0_URL`       | URL of your Judge0 instance (default `http://localhost:2358`)               |
+| Variable           | Description                                                                   |
+| ------------------ | ----------------------------------------------------------------------------- |
+| `DATABASE_URL`     | Postgres connection string (defaults match the `docker run` command above)    |
+| `JUDGE0_URL`       | URL of your Judge0 instance (default `http://localhost:2358`)                 |
 | `FRONTEND_URL`     | Origin the web app is served from; used for CORS and Clerk authorized parties |
-| `CLERK_SECRET_KEY` | From your Clerk dashboard                                                   |
-| `OPENAI_API_KEY`   | From your OpenAI account                                                    |
-| `OPENAI_MODEL`     | OpenAI model used for generation and evaluation (default `gpt-6-luna`)      |
-| `LOG_LEVEL`        | `INFO`, `WARN`, or `ERROR`                                                  |
+| `CLERK_SECRET_KEY` | From your Clerk dashboard                                                     |
+| `OPENAI_API_KEY`   | From your OpenAI account                                                      |
+| `OPENAI_MODEL`     | OpenAI model used for generation and evaluation (default `gpt-6-luna`)        |
+| `LOG_LEVEL`        | `INFO`, `WARN`, or `ERROR`                                                    |
 
 Apply the database migrations, then seed the programming languages and coding problems:
 
@@ -113,3 +124,14 @@ The frontend runs at `http://localhost:3000` and the backend API at `http://loca
 - Build the frontend with `npm run build` (the build regenerates the API client from `http://localhost:8000/openapi.json`, so the backend must be running) and serve `web/dist/` from any static host. Configure it to fall back to `index.html` so client-side routes work.
 - Set `FRONTEND_URL` in `backend/.env` to the origin the frontend is served from, and `VITE_API_BASE_URL` to the public backend URL **before** building the frontend.
 - In your Clerk dashboard, add your production domain and set the sign-in and sign-up URLs to `/auth/sign-in` and `/auth/sign-up`.
+
+## Roadmap
+
+Planned features for the PrepStack platform.
+
+1. Migrate to session based user management and authentication.
+2. Support additional programming languages.
+3. Support API key management from the web interface.
+4. Add the option to choose LLM models for practice interviews.
+5. Voice based interview functionality.
+6. Bundled Docker image for streamlined self-hosting.
