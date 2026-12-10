@@ -1,5 +1,7 @@
 # PrepStack
 
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![FastAPI](https://img.shields.io/badge/fastapi-%23009688.svg?style=for-the-badge&logo=fastapi&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
+
 ## About
 
 Many computer science students face significant hurdles entering the job market because academic coursework rarely replicates the high-pressure, nuanced environment of technical interviews. This application aims to bridge that gap by providing a full-fledged, real-time interview simulation that evaluates both programmatic problem-solving and critical communication skills, moving far beyond the scope of a standard "chatbot".
@@ -57,15 +59,15 @@ cp .env.example .env
 
 Edit `backend/.env`:
 
-| Variable           | Description                                                                 |
-| ------------------ | --------------------------------------------------------------------------- |
-| `DATABASE_URL`     | Postgres connection string (defaults match the `docker run` command above)  |
-| `JUDGE0_URL`       | URL of your Judge0 instance (default `http://localhost:2358`)               |
+| Variable           | Description                                                                   |
+| ------------------ | ----------------------------------------------------------------------------- |
+| `DATABASE_URL`     | Postgres connection string (defaults match the `docker run` command above)    |
+| `JUDGE0_URL`       | URL of your Judge0 instance (default `http://localhost:2358`)                 |
 | `FRONTEND_URL`     | Origin the web app is served from; used for CORS and Clerk authorized parties |
-| `CLERK_SECRET_KEY` | From your Clerk dashboard                                                   |
-| `OPENAI_API_KEY`   | From your OpenAI account                                                    |
-| `OPENAI_MODEL`     | OpenAI model used for generation and evaluation (default `gpt-6-luna`)      |
-| `LOG_LEVEL`        | `INFO`, `WARN`, or `ERROR`                                                  |
+| `CLERK_SECRET_KEY` | From your Clerk dashboard                                                     |
+| `OPENAI_API_KEY`   | From your OpenAI account                                                      |
+| `OPENAI_MODEL`     | OpenAI model used for generation and evaluation (default `gpt-6-luna`)        |
+| `LOG_LEVEL`        | `INFO`, `WARN`, or `ERROR`                                                    |
 
 Apply the database migrations, then seed the programming languages and coding problems:
 
