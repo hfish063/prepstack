@@ -65,25 +65,36 @@ const QUICK_START_STEPS: { title: string; code: string }[] = [
 cd prepstack`,
   },
   {
-    title: "Start Postgres and Judge0",
-    code: `docker run --name prepstack -e POSTGRES_PASSWORD=password -e POSTGRES_DB=prepstack -p 5432:5432 -d postgres
-cd judge0 && docker compose up -d`,
+    title: "Start Postgres",
+    code: `docker run --name prepstack -e POSTGRES_PASSWORD=password -e POSTGRES_DB=prepstack -p 5432:5432 -d postgres`,
   },
   {
-    title: "Configure and run the backend",
+    title: "Start Judge0",
+    code: `cd judge0
+docker compose up -d`,
+  },
+  {
+    title: "Set up the backend",
     code: `cd backend
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env  # add your Clerk and OpenAI keys
+cp .env.example .env
 alembic upgrade head
-python -m app.cli seed
-fastapi dev app/main.py`,
+python -m app.cli seed`,
   },
   {
-    title: "Run the web app",
+    title: "Set up the frontend",
     code: `cd web
 npm install
-cp .env.example .env.local  # add your Clerk publishable key
+cp .env.example .env.local`,
+  },
+  {
+    title: "Run the application",
+    code: `# backend/ (virtualenv activated)
+fastapi dev app/main.py
+
+# web/
 npm run dev`,
   },
 ]
@@ -201,8 +212,20 @@ function QuickStart() {
       <div className="flex flex-col gap-2">
         <h2 className="text-2xl font-semibold tracking-tight">Quick start</h2>
         <p className="text-muted-foreground">
-          Run PrepStack locally in a few steps. See the README for environment
-          variables and deployment.
+          Fill in the required API keys and environment variables in{" "}
+          <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-foreground">
+            backend/.env
+          </code>{" "}
+          and{" "}
+          <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-foreground">
+            web/.env.local
+          </code>
+          , and set the passwords in{" "}
+          <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-foreground">
+            judge0/judge0.conf
+          </code>
+          . See the README for the full list of environment variables and
+          deployment.
         </p>
       </div>
 
@@ -231,7 +254,11 @@ function QuickStart() {
         <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-foreground">
           http://localhost:3000
         </code>{" "}
-        and sign in.
+        and sign in. The backend API runs at{" "}
+        <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-foreground">
+          http://localhost:8000
+        </code>
+        .
       </p>
     </section>
   )
