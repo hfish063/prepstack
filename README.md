@@ -6,6 +6,8 @@
 
 Many computer science students face significant hurdles entering the job market because academic coursework rarely replicates the high-pressure, nuanced environment of technical interviews. This application aims to bridge that gap by providing a full-fledged, real-time interview simulation that evaluates both programmatic problem-solving and critical communication skills, moving far beyond the scope of a standard "chatbot".
 
+See [examples](./examples/) for an overview of core features.
+
 ## Architecture
 
 This is a mono-repo with three parts:
