@@ -26,6 +26,13 @@ The frontend talks to the backend's `/api` routes; the backend talks to Postgres
 
 ## Setup
 
+Clone the repository. All commands below are run from the repository root.
+
+```bash
+git clone https://github.com/hfish063/prepstack.git
+cd prepstack
+```
+
 ### 1. Database
 
 Start a local Postgres instance:
